@@ -59,21 +59,25 @@ export const FEATURES = [
     icon: "syllabus",
     title: "Learn by syllabus",
     body: "Browse by subject → unit → chapter, in the order of the RCI B.ASLP curriculum.",
+    href: "/learn",
   },
   {
     icon: "custom",
     title: "Build your own practice",
-    body: "Filter by subject, chapter, difficulty, Bloom level, case-based only, unseen items or past mistakes.",
+    body: "Filter by subject, difficulty, Bloom level, case-based only, unseen items or past mistakes.",
+    href: "/practice",
   },
   {
     icon: "mock",
     title: "Mock Praxis exams",
-    body: "Timed, full-length papers that mirror the pace of entrance and job-entry examinations.",
+    body: "Timed papers with a question palette, flags, and explanations only after you submit.",
+    href: "/mock",
   },
   {
     icon: "weekly",
     title: "Weekly tests",
-    body: "A fresh 50-item quiz released every Monday to keep your revision on schedule.",
+    body: "A fresh set each Monday, open all week, with your score saved to your account.",
+    href: "/weekly",
   },
 ] as const;
 
@@ -99,8 +103,122 @@ export const TEAM = [
   "Mr. Abhilash",
 ];
 
-/** Public address of the site (change if you use a different Cloudflare Pages name or a custom domain). */
-export const SITE_URL = "https://audeo-baslp.pages.dev";
+/** Public address of the site. */
+export const SITE_URL = "https://audeo.praxis-series.workers.dev";
+
+/**
+ * Chapter titles for the open practice set, in syllabus order.
+ * The length of each list is the chapter count for that subject.
+ */
+export const CHAPTERS: Record<string, readonly string[]> = {
+  "B1.2": [
+    "Scope of audiology",
+    "Sound, dB HL and the audiogram",
+    "Causes and prevention of hearing loss",
+    "Screening and early identification",
+    "The cross-check principle",
+    "Ethics and professional duties",
+  ],
+  "B1.4": [
+    "Outer ear",
+    "Middle ear and the acoustic reflex",
+    "Cochlea and hair cells",
+    "Auditory nerve",
+    "Travelling wave and tonotopy",
+  ],
+  "B2.2": [
+    "Pure-tone audiometry",
+    "Speech audiometry",
+    "Immittance audiometry",
+    "Tuning-fork tests",
+    "Masking",
+  ],
+  "B2.4": [
+    "Otitis media with effusion",
+    "Otosclerosis",
+    "Ménière disease",
+    "Facial nerve and the stapedial reflex",
+    "Cholesteatoma",
+  ],
+  "B3.2": [
+    "Hearing-aid parts",
+    "Compression",
+    "Prescription and fitting",
+    "Verification and the RECD",
+    "Remote microphones",
+  ],
+  "B3.3": [
+    "Decibels and adding sound",
+    "Transducers",
+    "Inverse-square law",
+    "Sampling and Nyquist",
+    "Calibration of the booth",
+  ],
+  "B3.4": [
+    "Conditioning and visual reinforcement",
+    "Listening effort",
+    "Counselling and honest expectations",
+    "Helping someone keep using a hearing aid",
+    "Hearing loss and social life",
+  ],
+  "B4.2": [
+    "Auditory brainstem response",
+    "Otoacoustic emissions",
+    "Auditory neuropathy spectrum disorder",
+    "Bedside vestibular tests",
+    "The masking dilemma",
+  ],
+  "B4.3": [
+    "Central pathways stay tonotopic",
+    "Central auditory processing disorder",
+    "Vestibular schwannoma",
+    "Cortical lesions and pure tones",
+    "CT and MRI",
+  ],
+  "B4.4": [
+    "Which study design answers which question",
+    "Reliability and validity",
+    "Mean and median",
+    "p values and type I error",
+    "Consent and research ethics",
+  ],
+  "B5.3": [
+    "The ear at birth",
+    "Newborn hearing screening",
+    "Behavioural tests by age",
+    "Tympanometry in infants",
+    "Congenital cytomegalovirus",
+  ],
+  "B5.4": [
+    "Clear speech and communication strategies",
+    "Auditory training",
+    "Indian Sign Language",
+    "Working with the family",
+    "Classroom listening",
+  ],
+  "B6.3": [
+    "Who a cochlear implant is for",
+    "How a cochlear implant stimulates hearing",
+    "Meningitis risk and vaccination",
+    "What improves spoken-language outcomes",
+    "Bone-conduction implants and ABI",
+  ],
+  "B6.4": [
+    "Noise exposure and the 4 kHz notch",
+    "Tinnitus",
+    "RCI registration",
+    "National programme for deafness",
+    "Daily checks and calibration",
+  ],
+};
+
+export function subjectByCode(code: string): Subject | undefined {
+  return SUBJECTS.find((s) => s.code === code);
+}
+
+export function chapterTitle(code: string, chapter: number): string {
+  return CHAPTERS[code]?.[chapter - 1] ?? `Chapter ${chapter}`;
+}
 
 export const BOOK_TITLE =
   "Praxis in Audiology: An MCQ Question Bank for BASLP Entrance and Job-Entry Examinations";

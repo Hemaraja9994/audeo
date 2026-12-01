@@ -52,7 +52,7 @@ export default function InstallPage() {
         <h1 className="mt-2 font-serif text-4xl font-semibold tracking-tight sm:text-5xl">Put Audeo on your home screen</h1>
         <p className="mt-4 text-base leading-relaxed text-mute">
           Audeo is a web app. Installing it gives you a home-screen icon and a full-screen window, with nothing to
-          download from an app store.
+          download from an app store. Pages you have already opened can open offline. Signing in and saving a score needs a connection.
         </p>
         <div className="mt-6">
           <InstallButton />

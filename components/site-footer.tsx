@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { BOOK_TITLE, TEAM } from "@/lib/subjects";
 import { Wordmark } from "@/components/logo-mark";
 
@@ -8,7 +11,17 @@ function contributorsLine(names: string[]) {
   return `${names.slice(0, -1).join(" · ")} & ${names[names.length - 1]}.`;
 }
 
+const APP = ["/dashboard", "/learn", "/practice", "/mock", "/weekly", "/account"];
+
 export function SiteFooter() {
+  const pathname = usePathname();
+  if (APP.some((path) => pathname === path || pathname.startsWith(`${path}/`))) {
+    return (
+      <footer className="border-t py-4 text-center text-xs text-mute md:py-6">
+        <p className="pb-16 md:pb-0">Audeo · your scores are saved to your account</p>
+      </footer>
+    );
+  }
   return (
     <footer className="border-t-2 border-right-tint bg-background">
       <div className="container grid gap-8 py-12 text-sm text-mute md:grid-cols-[1fr_2fr]">
@@ -19,6 +32,8 @@ export function SiteFooter() {
             <Link href="/#subjects" className="hover:text-left-ink">Subjects</Link>
             <Link href="/#team" className="hover:text-left-ink">Team</Link>
             <Link href="/install" className="hover:text-left-ink">Install app</Link>
+            <Link href="/reference" className="hover:text-left-ink">Clinic cards</Link>
+            <a href="https://praxis-slp.vercel.app/" className="hover:text-left-ink">Praxis SLP</a>
           </nav>
         </div>
         <div className="space-y-3 leading-relaxed">

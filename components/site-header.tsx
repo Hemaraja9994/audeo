@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { useAuth } from "@/components/auth-provider";
 import { Wordmark } from "@/components/logo-mark";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
@@ -11,19 +12,23 @@ import { cn } from "@/lib/utils";
 
 type NavItem = { label: string; href: string; section?: string; path?: string };
 
-const NAV: NavItem[] = [
-  { label: "Features", href: "/#features", section: "features" },
-  { label: "Subjects", href: "/#subjects", section: "subjects" },
-  { label: "Install app", href: "/install", path: "/install" },
-  { label: "Log in", href: "/login", path: "/login" },
-];
+function navItems(loggedIn: boolean): NavItem[] {
+  return [
+    { label: "Features", href: "/#features", section: "features" },
+    { label: "Subjects", href: "/#subjects", section: "subjects" },
+    { label: "Install app", href: "/install", path: "/install" },
+    loggedIn
+      ? { label: "Dashboard", href: "/dashboard", path: "/dashboard" }
+      : { label: "Log in", href: "/login", path: "/login" },
+  ];
+}
 
 /** Tracks which landing-page section is in view, for the red active underline. */
 function useActiveSection(enabled: boolean) {
   const [active, setActive] = useState<string | null>(null);
   useEffect(() => {
     if (!enabled) { setActive(null); return; }
-    const ids = NAV.filter((n) => n.section).map((n) => n.section!);
+    const ids = navItems(false).filter((n) => n.section).map((n) => n.section!);
     const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     const onScroll = () => {
       const mid = window.innerHeight * 0.35;
@@ -47,8 +52,11 @@ function useActiveSection(enabled: boolean) {
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const { user } = useAuth();
   const activeSection = useActiveSection(pathname === "/");
   const [open, setOpen] = useState(false);
+  const NAV = navItems(Boolean(user));
+  const firstName = user?.name.split(" ")[0];
   useEffect(() => setOpen(false), [pathname]);
 
   const isActive = (n: NavItem) => (n.path ? pathname === n.path : n.section === activeSection);
@@ -82,6 +90,11 @@ export function SiteHeader() {
               </Link>
             );
           })}
+          {firstName && (
+            <Link href="/account" className={cn(linkClass(pathname === "/account"), "max-w-[8rem] truncate")}>
+              {firstName}
+            </Link>
+          )}
           <ThemeToggle />
         </nav>
 
@@ -121,6 +134,13 @@ export function SiteHeader() {
                 </li>
               );
             })}
+            {firstName && (
+              <li>
+                <Link href="/account" onClick={() => setOpen(false)} className="flex items-center border-l-2 border-transparent px-3 py-3 text-base font-medium text-mute">
+                  {firstName}
+                </Link>
+              </li>
+            )}
           </ul>
         </nav>
       )}

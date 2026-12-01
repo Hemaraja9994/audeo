@@ -57,19 +57,36 @@ Button fills stay at the 600 shade in dark mode so white text keeps ≥ 4.5:1 co
 icons in `/public` (SVG source plus PNG renders), and a small same-origin service worker in
 `/public/sw.js`.
 
-## Deploy — Cloudflare Pages
+## Accounts and practice
 
-The site is a **static export**: `pnpm build` writes everything to the `out/` folder.
-No server or functions are used.
+Sign-up, log-in, log-out, password change and password reset are real. Passwords are stored only as salted hashes in Cloudflare D1. Each new account is shown a recovery code once; that code resets the password without email. If the secrets `RESEND_API_KEY` and `RESET_FROM` are set, “Email me a link” also sends a 30-minute link.
 
-**Option A, drag and drop (no terminal):**
-Cloudflare dashboard → Workers & Pages → Create → Pages → *Upload assets* →
-project name `audeo-baslp` → drag in the contents of `out/` (or the `Audeo_site_upload.zip`) → Deploy.
-Site: `https://audeo-baslp.pages.dev`.
+Scores, streaks and flags are saved per account. The open practice set has one item for every chapter of the 14 subjects. The book still contains 2,000 MCQs; the site says so, and the dashboard counts only the items that are actually loaded.
 
-**Option B, from GitHub (auto-deploy on every push):**
-Workers & Pages → Create → Pages → *Connect to Git* → pick the repo →
-Framework preset **Next.js (Static HTML Export)**, build command `pnpm build`,
-output directory `out`.
+## Deploy — Cloudflare Workers
 
-If you use a different project name or a custom domain, update `SITE_URL` in `/lib/subjects.ts`.
+`pnpm build` writes the pages to `out/`. `worker/index.ts` answers `/api/*` and the rest of the site is static. The live name is `audeo`, which serves `https://audeo.praxis-series.workers.dev`.
+
+The database id in `wrangler.jsonc` is a local placeholder. A real database is created once, from the project folder, after `npx wrangler login`:
+
+```bash
+npx wrangler d1 create audeo-db
+```
+
+Copy the `database_id` it prints into `d1_databases` in `wrangler.jsonc`, then:
+
+```bash
+npx wrangler d1 migrations apply audeo-db --remote
+npx wrangler deploy
+```
+
+Do not commit `.dev.vars`, `.wrangler`, or any API key. Optional email reset, only after a free Resend account and a verified sender:
+
+```bash
+npx wrangler secret put RESEND_API_KEY
+npx wrangler secret put RESET_FROM
+```
+
+`RESET_FROM` looks like `Audeo <you@your-domain.com>`.
+
+Passwords use 8,000 PBKDF2 iterations so a log-in finishes inside the free Workers CPU limit (10 ms). Rate limits slow repeated guesses.

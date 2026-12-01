@@ -1,7 +1,7 @@
 /* Audeo service worker — minimal, same-origin only.
    Caches pages you have visited so the shell opens offline. No external calls. */
-const CACHE = "audeo-v1";
-const SHELL = ["/", "/install", "/login", "/signup"];
+const CACHE = "audeo-v2";
+const SHELL = ["/", "/install", "/login", "/signup", "/reference"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -16,7 +16,9 @@ self.addEventListener("activate", (e) => {
 
 self.addEventListener("fetch", (e) => {
   const req = e.request;
-  if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
+  const url = new URL(req.url);
+  if (req.method !== "GET" || url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith("/api/")) return;
   if (req.mode === "navigate") {
     // Network first for pages, fall back to cache when offline.
     e.respondWith(
