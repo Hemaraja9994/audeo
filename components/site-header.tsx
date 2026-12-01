@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { useAuth } from "@/components/auth-provider";
+import { studyBarVisible } from "@/components/app-nav";
+import { BrandStrip } from "@/components/brand-strip";
 import { Wordmark } from "@/components/logo-mark";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
@@ -13,17 +15,16 @@ import { cn } from "@/lib/utils";
 type NavItem = { label: string; href: string; section?: string; path?: string };
 
 function navItems(loggedIn: boolean): NavItem[] {
-  return [
+  const items: NavItem[] = [
     { label: "Features", href: "/#features", section: "features" },
     { label: "Subjects", href: "/#subjects", section: "subjects" },
     { label: "Install app", href: "/install", path: "/install" },
-    loggedIn
-      ? { label: "Dashboard", href: "/dashboard", path: "/dashboard" }
-      : { label: "Log in", href: "/login", path: "/login" },
   ];
+  if (loggedIn) items.push({ label: "Dashboard", href: "/dashboard", path: "/dashboard" });
+  return items;
 }
 
-/** Tracks which landing-page section is in view, for the red active underline. */
+/** Tracks which landing-page section is in view. */
 function useActiveSection(enabled: boolean) {
   const [active, setActive] = useState<string | null>(null);
   useEffect(() => {
@@ -49,37 +50,29 @@ function useActiveSection(enabled: boolean) {
   return active;
 }
 
+const headerControl = "text-white hover:bg-white/10 hover:text-white focus-visible:ring-white focus-visible:ring-offset-header";
+
 export function SiteHeader() {
   const pathname = usePathname();
   const { user } = useAuth();
   const activeSection = useActiveSection(pathname === "/");
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const NAV = navItems(Boolean(user));
+  const loggedIn = Boolean(user);
+  const NAV = navItems(loggedIn);
   const firstName = user?.name.split(" ")[0];
+  const studyBar = studyBarVisible(pathname, loggedIn);
   useEffect(() => setOpen(false), [pathname]);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const isActive = (n: NavItem) => (n.path ? pathname === n.path : n.section === activeSection);
 
-  const linkClass = (active: boolean) =>
-    cn(
-      "rounded-full px-3 py-1.5 text-sm font-semibold transition-colors",
-      active ? "bg-right text-white shadow-sm" : "text-mute hover:bg-left-tint hover:text-left-ink"
-    );
+  const pill = (active: boolean) =>
+    active ? "bg-white text-slate-900 shadow-sm" : "text-header-mute hover:bg-white/10 hover:text-white";
 
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 border-b backdrop-blur-md transition-[box-shadow,background-color,border-color] duration-200",
-        scrolled || open
-          ? "border-border bg-background/95 shadow-[0_10px_28px_-18px_rgba(15,23,42,0.55)] dark:shadow-[0_12px_28px_-16px_rgba(0,0,0,0.75)]"
-          : "border-transparent bg-background/80"
+        "sticky top-0 z-40 bg-header text-header-ink",
+        !studyBar && "shadow-[0_10px_28px_-14px_rgba(15,23,42,0.65)]"
       )}
     >
       <a
@@ -90,28 +83,46 @@ export function SiteHeader() {
       </a>
       <div className="container flex h-16 items-center justify-between gap-4">
         <Link href="/" className="rounded-lg">
-          <Wordmark />
+          <Wordmark onDark />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-6 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
           {NAV.map((n) => {
             const active = isActive(n);
             return (
-              <Link key={n.href} href={n.href} className={linkClass(active)} aria-current={active ? (n.path ? "page" : "location") : undefined}>
+              <Link key={n.href} href={n.href} className={cn("rounded-full px-3 py-1.5 text-sm font-semibold transition-colors", pill(active))} aria-current={active ? (n.path ? "page" : "location") : undefined}>
                 {n.label}
               </Link>
             );
           })}
           {firstName && (
-            <Link href="/account" className={cn(linkClass(pathname === "/account"), "max-w-[8rem] truncate")}>
+            <Link href="/account" className={cn("max-w-[8rem] truncate rounded-full px-3 py-1.5 text-sm font-semibold transition-colors", pill(pathname === "/account"))}>
               {firstName}
             </Link>
           )}
-          <ThemeToggle />
+          {!loggedIn && (
+            <>
+              <Link href="/login" className={cn("ml-1 rounded-full px-3 py-1.5 text-sm font-semibold transition-colors", pill(pathname === "/login"))}>
+                Log in
+              </Link>
+              <Link
+                href="/signup"
+                className="ml-1 inline-flex h-9 items-center rounded-full bg-right px-4 text-sm font-semibold text-white shadow-sm hover:bg-right-dark"
+              >
+                Sign up
+              </Link>
+            </>
+          )}
+          <ThemeToggle className={headerControl} />
         </nav>
 
         <div className="flex items-center gap-1 md:hidden">
-          <ThemeToggle />
+          {!loggedIn && (
+            <Link href="/signup" className="inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-full bg-right px-3 text-sm font-semibold text-white">
+              Sign up
+            </Link>
+          )}
+          <ThemeToggle className={headerControl} />
           <Button
             variant="ghost"
             size="icon"
@@ -119,6 +130,7 @@ export function SiteHeader() {
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((o) => !o)}
+            className={headerControl}
           >
             {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </Button>
@@ -126,8 +138,8 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label="Main" className="border-t bg-background md:hidden">
-          <ul className="container flex flex-col py-2">
+        <nav id="mobile-nav" aria-label="Main" className="border-t border-white/10 bg-header md:hidden">
+          <ul className="container flex flex-col gap-1 py-3">
             {NAV.map((n) => {
               const active = isActive(n);
               return (
@@ -136,10 +148,7 @@ export function SiteHeader() {
                     href={n.href}
                     onClick={() => setOpen(false)}
                     aria-current={active ? (n.path ? "page" : "location") : undefined}
-                    className={cn(
-                      "flex items-center rounded-xl px-3 py-3 text-base font-semibold",
-                      active ? "bg-right text-white" : "text-mute hover:bg-left-tint hover:text-left-ink"
-                    )}
+                    className={cn("flex items-center rounded-full px-4 py-3 text-base font-semibold transition-colors", pill(active))}
                   >
                     {n.label}
                   </Link>
@@ -148,14 +157,25 @@ export function SiteHeader() {
             })}
             {firstName && (
               <li>
-                <Link href="/account" onClick={() => setOpen(false)} className={cn("flex items-center rounded-xl px-3 py-3 text-base font-semibold", pathname === "/account" ? "bg-right text-white" : "text-mute hover:bg-left-tint hover:text-left-ink")}>
+                <Link href="/account" onClick={() => setOpen(false)} className={cn("flex items-center rounded-full px-4 py-3 text-base font-semibold transition-colors", pill(pathname === "/account"))}>
                   {firstName}
+                </Link>
+              </li>
+            )}
+            {!loggedIn && (
+              <li className="mt-2 grid gap-2">
+                <Link href="/login" onClick={() => setOpen(false)} className={cn("flex items-center justify-center rounded-full px-4 py-3 text-base font-semibold transition-colors", pill(pathname === "/login"))}>
+                  Log in
+                </Link>
+                <Link href="/signup" onClick={() => setOpen(false)} className="flex items-center justify-center rounded-full bg-right px-4 py-3 text-base font-semibold text-white">
+                  Sign up
                 </Link>
               </li>
             )}
           </ul>
         </nav>
       )}
+      <BrandStrip className={studyBar ? "md:hidden" : undefined} />
     </header>
   );
 }
