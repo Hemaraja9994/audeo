@@ -6,9 +6,10 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { PwaRegister } from "@/components/pwa-register";
+import { SITE_URL } from "@/lib/subjects";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://audeo-baslp.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: { default: "Audeo · Praxis Series · BASLP Audiology", template: "%s · Audeo" },
   description:
     "2,000 MCQs for BASLP entrance and audiology/SLP job-entry exams, mapped to the RCI B.ASLP curriculum (2024-25).",

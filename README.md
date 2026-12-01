@@ -32,6 +32,8 @@ totals (2,000 MCQs, 71 chapters) are calculated automatically.
 | `/signup`  | Sign-up form (stub — nothing is sent yet)               |
 | `/install` | How to install the PWA on Android, iPhone/iPad and desktop |
 
+`public/_headers` sets Cloudflare caching and security headers.
+
 ## Design tokens — the audiogram palette
 
 Defined as CSS variables in `app/globals.css` and mapped in `tailwind.config.ts`.
@@ -55,7 +57,19 @@ Button fills stay at the 600 shade in dark mode so white text keeps ≥ 4.5:1 co
 icons in `/public` (SVG source plus PNG renders), and a small same-origin service worker in
 `/public/sw.js`.
 
-## Deploy
+## Deploy — Cloudflare Pages
 
-Push to GitHub and import the repo in Vercel (framework: Next.js, no settings needed).
-Suggested project name: `audeo-baslp` → `audeo-baslp.vercel.app`.
+The site is a **static export**: `pnpm build` writes everything to the `out/` folder.
+No server or functions are used.
+
+**Option A, drag and drop (no terminal):**
+Cloudflare dashboard → Workers & Pages → Create → Pages → *Upload assets* →
+project name `audeo-baslp` → drag in the contents of `out/` (or the `Audeo_site_upload.zip`) → Deploy.
+Site: `https://audeo-baslp.pages.dev`.
+
+**Option B, from GitHub (auto-deploy on every push):**
+Workers & Pages → Create → Pages → *Connect to Git* → pick the repo →
+Framework preset **Next.js (Static HTML Export)**, build command `pnpm build`,
+output directory `out`.
+
+If you use a different project name or a custom domain, update `SITE_URL` in `/lib/subjects.ts`.

@@ -99,5 +99,8 @@ export const TEAM = [
   "Mr. Abhilash",
 ];
 
+/** Public address of the site (change if you use a different Cloudflare Pages name or a custom domain). */
+export const SITE_URL = "https://audeo-baslp.pages.dev";
+
 export const BOOK_TITLE =
   "Praxis in Audiology: An MCQ Question Bank for BASLP Entrance and Job-Entry Examinations";

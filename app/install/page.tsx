@@ -14,7 +14,7 @@ const PLATFORMS: { icon: LucideIcon; title: string; browser: string; steps: stri
     title: "Android phone",
     browser: "Chrome",
     steps: [
-      "Open audeo-baslp.vercel.app in Chrome.",
+      "Open this Audeo site in Chrome.",
       "Tap the ⋮ menu at the top right.",
       "Tap “Install app” (or “Add to Home screen”).",
       "Confirm with “Install”. Audeo appears with your other apps.",
@@ -25,7 +25,7 @@ const PLATFORMS: { icon: LucideIcon; title: string; browser: string; steps: stri
     title: "iPhone or iPad",
     browser: "Safari",
     steps: [
-      "Open audeo-baslp.vercel.app in Safari.",
+      "Open this Audeo site in Safari.",
       "Tap the Share button (square with an upward arrow).",
       "Scroll down and tap “Add to Home Screen”.",
       "Tap “Add”. Open Audeo from your Home Screen.",
@@ -36,7 +36,7 @@ const PLATFORMS: { icon: LucideIcon; title: string; browser: string; steps: stri
     title: "Laptop or desktop",
     browser: "Chrome or Edge",
     steps: [
-      "Open audeo-baslp.vercel.app in Chrome or Microsoft Edge.",
+      "Open this Audeo site in Chrome or Microsoft Edge.",
       "Click the install icon at the right end of the address bar.",
       "Click “Install”.",
       "Audeo opens in its own window and appears in your Start menu or Dock.",
