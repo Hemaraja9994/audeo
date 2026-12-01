@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Audeo design tokens — the audiogram palette.
+  Right ear = red (O), Left ear = blue (X).
+  Values are space-separated RGB so Tailwind can apply opacity.
+*/
+@layer base {
+  :root {
+    --background: 255 255 255; /* white */
+    --surface: 248 250 252;    /* slate-50 */
+    --card: 255 255 255;
+    --ink: 15 23 42;           /* slate-900 */
+    --mute: 100 116 139;       /* slate-500 */
+    --border: 226 232 240;     /* slate-200 */
+    --grid: 226 232 240;
+
+    --right: 220 38 38;        /* red-600  — CTA fill */
+    --right-dark: 185 28 28;   /* red-700  — hover */
+    --right-tint: 254 242 242; /* red-50   — wash */
+    --right-ink: 220 38 38;    /* red text on surface */
+
+    --left: 37 99 235;         /* blue-600 */
+    --left-dark: 29 78 216;    /* blue-700 */
+    --left-tint: 239 246 255;  /* blue-50  — wash */
+    --left-ink: 37 99 235;     /* blue text on surface */
+  }
+
+  .dark {
+    --background: 15 23 42;    /* slate-900 */
+    --surface: 30 41 59;       /* slate-800 */
+    --card: 22 32 52;
+    --ink: 241 245 249;        /* slate-100 */
+    --mute: 148 163 184;       /* slate-400 */
+    --border: 51 65 85;        /* slate-700 */
+    --grid: 44 58 82;
+
+    /* Fills stay at 600 so white text keeps 4.5:1; text accents shift to 400 */
+    --right: 220 38 38;
+    --right-dark: 185 28 28;
+    --right-tint: 36 27 44;
+    --right-ink: 248 113 113;  /* red-400 */
+
+    --left: 37 99 235;
+    --left-dark: 29 78 216;
+    --left-tint: 23 37 64;
+    --left-ink: 96 165 250;    /* blue-400 */
+  }
+
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-background text-ink font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  section[id] { scroll-margin-top: 5rem; }
+
+  /* Default focus ring = blue (secondary). Primary controls override to red. */
+  :focus-visible { outline: 2px solid rgb(var(--left-ink)); outline-offset: 3px; border-radius: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Hero audiogram: lines draw in once, then sit still */
+@keyframes audeo-draw { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
+@keyframes audeo-pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: scale(1); } }
+.audeo-line { stroke-dasharray: var(--len); stroke-dashoffset: 0; animation: audeo-draw 1.6s ease-out both; }
+.audeo-line-left { animation-delay: .35s; }
+.audeo-mark { transform-box: fill-box; transform-origin: center; animation: audeo-pop .4s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .audeo-line, .audeo-mark { animation: none !important; stroke-dashoffset: 0; opacity: 1; }
+}

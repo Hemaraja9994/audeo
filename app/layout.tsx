@@ -1,0 +1,47 @@
+import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/lora";
+import "./globals.css";
+import { ThemeProvider } from "@/components/theme-provider";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import { PwaRegister } from "@/components/pwa-register";
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://audeo-baslp.vercel.app"),
+  title: { default: "Audeo · Praxis Series · BASLP Audiology", template: "%s · Audeo" },
+  description:
+    "2,000 MCQs for BASLP entrance and audiology/SLP job-entry exams, mapped to the RCI B.ASLP curriculum (2024-25).",
+  applicationName: "Audeo",
+  appleWebApp: { capable: true, title: "Audeo", statusBarStyle: "default" },
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }, { url: "/icon-192.png", sizes: "192x192", type: "image/png" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
+  openGraph: {
+    title: "Audeo · Praxis Series · BASLP Audiology",
+    description: "2,000 syllabus-mapped MCQs for BASLP audiology entrance and job-entry exams.",
+    type: "website",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#dc2626",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en-IN" suppressHydrationWarning>
+      <body className="flex min-h-screen flex-col">
+        <ThemeProvider>
+          <SiteHeader />
+          <main id="main" className="flex-1">{children}</main>
+          <SiteFooter />
+          <PwaRegister />
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}

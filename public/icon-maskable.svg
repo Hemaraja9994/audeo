@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Audeo</title>
+  <rect width="512" height="512" fill="#ffffff"/>
+  <g transform="translate(256 256) scale(0.72) translate(-256 -256)">
+    <path d="M256 72v368M72 256h368" stroke="#e2e8f0" stroke-width="12"/>
+    <circle cx="164" cy="164" r="62" fill="none" stroke="#dc2626" stroke-width="34"/>
+    <path d="M296 296l104 104M400 296l-104 104" stroke="#2563eb" stroke-width="34" stroke-linecap="round"/>
+  </g>
+</svg>
