@@ -67,7 +67,7 @@ Scores, streaks and flags are saved per account. The practice bank is the full b
 
 `pnpm build` writes the pages to `out/`. `worker/index.ts` answers `/api/*` and the rest of the site is static. The live name is `audeo`, which serves `https://audeo.praxis-series.workers.dev`.
 
-`wrangler.jsonc` already names the live D1 database `audeo-db` (`f7844e8a-bb74-4446-bdd3-4b0ff1ccb1a3`). Keep that `d1_databases` binding. Cloudflare Workers Builds deploys the Worker; it does not apply D1 migrations. If accounts are not ready yet, apply the existing migration once:
+`wrangler.jsonc` already names the live D1 database `audeo-db` (`f7844e8a-bb74-4446-bdd3-4b0ff1ccb1a3`). Keep that `d1_databases` binding. Preview builds use a separate database, `audeo-preview`, so a pull-request preview does not write to the live accounts. Cloudflare Workers Builds deploys the Worker; it does not apply D1 migrations. If accounts are not ready yet, apply the existing migration once:
 
 ```bash
 npx wrangler d1 migrations apply audeo-db --remote
