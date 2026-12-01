@@ -1,4 +1,4 @@
-import { QUESTIONS, questionById } from "../lib/bank";
+import { QUESTIONS, questionById } from "./bank";
 import { SUBJECTS } from "../lib/subjects";
 import {
   MOCK_SECONDS_PER_ITEM,

@@ -7,6 +7,8 @@
     "strict": true,
     "noEmit": true,
     "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
     "types": ["@cloudflare/workers-types"]
   },
   "include": ["./**/*.ts"]

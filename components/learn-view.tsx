@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Explanation, QuestionCard } from "@/components/question-card";
 import { ApiError, api } from "@/lib/client";
+import { CHAPTER_SESSION_SIZE } from "@/lib/study";
 import { SEMESTERS, subjectByCode } from "@/lib/subjects";
 import type { PaperView, ProgressResponse, PublicQuestion } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -41,7 +42,7 @@ export function LearnView() {
     try {
       const data = await api<{ paper: PaperView }>("/api/practice/start", {
         method: "POST",
-        body: JSON.stringify({ kind: "learn", subjects: [subjectCode], chapter, size: 10 }),
+        body: JSON.stringify({ kind: "learn", subjects: [subjectCode], chapter, size: CHAPTER_SESSION_SIZE }),
       });
       setPaper(data.paper);
       setIndex(0);
@@ -136,7 +137,7 @@ export function LearnView() {
         <p className="font-mono text-xs tracking-widest text-left-ink">LEARN BY SYLLABUS</p>
         <h1 className="mt-2 font-serif text-4xl font-semibold tracking-tight">Subject → chapter</h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-mute">
-          Fourteen audiology subjects in RCI order. Each chapter has a practice item. The book still lists the full MCQ count beside the name.
+          Fourteen audiology subjects in RCI order. Open a chapter to practise every item loaded for it.
         </p>
         {error && <p role="alert" className="mt-4 text-sm">{error}</p>}
         <div className="mt-8 space-y-8">
@@ -159,7 +160,10 @@ export function LearnView() {
                         <span className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted">
                           <span className="block h-full bg-left" style={{ width: `${item.practiceItems ? (item.done / item.practiceItems) * 100 : 0}%` }} />
                         </span>
-                        <span className="mt-2 text-sm text-mute">{item.done} of {item.practiceItems} practice items · book {item.bookMcqs} MCQs</span>
+                        <span className="mt-2 text-sm text-mute">
+                          {item.done} of {item.practiceItems} practice items
+                          {item.practiceItems === item.bookMcqs ? "" : ` · book lists ${item.bookMcqs}`}
+                        </span>
                       </button>
                     </li>
                   ))}
@@ -182,7 +186,7 @@ export function LearnView() {
       </p>
       <h1 className="mt-2 font-serif text-4xl font-semibold tracking-tight">{subject.title}</h1>
       <p className="mt-3 text-sm text-mute">
-        Book: {subject.mcqs} MCQs in {subject.chapters} chapters. Practice items answered: {done?.done ?? 0} of {done?.practiceItems ?? chapters.length}.
+        {done?.done ?? 0} of {done?.practiceItems ?? 0} MCQs answered across {subject.chapters} chapters.
       </p>
       {error && <p role="alert" className="mt-4 text-sm">{error}</p>}
       <ul className="mt-6 divide-y border-y">

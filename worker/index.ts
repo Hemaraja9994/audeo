@@ -1,4 +1,5 @@
 import { changePassword, forgot, login, logout, me, recover, resetWithToken, rotateRecovery, signup } from "./auth";
+import { QUESTIONS } from "./bank";
 import type { Env } from "./env";
 import { HttpError, assertOrigin, isMissingTable, json, readJson } from "./http";
 import {
@@ -20,7 +21,7 @@ async function route(request: Request, env: Env, url: URL): Promise<Response> {
   const { pathname } = url;
   const method = request.method;
   if (method === "GET" && pathname === "/api/health") {
-    return json({ ok: true, bank: true });
+    return json({ ok: true, bank: true, bankSize: QUESTIONS.length });
   }
 
   const body = method === "POST" ? await readJson(request) : {};
