@@ -8,7 +8,8 @@
  *  • STATS      — the four numbers in the stats strip
  *  • FEATURES   — the "Four ways to prepare" cards
  *  • QUALITY    — the bullet list under "Every item is built to a blueprint"
- *  • TEAM       — editorial team, in display order (also used in the footer)
+ *  • CONTRIBUTOR_GROUPS — Technical & Design, then Content & Editorial
+ *                        (team grid and footer both show the group headings)
  *
  *  Counts match Praxis_AUD_Master.xlsx (2,000 items, 71 chapters).
  * ─────────────────────────────────────────────────────────────
@@ -91,18 +92,26 @@ export const QUALITY = [
   "Flag-an-item option for readers to report concerns.",
 ];
 
-/** Display order matters — used for the team grid and the footer contributors line. */
-export const TEAM = [
-  "Ms. Spoorthi",
-  "Dr. Apoorva",
-  "Mr. Sumanth A V",
-  "Mr. Jasper P",
-  "Mr. Hemaraja Nayaka S",
-  "Ms. Jeevitha",
-  "Ms. Rashmi G V",
-  "Mr. Abhilash",
-  "Ms. Ashwini Pejathaya",
-];
+/** Order inside each group is the display order in the team grid and the footer. */
+export const CONTRIBUTOR_GROUPS = [
+  {
+    title: "Technical & Design",
+    names: ["Mr. Hemaraja Nayaka S", "Mr. Sumanth A V", "Ms. Jeevitha"],
+  },
+  {
+    title: "Content & Editorial",
+    names: [
+      "Ms. Spoorthi",
+      "Dr. Apoorva",
+      "Mr. Jasper P",
+      "Ms. Rashmi G V",
+      "Mr. Abhilash",
+      "Ms. Ashwini Pejathaya",
+    ],
+  },
+] as const;
+
+export const TEAM = CONTRIBUTOR_GROUPS.flatMap((group) => group.names);
 
 /** Public address of the site. */
 export const SITE_URL = "https://audeo.praxis-series.workers.dev";

@@ -20,7 +20,7 @@ pnpm start    # serve the production build
 
 **All text content lives in [`/lib/subjects.ts`](lib/subjects.ts)**: the 14 subjects and their
 MCQ/chapter counts, the stats strip, the four feature cards, the quality-standards list and the
-editorial team (whose order also drives the footer contributors line). Edit that one file;
+contributor groups (Technical & Design, and Content & Editorial). Both headings appear in the team grid and the footer. Edit that one file;
 totals (2,000 MCQs, 71 chapters) are calculated automatically.
 
 ## Routes
