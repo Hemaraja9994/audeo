@@ -67,13 +67,28 @@ Scores, streaks and flags are saved per account. The open practice set has one i
 
 `pnpm build` writes the pages to `out/`. `worker/index.ts` answers `/api/*` and the rest of the site is static. The live name is `audeo`, which serves `https://audeo.praxis-series.workers.dev`.
 
-The database id in `wrangler.jsonc` is a local placeholder. A real database is created once, from the project folder, after `npx wrangler login`:
+Accounts stay switched off until a real database is attached. `wrangler.jsonc` deliberately has no database id: a made-up id makes the Cloudflare Git build fail immediately.
+
+From the project folder, after `npx wrangler login`:
 
 ```bash
 npx wrangler d1 create audeo-db
 ```
 
-Copy the `database_id` it prints into `d1_databases` in `wrangler.jsonc`, then:
+Copy the `database_id` it prints. In `wrangler.jsonc`, just above `"observability"`, add:
+
+```jsonc
+"d1_databases": [
+  {
+    "binding": "DB",
+    "database_name": "audeo-db",
+    "database_id": "paste-the-printed-id-here",
+    "migrations_dir": "migrations"
+  }
+],
+```
+
+Then:
 
 ```bash
 npx wrangler d1 migrations apply audeo-db --remote
