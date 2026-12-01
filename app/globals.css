@@ -26,6 +26,10 @@
     --left-dark: 29 78 216;    /* blue-700 */
     --left-tint: 239 246 255;  /* blue-50  — wash */
     --left-ink: 37 99 235;     /* blue text on surface */
+
+    --good: 21 128 61;         /* green-700 */
+    --good-ink: 21 128 61;
+    --good-tint: 240 253 244;  /* green-50 */
   }
 
   .dark {
@@ -47,7 +51,15 @@
     --left-dark: 29 78 216;
     --left-tint: 23 37 64;
     --left-ink: 96 165 250;    /* blue-400 */
+
+    --good: 22 163 74;
+    --good-ink: 134 239 172;   /* green-300, readable on the dark wash */
+    --good-tint: 20 40 32;
   }
+
+@media (max-width: 767px) {
+  body.has-tabbar { padding-bottom: 4.75rem; }
+}
 
   * { @apply border-border; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }

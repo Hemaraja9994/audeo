@@ -15,8 +15,12 @@ export function SiteFooter() {
         <div className="space-y-3">
           <Wordmark />
           <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2 pt-2">
+            <Link href="/#try" className="hover:text-left-ink">Try an item</Link>
             <Link href="/#features" className="hover:text-left-ink">Features</Link>
             <Link href="/#subjects" className="hover:text-left-ink">Subjects</Link>
+            <Link href="/study" className="hover:text-left-ink">Study desk</Link>
+            <Link href="/weekly" className="hover:text-left-ink">Weekly test</Link>
+            <Link href="/progress" className="hover:text-left-ink">Progress</Link>
             <Link href="/#team" className="hover:text-left-ink">Team</Link>
             <Link href="/install" className="hover:text-left-ink">Install app</Link>
           </nav>

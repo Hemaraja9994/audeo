@@ -1,4 +1,5 @@
-import { SEMESTERS, SUBJECTS, TOTAL_CHAPTERS, TOTAL_MCQS } from "@/lib/subjects";
+import Link from "next/link";
+import { SEMESTERS, SUBJECTS, TOTAL_CHAPTERS, TOTAL_MCQS, subjectSlug } from "@/lib/subjects";
 import { cn } from "@/lib/utils";
 import { SectionHeading } from "./section-heading";
 
@@ -31,15 +32,18 @@ export function Subjects() {
                 </h3>
                 <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {list.map((s) => (
-                    <li key={s.code} className="rounded-2xl border bg-card p-5 shadow-sm">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-mute">
-                        Part {s.part} · <span className={red ? "text-right-ink" : "text-left-ink"}>{s.code}</span>
-                      </p>
-                      <p className="mt-2 text-base font-semibold leading-snug text-ink">{s.title}</p>
-                      <p className="mt-3 text-sm text-mute">
-                        <span className="font-semibold text-ink">{s.mcqs}</span> MCQs ·{" "}
-                        <span className="font-semibold text-ink">{s.chapters}</span> chapters
-                      </p>
+                    <li key={s.code}>
+                      <Link href={`/learn/${subjectSlug(s.code)}`} className="block h-full rounded-2xl border bg-card p-5 shadow-sm hover:border-left">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-mute">
+                          Part {s.part} · <span className={red ? "text-right-ink" : "text-left-ink"}>{s.code}</span>
+                        </p>
+                        <p className="mt-2 text-base font-semibold leading-snug text-ink">{s.title}</p>
+                        <p className="mt-3 text-sm text-mute">
+                          <span className="font-semibold text-ink">{s.mcqs}</span> MCQs ·{" "}
+                          <span className="font-semibold text-ink">{s.chapters}</span> chapters
+                        </p>
+                        <p className="mt-3 text-sm font-semibold text-left-ink">Open sample items</p>
+                      </Link>
                     </li>
                   ))}
                 </ul>

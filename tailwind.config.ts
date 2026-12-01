@@ -20,6 +20,7 @@ const config: Config = {
         // Audiogram palette — Right ear (red), Left ear (blue)
         right: { DEFAULT: v("right"), dark: v("right-dark"), tint: v("right-tint"), ink: v("right-ink") },
         left: { DEFAULT: v("left"), dark: v("left-dark"), tint: v("left-tint"), ink: v("left-ink") },
+        good: { DEFAULT: v("good"), ink: v("good-ink"), tint: v("good-tint") },
         ring: v("left-ink"),
         primary: { DEFAULT: v("right"), foreground: "rgb(255 255 255 / <alpha-value>)" },
         secondary: { DEFAULT: v("left-tint"), foreground: v("left-ink") },

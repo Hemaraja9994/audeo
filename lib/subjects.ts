@@ -58,22 +58,30 @@ export const FEATURES = [
   {
     icon: "syllabus",
     title: "Learn by syllabus",
-    body: "Browse by subject → unit → chapter, in the order of the RCI B.ASLP curriculum.",
+    body: "Browse by subject and chapter, in the order of the RCI B.ASLP curriculum. Each item shows the answer, the reason, and the source.",
+    href: "/learn",
+    cta: "Open the syllabus",
   },
   {
     icon: "custom",
     title: "Build your own practice",
-    body: "Filter by subject, chapter, difficulty, Bloom level, case-based only, unseen items or past mistakes.",
+    body: "Filter by semester, subject, difficulty, Bloom level, case-based items, unseen items or past mistakes.",
+    href: "/practice",
+    cta: "Build a set",
   },
   {
     icon: "mock",
     title: "Mock Praxis exams",
-    body: "Timed, full-length papers that mirror the pace of entrance and job-entry examinations.",
+    body: "A timed paper with a question palette, flags, and a subject-wise score when you submit. The clock submits the paper if time runs out.",
+    href: "/mock",
+    cta: "Try a paper",
   },
   {
     icon: "weekly",
     title: "Weekly tests",
-    body: "A fresh 50-item quiz released every Monday to keep your revision on schedule.",
+    body: "A fresh set each Monday, drawn from the items on this site, so revision has a rhythm between classes.",
+    href: "/weekly",
+    cta: "See this week",
   },
 ] as const;
 
@@ -99,8 +107,28 @@ export const TEAM = [
   "Mr. Abhilash",
 ];
 
-/** Public address of the site (change if you use a different Cloudflare Pages name or a custom domain). */
-export const SITE_URL = "https://audeo-baslp.pages.dev";
+/** Public address of the site. */
+export const SITE_URL = "https://audeo.praxis-series.workers.dev";
+
+/** URL slug for a subject code such as B1.2 → b1-2. Dots are awkward in static paths. */
+export function subjectSlug(code: string) {
+  return code.toLowerCase().replace(/\./g, "-");
+}
+
+export function subjectFromSlug(slug: string) {
+  return SUBJECTS.find((s) => subjectSlug(s.code) === slug);
+}
+
+export const STAGES = [
+  "BASLP 1st year",
+  "BASLP 2nd year",
+  "BASLP 3rd year",
+  "BASLP internship",
+  "Graduate preparing for a job or MSc",
+  "MSc / PG student",
+  "Faculty / clinician",
+  "Other",
+] as const;
 
 export const BOOK_TITLE =
   "Praxis in Audiology: An MCQ Question Bank for BASLP Entrance and Job-Entry Examinations";
