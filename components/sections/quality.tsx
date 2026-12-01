@@ -7,7 +7,7 @@ export function Quality() {
   return (
     <section id="quality" aria-labelledby="quality-title" className="bg-right-tint py-16 sm:py-24">
       <div className="container">
-        <SectionHeading id="quality-title" eyebrow="Quality standards" title="Every item is built to a blueprint" />
+        <SectionHeading id="quality-title" eyebrow="Quality standards" title="Every item is built to a blueprint" tone="left" />
         <div className="mt-8 max-w-xl">
           <p className="text-sm text-mute">Difficulty mix the bank is built towards</p>
           <div className="mt-2 flex h-11 overflow-hidden rounded-xl text-xs font-semibold">

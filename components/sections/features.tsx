@@ -14,7 +14,7 @@ const ICONS: Record<(typeof FEATURES)[number]["icon"], LucideIcon> = {
 
 export function Features() {
   return (
-    <section id="features" aria-labelledby="features-title" className="py-16 sm:py-24">
+    <section id="features" aria-labelledby="features-title" className="bg-muted py-16 sm:py-24">
       <div className="container">
         <SectionHeading id="features-title" eyebrow="Features" title="Four ways to prepare" />
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

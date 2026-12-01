@@ -10,6 +10,7 @@ export function Subjects() {
         <SectionHeading
           id="subjects-title"
           eyebrow="Subjects"
+          tone="right"
           title="Subjects by semester"
           lede={`${SUBJECTS.length} audiology subjects, ${TOTAL_CHAPTERS} chapters and ${TOTAL_MCQS.toLocaleString("en-IN")} MCQs, following the RCI B.ASLP curriculum.`}
         />

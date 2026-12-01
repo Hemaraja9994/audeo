@@ -6,7 +6,7 @@ export function Team() {
   return (
     <section id="team" aria-labelledby="team-title" className="py-16 sm:py-24">
       <div className="container">
-        <SectionHeading id="team-title" eyebrow="Team" title="Editorial team" />
+        <SectionHeading id="team-title" eyebrow="Team" title="Editorial team" tone="left" />
         <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {TEAM.map((name, i) => (
             <li

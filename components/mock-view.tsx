@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { MarkedHeading } from "@/components/marked-heading";
 import { ExamRunner } from "@/components/exam-runner";
 import { ApiError, api } from "@/lib/client";
 import { MOCK_SECONDS_PER_ITEM, MOCK_SIZE } from "@/lib/study";
@@ -40,11 +41,12 @@ export function MockView() {
 
   return (
     <div className="container max-w-2xl py-8 pb-28">
-      <p className="font-mono text-xs tracking-widest text-right-ink">MOCK PRAXIS EXAM</p>
-      <h1 className="mt-2 font-serif text-4xl font-semibold tracking-tight">Sample paper</h1>
-      <p className="mt-3 text-sm leading-relaxed text-mute">
-        {MOCK_SIZE} items, one minute each, drawn across subjects. A full entrance paper is longer. This one trains the same habits: a running clock, free movement, and explanations only after you submit.
-      </p>
+      <MarkedHeading
+        as="h1"
+        eyebrow="Mock exam"
+        title="Sample paper"
+        lede={`${MOCK_SIZE} items, one minute each, drawn across subjects. A full entrance paper is longer. This one trains the same habits: a running clock, free movement, and explanations only after you submit.`}
+      />
       <dl className="mt-6 grid grid-cols-3 border-y py-4">
         <div><dt className="font-serif text-3xl">{MOCK_SIZE}</dt><dd className="text-sm text-mute">items</dd></div>
         <div><dt className="font-serif text-3xl">{Math.round((MOCK_SIZE * MOCK_SECONDS_PER_ITEM) / 60)}</dt><dd className="text-sm text-mute">minutes</dd></div>

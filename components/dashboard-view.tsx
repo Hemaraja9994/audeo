@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { MarkedHeading } from "@/components/marked-heading";
 import { ApiError, api } from "@/lib/client";
 import type { Bloom, ProgressResponse } from "@/lib/types";
 import { useAuth } from "@/components/auth-provider";
@@ -37,15 +38,18 @@ export function DashboardView() {
 
   return (
     <div className="container py-8 pb-24 md:pb-12">
-      <p className="text-sm text-mute">{today}</p>
-      <h1 className="mt-1 font-serif text-4xl font-semibold tracking-tight">Welcome back, {first}</h1>
-      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-mute">
-        {data
-          ? data.bankSize === data.bookSize
-            ? `All ${data.bankSize.toLocaleString("en-IN")} syllabus-mapped MCQs are loaded. Every score is saved to your account.`
-            : `${data.bankSize.toLocaleString("en-IN")} MCQs are loaded. The book lists ${data.bookSize.toLocaleString("en-IN")}. Every score is saved to your account.`
-          : "Every score is saved to your account."}
-      </p>
+      <MarkedHeading
+        as="h1"
+        eyebrow="Dashboard"
+        title={`Welcome back, ${first}`}
+        lede={`${today}. ${
+          data
+            ? data.bankSize === data.bookSize
+              ? `All ${data.bankSize.toLocaleString("en-IN")} syllabus-mapped MCQs are loaded. Every score is saved to your account.`
+              : `${data.bankSize.toLocaleString("en-IN")} MCQs are loaded. The book lists ${data.bookSize.toLocaleString("en-IN")}. Every score is saved to your account.`
+            : "Every score is saved to your account."
+        }`}
+      />
       {error && <p role="alert" className="mt-4 rounded-xl bg-right-tint px-4 py-3 text-sm">{error}</p>}
       {!data && !error && <p className="mt-6 text-sm text-mute" role="status">Loading your progress…</p>}
       {data && (
