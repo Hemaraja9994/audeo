@@ -1,19 +1,31 @@
 {
-  // Audeo is a fully static Next.js export (next.config.mjs → output: "export").
-  // This file stops Cloudflare's auto-setup from trying the OpenNext server
-  // adapter (which rejects Next 14) and serves the /out folder as static assets.
+  // Audeo: static Next.js export in /out, plus a Worker for accounts and scores.
+  // The Worker runs only for /api. Pages are still static assets.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "audeo",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-11-29",
-  // Builds the site before every deploy, so the dashboard needs no build command.
   "build": {
     "command": "pnpm run build"
   },
   "assets": {
     "directory": "./out",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
   },
+  // Replace database_id after `npx wrangler d1 create audeo-db`.
+  // The placeholder lets this copy run locally. Deploy will not attach a real
+  // database until the id from that command is pasted here.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "audeo-db",
+      "database_id": "00000000-0000-0000-0000-000000000001",
+      "migrations_dir": "migrations"
+    }
+  ],
   "observability": {
     "enabled": true
   }

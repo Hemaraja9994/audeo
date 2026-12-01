@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BookOpen, CalendarCheck, SlidersHorizontal, Timer, type LucideIcon } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { FEATURES } from "@/lib/subjects";
@@ -22,7 +23,7 @@ export function Features() {
             const red = i % 2 === 0;
             return (
               <li key={f.title}>
-                <Card className="h-full">
+                <Card className="h-full transition-colors hover:border-left">
                   <CardHeader>
                     <span
                       className={cn(
@@ -36,6 +37,9 @@ export function Features() {
                   </CardHeader>
                   <CardContent>
                     <p className="text-sm leading-relaxed text-mute">{f.body}</p>
+                    <Link href={f.href} className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-left-ink">
+                      Open
+                    </Link>
                   </CardContent>
                 </Card>
               </li>

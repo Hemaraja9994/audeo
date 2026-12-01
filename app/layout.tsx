@@ -3,8 +3,10 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/lora";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
+import { AuthProvider } from "@/components/auth-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { AppNav } from "@/components/app-nav";
 import { PwaRegister } from "@/components/pwa-register";
 import { SITE_URL } from "@/lib/subjects";
 
@@ -37,10 +39,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-IN" suppressHydrationWarning>
       <body className="flex min-h-screen flex-col">
         <ThemeProvider>
-          <SiteHeader />
-          <main id="main" className="flex-1">{children}</main>
-          <SiteFooter />
-          <PwaRegister />
+          <AuthProvider>
+            <SiteHeader />
+            <AppNav />
+            <main id="main" className="flex-1">{children}</main>
+            <SiteFooter />
+            <PwaRegister />
+          </AuthProvider>
         </ThemeProvider>
       </body>
     </html>

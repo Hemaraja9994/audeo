@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SEMESTERS, SUBJECTS, TOTAL_CHAPTERS, TOTAL_MCQS } from "@/lib/subjects";
 import { cn } from "@/lib/utils";
 import { SectionHeading } from "./section-heading";
@@ -31,7 +32,8 @@ export function Subjects() {
                 </h3>
                 <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {list.map((s) => (
-                    <li key={s.code} className="rounded-2xl border bg-card p-5 shadow-sm">
+                    <li key={s.code}>
+                      <Link href={`/learn?subject=${encodeURIComponent(s.code)}`} className="block rounded-2xl border bg-card p-5 shadow-sm transition-colors hover:border-left">
                       <p className="text-xs font-semibold uppercase tracking-wider text-mute">
                         Part {s.part} · <span className={red ? "text-right-ink" : "text-left-ink"}>{s.code}</span>
                       </p>
@@ -40,6 +42,7 @@ export function Subjects() {
                         <span className="font-semibold text-ink">{s.mcqs}</span> MCQs ·{" "}
                         <span className="font-semibold text-ink">{s.chapters}</span> chapters
                       </p>
+                      </Link>
                     </li>
                   ))}
                 </ul>
