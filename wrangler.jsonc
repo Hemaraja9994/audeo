@@ -16,5 +16,8 @@
   },
   "observability": {
     "enabled": true
-  }
+  },
+  // Pull-request builds run `wrangler preview`, which refuses to start
+  // without this block. Assets and compatibility stay at the top level.
+  "previews": {}
 }
