@@ -1,7 +1,7 @@
 /* Audeo service worker — minimal, same-origin only.
    Caches pages you have visited so the shell opens offline. No external calls. */
-const CACHE = "audeo-v1";
-const SHELL = ["/", "/install", "/login", "/signup"];
+const CACHE = "audeo-v2";
+const SHELL = ["/", "/install", "/login", "/signup", "/study", "/learn", "/practice", "/mock", "/weekly", "/progress"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

@@ -26,13 +26,15 @@ export function Hero() {
               <Link href="/login">I already have an account</Link>
             </Button>
           </div>
-          <Link
-            href="/install"
-            className="mt-5 inline-flex items-center gap-1.5 rounded-md text-sm font-semibold text-left-ink underline-offset-4 hover:underline"
-          >
-            <Download className="h-4 w-4" aria-hidden="true" />
-            Install app
-          </Link>
+          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+            <Link href="#try" className="rounded-md text-sm font-semibold text-left-ink underline-offset-4 hover:underline">
+              Try an item
+            </Link>
+            <Link href="/install" className="inline-flex items-center gap-1.5 rounded-md text-sm font-semibold text-left-ink underline-offset-4 hover:underline">
+              <Download className="h-4 w-4" aria-hidden="true" />
+              Install app
+            </Link>
+          </div>
         </div>
         <div className="mx-auto w-full max-w-lg lg:max-w-none">
           <HeroAudiogram />

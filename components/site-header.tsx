@@ -7,16 +7,46 @@ import { Menu, X } from "lucide-react";
 import { Wordmark } from "@/components/logo-mark";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
+import { useAccount } from "@/components/study/use-account";
 import { cn } from "@/lib/utils";
 
 type NavItem = { label: string; href: string; section?: string; path?: string };
 
 const NAV: NavItem[] = [
+  { label: "Try an item", href: "/#try", section: "try" },
   { label: "Features", href: "/#features", section: "features" },
   { label: "Subjects", href: "/#subjects", section: "subjects" },
   { label: "Install app", href: "/install", path: "/install" },
-  { label: "Log in", href: "/login", path: "/login" },
 ];
+
+function AccountActions({
+  accountName,
+  onLogout,
+  stacked = false,
+}: {
+  accountName: string | null;
+  onLogout: () => void;
+  stacked?: boolean;
+}) {
+  if (accountName) {
+    return (
+      <div className={cn("flex items-center gap-2", stacked && "flex-col items-stretch")}>
+        <Button asChild size="sm">
+          <Link href="/study">Study desk</Link>
+        </Button>
+        <Button variant="ghost" size="sm" onClick={onLogout}>Log out</Button>
+      </div>
+    );
+  }
+  return (
+    <div className={cn("flex items-center gap-2", stacked && "flex-col items-stretch")}>
+      <Link href="/login" className="rounded-md px-1 py-2 text-sm font-medium text-mute hover:text-left-ink">Log in</Link>
+      <Button asChild size="sm">
+        <Link href="/signup">Create free account</Link>
+      </Button>
+    </div>
+  );
+}
 
 /** Tracks which landing-page section is in view, for the red active underline. */
 function useActiveSection(enabled: boolean) {
@@ -49,6 +79,7 @@ export function SiteHeader() {
   const pathname = usePathname();
   const activeSection = useActiveSection(pathname === "/");
   const [open, setOpen] = useState(false);
+  const { account, logout } = useAccount();
   useEffect(() => setOpen(false), [pathname]);
 
   const isActive = (n: NavItem) => (n.path ? pathname === n.path : n.section === activeSection);
@@ -73,7 +104,7 @@ export function SiteHeader() {
           <Wordmark />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-6 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-5 lg:flex">
           {NAV.map((n) => {
             const active = isActive(n);
             return (
@@ -82,10 +113,16 @@ export function SiteHeader() {
               </Link>
             );
           })}
+          <AccountActions accountName={account?.name ?? null} onLogout={logout} />
           <ThemeToggle />
         </nav>
 
-        <div className="flex items-center gap-1 md:hidden">
+        <div className="flex items-center gap-1 lg:hidden">
+          {account ? (
+            <Button asChild size="sm">
+              <Link href="/study">Study</Link>
+            </Button>
+          ) : null}
           <ThemeToggle />
           <Button
             variant="ghost"
@@ -101,7 +138,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label="Main" className="border-t bg-background md:hidden">
+        <nav id="mobile-nav" aria-label="Main" className="border-t bg-background lg:hidden">
           <ul className="container flex flex-col py-2">
             {NAV.map((n) => {
               const active = isActive(n);
@@ -121,6 +158,9 @@ export function SiteHeader() {
                 </li>
               );
             })}
+            <li className="px-3 py-3">
+              <AccountActions accountName={account?.name ?? null} onLogout={logout} stacked />
+            </li>
           </ul>
         </nav>
       )}

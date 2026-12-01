@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BookOpen, CalendarCheck, SlidersHorizontal, Timer, type LucideIcon } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { FEATURES } from "@/lib/subjects";
@@ -22,22 +23,25 @@ export function Features() {
             const red = i % 2 === 0;
             return (
               <li key={f.title}>
-                <Card className="h-full">
-                  <CardHeader>
-                    <span
-                      className={cn(
-                        "mb-2 inline-flex h-11 w-11 items-center justify-center rounded-xl",
-                        red ? "bg-right-tint text-right-ink" : "bg-left-tint text-left-ink"
-                      )}
-                    >
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <CardTitle>{f.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm leading-relaxed text-mute">{f.body}</p>
-                  </CardContent>
-                </Card>
+                <Link href={f.href} className="block h-full rounded-2xl focus-visible:outline-none">
+                  <Card className="h-full transition-colors hover:border-left">
+                    <CardHeader>
+                      <span
+                        className={cn(
+                          "mb-2 inline-flex h-11 w-11 items-center justify-center rounded-xl",
+                          red ? "bg-right-tint text-right-ink" : "bg-left-tint text-left-ink"
+                        )}
+                      >
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <CardTitle>{f.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm leading-relaxed text-mute">{f.body}</p>
+                      <p className={cn("mt-4 text-sm font-semibold", red ? "text-right-ink" : "text-left-ink")}>{f.cta}</p>
+                    </CardContent>
+                  </Card>
+                </Link>
               </li>
             );
           })}

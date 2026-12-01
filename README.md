@@ -18,19 +18,33 @@ pnpm start    # serve the production build
 
 ## Editing content
 
-**All text content lives in [`/lib/subjects.ts`](lib/subjects.ts)**: the 14 subjects and their
+**Landing copy lives in [`/lib/subjects.ts`](lib/subjects.ts)**: the 14 subjects and their
 MCQ/chapter counts, the stats strip, the four feature cards, the quality-standards list and the
 editorial team (whose order also drives the footer contributors line). Edit that one file;
 totals (2,000 MCQs, 71 chapters) are calculated automatically.
+
+**Sample questions live in [`/lib/bank.ts`](lib/bank.ts).** The study desk practises this reviewed
+sample (every subject is represented). The landing page still states the book total of 2,000.
+Replace the `ITEMS` array when the full bank is ready; the desk does not need a rewrite.
+
+Accounts and scores are stored in the browser (`localStorage`), not on a server. They survive
+refresh and an installed PWA on that device. They do not travel to another phone, and there is
+no password-reset email. Nothing in the account is sent off the device.
 
 ## Routes
 
 | Route      | What it is                                              |
 |------------|---------------------------------------------------------|
-| `/`        | Landing page (`#features`, `#subjects`, `#quality`, `#team`) |
-| `/login`   | Log-in form (stub — nothing is sent yet)                |
-| `/signup`  | Sign-up form (stub — nothing is sent yet)               |
-| `/install` | How to install the PWA on Android, iPhone/iPad and desktop |
+| `/`          | Landing page (`#try`, `#features`, `#subjects`, `#quality`, `#team`) |
+| `/signup`    | Create an account saved in this browser                      |
+| `/login`     | Log in on the same device                                    |
+| `/study`     | Study desk: continue, weekly set, accuracy, mistakes         |
+| `/learn`     | Subjects and sample chapters                                 |
+| `/practice`  | Build a filtered practice set                                |
+| `/mock`      | Timed sample paper with a subject-wise score                 |
+| `/weekly`    | This week's set (a new mix each Monday)                      |
+| `/progress`  | Scores, sittings and flagged concerns                        |
+| `/install`   | How to install the PWA on Android, iPhone/iPad and desktop   |
 
 `public/_headers` sets Cloudflare caching and security headers.
 
@@ -57,19 +71,19 @@ Button fills stay at the 600 shade in dark mode so white text keeps ≥ 4.5:1 co
 icons in `/public` (SVG source plus PNG renders), and a small same-origin service worker in
 `/public/sw.js`.
 
-## Deploy — Cloudflare Pages
+## Deploy — Cloudflare Workers
 
 The site is a **static export**: `pnpm build` writes everything to the `out/` folder.
-No server or functions are used.
+Accounts and scores stay in the visitor’s browser. There is no database and no server function.
 
-**Option A, drag and drop (no terminal):**
-Cloudflare dashboard → Workers & Pages → Create → Pages → *Upload assets* →
-project name `audeo-baslp` → drag in the contents of `out/` (or the `Audeo_site_upload.zip`) → Deploy.
-Site: `https://audeo-baslp.pages.dev`.
+The live site is the Worker named `audeo` (`wrangler.jsonc`). From this folder, after
+`pnpm install` and `npx wrangler login`:
 
-**Option B, from GitHub (auto-deploy on every push):**
-Workers & Pages → Create → Pages → *Connect to Git* → pick the repo →
-Framework preset **Next.js (Static HTML Export)**, build command `pnpm build`,
-output directory `out`.
+```bash
+pnpm deploy
+```
 
-If you use a different project name or a custom domain, update `SITE_URL` in `/lib/subjects.ts`.
+That builds the site and publishes it to https://audeo.praxis-series.workers.dev/.
+There is no GitHub Action in this repo, so a push does not deploy by itself.
+
+`SITE_URL` in `/lib/subjects.ts` should stay in step with that address.
