@@ -106,7 +106,7 @@ export const CONTRIBUTOR_GROUPS = [
       "Mr. Jasper P",
       "Ms. Rashmi G V",
       "Mr. Abhilash",
-      "Ms. Ashwini Pejathaya",
+      "Ms. Ashwini P R",
     ],
   },
 ] as const;
