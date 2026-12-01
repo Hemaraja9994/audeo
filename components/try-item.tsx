@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { MarkedHeading } from "@/components/marked-heading";
 import { Explanation, QuestionCard } from "@/components/question-card";
 import { SAMPLE_QUESTIONS } from "@/lib/samples";
 import { chapterTitle, subjectByCode } from "@/lib/subjects";
@@ -32,14 +33,13 @@ export function TryItem() {
   return (
     <section id="try" aria-labelledby="try-title" className="py-16 sm:py-24">
       <div className="container grid items-start gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-        <div className="max-w-md">
-          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-right-ink">Try an item</p>
-          <h2 id="try-title" className="mt-2 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            Every answer comes with a reason and a source.
-          </h2>
-          <p className="mt-3 text-base leading-relaxed text-mute">
-            Pick an option. You will see why it is the best answer, the difficulty, the Bloom level, and the reference it is built on.
-          </p>
+        <div>
+          <MarkedHeading
+            id="try-title"
+            eyebrow="Try an item"
+            title="Every answer comes with a reason and a source."
+            lede="Pick an option. You will see why it is the best answer, the difficulty, the Bloom level, and the reference it is built on."
+          />
           <div className="mt-5 flex flex-wrap gap-2">
             {SAMPLE_QUESTIONS.map((sample, sampleIndex) => {
               const on = sampleIndex === index;

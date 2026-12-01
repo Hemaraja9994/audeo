@@ -34,15 +34,15 @@ export function AppNav() {
                 href={tab.href}
                 aria-current={on ? "page" : undefined}
                 className={cn(
-                  "rounded-lg px-3 py-2 text-sm font-semibold",
-                  on ? "bg-right-tint text-ink" : "text-mute hover:text-ink"
+                  "rounded-full px-3 py-2 text-sm font-semibold",
+                  on ? "bg-ink text-background" : "text-mute hover:bg-left-tint hover:text-ink"
                 )}
               >
                 {tab.label}
               </Link>
             );
           })}
-          <Link href="/weekly" className={cn("rounded-lg px-3 py-2 text-sm font-semibold", pathname === "/weekly" ? "bg-left-tint text-ink" : "text-mute hover:text-ink")}>
+          <Link href="/weekly" className={cn("rounded-full px-3 py-2 text-sm font-semibold", pathname === "/weekly" ? "bg-left text-white" : "text-mute hover:bg-left-tint hover:text-ink")}>
             Weekly
           </Link>
         </div>
@@ -61,10 +61,11 @@ export function AppNav() {
                   href={tab.href}
                   aria-current={on ? "page" : undefined}
                   className={cn(
-                    "flex min-h-14 flex-col items-center justify-center text-xs font-semibold",
+                    "flex min-h-14 flex-col items-center justify-center gap-1 text-xs font-semibold",
                     on ? "text-right-ink" : "text-mute"
                   )}
                 >
+                  <span aria-hidden="true" className={cn("h-1 w-8 rounded-full", on ? "bg-right" : "bg-transparent")} />
                   {tab.label}
                 </Link>
               </li>

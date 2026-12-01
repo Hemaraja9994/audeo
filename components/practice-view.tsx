@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import { MarkedHeading } from "@/components/marked-heading";
 import { Explanation, QuestionCard } from "@/components/question-card";
 import { ApiError, api } from "@/lib/client";
 import { SUBJECTS } from "@/lib/subjects";
@@ -180,8 +181,7 @@ export function PracticeView() {
   const sessionCount = matchCount === null ? "…" : Math.min(filters.size, matchCount);
   return (
     <div className="container max-w-3xl py-8 pb-28">
-      <p className="font-mono text-xs tracking-widest text-right-ink">BUILD YOUR OWN PRACTICE</p>
-      <h1 className="mt-2 font-serif text-4xl font-semibold tracking-tight">What do you want to drill?</h1>
+      <MarkedHeading as="h1" eyebrow="Practice" title="What do you want to drill?" />
       <div className="mt-6 space-y-5 rounded-2xl border bg-card p-5">
         <FilterRow label="Subject">
           <Chip on={filters.subjects.length === 0} onClick={() => setFilters((current) => ({ ...current, subjects: [] }))}>All subjects</Chip>

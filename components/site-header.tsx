@@ -31,11 +31,10 @@ function useActiveSection(enabled: boolean) {
     const ids = navItems(false).filter((n) => n.section).map((n) => n.section!);
     const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     const onScroll = () => {
-      const mid = window.innerHeight * 0.35;
+      const mark = 96;
       let current: string | null = null;
       for (const el of els) {
-        const r = el.getBoundingClientRect();
-        if (r.top <= mid && r.bottom > mid) current = el.id;
+        if (el.getBoundingClientRect().top <= mark) current = el.id;
       }
       setActive(current);
     };
@@ -55,21 +54,34 @@ export function SiteHeader() {
   const { user } = useAuth();
   const activeSection = useActiveSection(pathname === "/");
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const NAV = navItems(Boolean(user));
   const firstName = user?.name.split(" ")[0];
   useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const isActive = (n: NavItem) => (n.path ? pathname === n.path : n.section === activeSection);
 
   const linkClass = (active: boolean) =>
     cn(
-      "relative rounded-md px-1 py-2 text-sm font-medium transition-colors hover:text-left-ink",
-      "after:absolute after:inset-x-1 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-right after:transition-opacity",
-      active ? "text-ink after:opacity-100" : "text-mute after:opacity-0"
+      "rounded-full px-3 py-1.5 text-sm font-semibold transition-colors",
+      active ? "bg-right text-white shadow-sm" : "text-mute hover:bg-left-tint hover:text-left-ink"
     );
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
+    <header
+      className={cn(
+        "sticky top-0 z-40 border-b backdrop-blur-md transition-[box-shadow,background-color,border-color] duration-200",
+        scrolled || open
+          ? "border-border bg-background/95 shadow-[0_10px_28px_-18px_rgba(15,23,42,0.55)] dark:shadow-[0_12px_28px_-16px_rgba(0,0,0,0.75)]"
+          : "border-transparent bg-background/80"
+      )}
+    >
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-right focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
@@ -125,8 +137,8 @@ export function SiteHeader() {
                     onClick={() => setOpen(false)}
                     aria-current={active ? (n.path ? "page" : "location") : undefined}
                     className={cn(
-                      "flex items-center border-l-2 px-3 py-3 text-base font-medium",
-                      active ? "border-right text-ink" : "border-transparent text-mute hover:text-left-ink"
+                      "flex items-center rounded-xl px-3 py-3 text-base font-semibold",
+                      active ? "bg-right text-white" : "text-mute hover:bg-left-tint hover:text-left-ink"
                     )}
                   >
                     {n.label}
@@ -136,7 +148,7 @@ export function SiteHeader() {
             })}
             {firstName && (
               <li>
-                <Link href="/account" onClick={() => setOpen(false)} className="flex items-center border-l-2 border-transparent px-3 py-3 text-base font-medium text-mute">
+                <Link href="/account" onClick={() => setOpen(false)} className={cn("flex items-center rounded-xl px-3 py-3 text-base font-semibold", pathname === "/account" ? "bg-right text-white" : "text-mute hover:bg-left-tint hover:text-left-ink")}>
                   {firstName}
                 </Link>
               </li>

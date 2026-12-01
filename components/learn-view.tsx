@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { MarkedHeading } from "@/components/marked-heading";
 import { Explanation, QuestionCard } from "@/components/question-card";
 import { ApiError, api } from "@/lib/client";
 import { CHAPTER_SESSION_SIZE } from "@/lib/study";
@@ -134,11 +135,13 @@ export function LearnView() {
   if (!subject) {
     return (
       <div className="container py-8 pb-28">
-        <p className="font-mono text-xs tracking-widest text-left-ink">LEARN BY SYLLABUS</p>
-        <h1 className="mt-2 font-serif text-4xl font-semibold tracking-tight">Subject → chapter</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-mute">
-          Fourteen audiology subjects in RCI order. Open a chapter to practise every item loaded for it.
-        </p>
+        <MarkedHeading
+          as="h1"
+          eyebrow="Learn"
+          title="Subject → chapter"
+          lede="Fourteen audiology subjects in RCI order. Open a chapter to practise every item loaded for it."
+          tone="left"
+        />
         {error && <p role="alert" className="mt-4 text-sm">{error}</p>}
         <div className="mt-8 space-y-8">
           {SEMESTERS.map((semester) => {
@@ -146,7 +149,10 @@ export function LearnView() {
             if (!list.length) return null;
             return (
               <section key={semester}>
-                <h2 className="text-sm font-semibold text-right-ink">Semester {semester}</h2>
+                <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.14em] text-right-ink">
+                  <span aria-hidden="true" className="h-4 w-1 rounded-full bg-right" />
+                  Semester {semester}
+                </h2>
                 <ul className="mt-3 grid gap-3 sm:grid-cols-2">
                   {list.map((item) => (
                     <li key={item.code}>
@@ -181,13 +187,14 @@ export function LearnView() {
   return (
     <div className="container py-8 pb-28">
       <Link href="/learn" className="text-sm font-semibold text-left-ink">← All subjects</Link>
-      <p className="mt-4 font-mono text-xs text-left-ink">
-        {subject.code} · SEMESTER {subject.semester}
-      </p>
-      <h1 className="mt-2 font-serif text-4xl font-semibold tracking-tight">{subject.title}</h1>
-      <p className="mt-3 text-sm text-mute">
-        {done?.done ?? 0} of {done?.practiceItems ?? 0} MCQs answered across {subject.chapters} chapters.
-      </p>
+      <MarkedHeading
+        as="h1"
+        className="mt-4"
+        eyebrow={`${subject.code} · Semester ${subject.semester}`}
+        title={subject.title}
+        lede={`${done?.done ?? 0} of ${done?.practiceItems ?? 0} MCQs answered across ${subject.chapters} chapters.`}
+        tone="left"
+      />
       {error && <p role="alert" className="mt-4 text-sm">{error}</p>}
       <ul className="mt-6 divide-y border-y">
         {chapters.map((chapter) => {

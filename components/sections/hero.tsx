@@ -9,7 +9,10 @@ export function Hero() {
     <section aria-labelledby="hero-title" className="relative overflow-hidden">
       <div className="container grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-24">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-left-ink">Latin · “I hear”</p>
+          <p className="inline-flex items-center gap-2 rounded-full bg-left-tint px-3 py-1 text-[0.7rem] font-bold uppercase tracking-[0.16em] text-left-dark ring-1 ring-left/40 dark:text-left-ink">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-left" />
+            Latin · “I hear”
+          </p>
           <h1 id="hero-title" className="mt-3 font-serif text-6xl font-semibold tracking-tight text-ink sm:text-7xl">
             Audeo
           </h1>
