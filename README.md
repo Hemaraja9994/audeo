@@ -61,24 +61,19 @@ icons in `/public` (SVG source plus PNG renders), and a small same-origin servic
 
 Sign-up, log-in, log-out, password change and password reset are real. Passwords are stored only as salted hashes in Cloudflare D1. Each new account is shown a recovery code once; that code resets the password without email. If the secrets `RESEND_API_KEY` and `RESET_FROM` are set, “Email me a link” also sends a 30-minute link.
 
-Scores, streaks and flags are saved per account. The open practice set has one item for every chapter of the 14 subjects. The book still contains 2,000 MCQs; the site says so, and the dashboard counts only the items that are actually loaded.
+Scores, streaks and flags are saved per account. The practice bank is the full book: 2,000 MCQs across the 14 subjects and 71 chapters, in `data/questions.json`. That file is imported only by the Worker, so the answer key stays on the server. The landing page ships three of those items for the public demo. The dashboard counts the items the Worker actually loaded.
 
 ## Deploy — Cloudflare Workers
 
 `pnpm build` writes the pages to `out/`. `worker/index.ts` answers `/api/*` and the rest of the site is static. The live name is `audeo`, which serves `https://audeo.praxis-series.workers.dev`.
 
-The database id in `wrangler.jsonc` is a local placeholder. A real database is created once, from the project folder, after `npx wrangler login`:
-
-```bash
-npx wrangler d1 create audeo-db
-```
-
-Copy the `database_id` it prints into `d1_databases` in `wrangler.jsonc`, then:
+`wrangler.jsonc` already names the live D1 database `audeo-db` (`f7844e8a-bb74-4446-bdd3-4b0ff1ccb1a3`). Keep that `d1_databases` binding. Preview builds use a separate database, `audeo-preview`, so a pull-request preview does not write to the live accounts. Cloudflare Workers Builds deploys the Worker; it does not apply D1 migrations. If accounts are not ready yet, apply the existing migration once:
 
 ```bash
 npx wrangler d1 migrations apply audeo-db --remote
-npx wrangler deploy
 ```
+
+The question bank does not need a migration. It is part of the Worker bundle.
 
 Do not commit `.dev.vars`, `.wrangler`, or any API key. Optional email reset, only after a free Resend account and a verified sender:
 

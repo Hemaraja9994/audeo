@@ -23,6 +23,16 @@
       "migrations_dir": "migrations"
     }
   ],
+  // Preview deploys must not write to the live database. This id is only for `wrangler preview`.
+  "previews": {
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "audeo-preview",
+        "database_id": "0093f76a-0df5-4f8b-ac1c-0c17cafb6f80"
+      }
+    ]
+  },
   "observability": {
     "enabled": true
   }

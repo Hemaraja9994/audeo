@@ -166,6 +166,8 @@ export function questionMap(bank: readonly Question[]): Map<string, Question> {
 
 const WEEKLY_SIZE = 10;
 export const MOCK_SIZE = 15;
+/** A chapter session asks for this many items. The longest book chapter is shorter. */
+export const CHAPTER_SESSION_SIZE = 50;
 export const MOCK_SECONDS_PER_ITEM = 60;
 const emptyBloom = (): Record<Bloom, { correct: number; total: number }> => ({
   Remember: { correct: 0, total: 0 },
