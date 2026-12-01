@@ -1,9 +1,7 @@
 import Link from "next/link";
 import { BookOpen, CalendarCheck, SlidersHorizontal, Timer, type LucideIcon } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { FEATURES } from "@/lib/subjects";
 import { cn } from "@/lib/utils";
-import { SectionHeading } from "./section-heading";
 
 const ICONS: Record<(typeof FEATURES)[number]["icon"], LucideIcon> = {
   syllabus: BookOpen,
@@ -14,34 +12,26 @@ const ICONS: Record<(typeof FEATURES)[number]["icon"], LucideIcon> = {
 
 export function Features() {
   return (
-    <section id="features" aria-labelledby="features-title" className="bg-muted py-16 sm:py-24">
+    <section id="features" aria-labelledby="features-title" className="bg-background py-16 sm:py-20">
       <div className="container">
-        <SectionHeading id="features-title" eyebrow="Features" title="Four ways to prepare" />
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {FEATURES.map((f, i) => {
-            const Icon = ICONS[f.icon];
-            const red = i % 2 === 0;
+        <h2 id="features-title" className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Four ways to prepare</h2>
+        <p className="mt-2 max-w-2xl text-base text-mute">Study at your own pace, chapter by chapter, or sit timed papers the way the examination runs.</p>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {FEATURES.map((feature, index) => {
+            const Icon = ICONS[feature.icon];
+            const red = index % 2 === 0;
             return (
-              <li key={f.title}>
-                <Card className="h-full transition-colors hover:border-left">
-                  <CardHeader>
-                    <span
-                      className={cn(
-                        "mb-2 inline-flex h-11 w-11 items-center justify-center rounded-xl",
-                        red ? "bg-right-tint text-right-ink" : "bg-left-tint text-left-ink"
-                      )}
-                    >
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <CardTitle>{f.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm leading-relaxed text-mute">{f.body}</p>
-                    <Link href={f.href} className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-left-ink">
-                      Open
-                    </Link>
-                  </CardContent>
-                </Card>
+              <li key={feature.title}>
+                <Link
+                  href={feature.href}
+                  className="flex h-full flex-col rounded-3xl border border-slate-200/80 bg-card p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-lg dark:border-slate-700"
+                >
+                  <span className={cn("inline-flex h-11 w-11 items-center justify-center rounded-2xl", red ? "bg-right-tint text-right-ink" : "bg-left-tint text-left-ink")}>
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span className="mt-4 text-lg font-bold text-ink">{feature.title}</span>
+                  <span className="mt-2 flex-1 text-sm leading-relaxed text-mute">{feature.body}</span>
+                </Link>
               </li>
             );
           })}

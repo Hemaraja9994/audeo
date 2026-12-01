@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { MarkedHeading } from "@/components/marked-heading";
+import { ScoreRing } from "@/components/usage-graphics";
 import { Explanation, QuestionCard } from "@/components/question-card";
 import { ApiError, api } from "@/lib/client";
 import { SUBJECTS } from "@/lib/subjects";
@@ -96,9 +97,14 @@ export function PracticeView() {
   if (done && paper) {
     return (
       <div className="container max-w-3xl py-10 pb-28">
-        <p className="font-mono text-xs tracking-widest text-emerald-700">SESSION COMPLETE</p>
-        <p className="mt-3 font-serif text-6xl">{paper.score ?? paper.correctSoFar} / {paper.total}</p>
-        <p className="mt-3 text-mute">Incorrect items are on your past-mistakes list. Build another set and tick “Past mistakes” to drill them.</p>
+        <div className="flex flex-col items-center gap-4 rounded-3xl border border-slate-200 bg-card p-6 text-center shadow-sm dark:border-slate-700 sm:flex-row sm:text-left">
+          <ScoreRing percent={paper.total ? Math.round(((paper.score ?? paper.correctSoFar) / paper.total) * 100) : null} label="Score" />
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-right-ink">Session complete</p>
+            <p className="mt-1 text-5xl font-extrabold tracking-tight">{paper.score ?? paper.correctSoFar} / {paper.total}</p>
+            <p className="mt-2 text-sm text-mute">Incorrect items are on your past-mistakes list. Build another set and tick “Past mistakes” to drill them.</p>
+          </div>
+        </div>
         <div className="mt-6 flex flex-wrap gap-3">
           <button type="button" className="min-h-11 rounded-xl bg-ink px-4 font-semibold text-background" onClick={() => { setPaper(null); setDone(false); }}>
             Practise again

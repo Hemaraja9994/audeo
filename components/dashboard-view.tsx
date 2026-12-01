@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { MarkedHeading } from "@/components/marked-heading";
 import { ApiError, api } from "@/lib/client";
+import { Meter, ScoreRing, SubjectAttemptChart } from "@/components/usage-graphics";
 import type { Bloom, ProgressResponse } from "@/lib/types";
 import { useAuth } from "@/components/auth-provider";
 
@@ -38,18 +38,15 @@ export function DashboardView() {
 
   return (
     <div className="container py-8 pb-24 md:pb-12">
-      <MarkedHeading
-        as="h1"
-        eyebrow="Dashboard"
-        title={`Welcome back, ${first}`}
-        lede={`${today}. ${
-          data
-            ? data.bankSize === data.bookSize
-              ? `All ${data.bankSize.toLocaleString("en-IN")} syllabus-mapped MCQs are loaded. Every score is saved to your account.`
-              : `${data.bankSize.toLocaleString("en-IN")} MCQs are loaded. The book lists ${data.bookSize.toLocaleString("en-IN")}. Every score is saved to your account.`
-            : "Every score is saved to your account."
-        }`}
-      />
+      <p className="text-xs font-bold uppercase tracking-[0.16em] text-right-ink">{today}</p>
+      <h1 className="mt-1 text-4xl font-extrabold tracking-tight text-ink">Welcome back, {first}</h1>
+      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-mute">
+        {data
+          ? data.bankSize === data.bookSize
+            ? `All ${data.bankSize.toLocaleString("en-IN")} syllabus-mapped MCQs are loaded. Every score is saved to your account.`
+            : `${data.bankSize.toLocaleString("en-IN")} MCQs are loaded. The book lists ${data.bookSize.toLocaleString("en-IN")}. Every score is saved to your account.`
+          : "Every score is saved to your account."}
+      </p>
       {error && <p role="alert" className="mt-4 rounded-xl bg-right-tint px-4 py-3 text-sm">{error}</p>}
       {!data && !error && <p className="mt-6 text-sm text-mute" role="status">Loading your progress…</p>}
       {data && (
@@ -89,27 +86,48 @@ export function DashboardView() {
             </div>
           </div>
 
+          <div className="grid gap-4 lg:grid-cols-[16rem_1fr]">
+            <section className="flex flex-col items-center justify-center rounded-3xl border border-slate-200 bg-card p-6 shadow-sm dark:border-slate-700">
+              <ScoreRing percent={data.accuracy} label="Accuracy" />
+              <p className="mt-3 text-center text-sm text-mute">{data.attempted} attempts · {data.mistakes} still incorrect</p>
+            </section>
+            <section className="rounded-3xl border border-slate-200 bg-card p-6 shadow-sm dark:border-slate-700">
+              <div className="flex items-baseline justify-between gap-3">
+                <h2 className="text-base font-bold">Attempts by subject</h2>
+                <p className="text-xs text-mute">Bar = attempted · solid = correct</p>
+              </div>
+              <div className="mt-4">
+                <SubjectAttemptChart
+                  rows={data.subjects.map((subject) => ({
+                    code: subject.code,
+                    title: subject.title,
+                    done: subject.done,
+                    correct: subject.correct,
+                    total: subject.practiceItems,
+                  }))}
+                />
+              </div>
+            </section>
+          </div>
+
           <dl className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-2xl border bg-card p-5">
+            <div className="rounded-3xl border border-slate-200 bg-card p-5 shadow-sm dark:border-slate-700">
               <dt className="text-sm text-mute">Practised</dt>
-              <dd className="mt-1 font-serif text-4xl">{data.attempted}<span className="font-sans text-base text-mute"> / {data.bankSize}</span></dd>
-              <p className="mt-1 text-sm text-mute">Latest answer on each item</p>
+              <dd className="mt-1 text-4xl font-extrabold tracking-tight">{data.attempted}<span className="text-base font-semibold text-mute"> / {data.bankSize}</span></dd>
             </div>
-            <div className="rounded-2xl border bg-card p-5">
-              <dt className="text-sm text-mute">Accuracy</dt>
-              <dd className="mt-1 font-serif text-4xl">{data.accuracy === null ? "—" : `${data.accuracy}%`}</dd>
-              <p className="mt-1 text-sm text-mute">{data.mistakes} still incorrect</p>
-            </div>
-            <div className="rounded-2xl border bg-card p-5">
+            <div className="rounded-3xl border border-slate-200 bg-card p-5 shadow-sm dark:border-slate-700">
               <dt className="text-sm text-mute">Streak</dt>
-              <dd className="mt-1 font-serif text-4xl">{data.streak}<span className="font-sans text-base text-mute"> days</span></dd>
-              <p className="mt-1 text-sm text-mute">Counted in India time</p>
+              <dd className="mt-1 text-4xl font-extrabold tracking-tight">{data.streak}<span className="text-base font-semibold text-mute"> days</span></dd>
+            </div>
+            <div className="rounded-3xl border border-slate-200 bg-card p-5 shadow-sm dark:border-slate-700">
+              <dt className="text-sm text-mute">Still to review</dt>
+              <dd className="mt-1 text-4xl font-extrabold tracking-tight">{data.mistakes}</dd>
             </div>
           </dl>
 
           <div className="grid gap-4 lg:grid-cols-2">
-            <section className="rounded-2xl border bg-card p-6">
-              <h2 className="text-base font-semibold">Accuracy by Bloom level</h2>
+            <section className="rounded-3xl border border-slate-200 bg-card p-6 shadow-sm dark:border-slate-700">
+              <h2 className="text-base font-bold">Accuracy by Bloom level</h2>
               <ul className="mt-4 space-y-3">
                 {BLOOM_ORDER.map((level) => {
                   const stat = data.byBloom[level];
@@ -117,41 +135,30 @@ export function DashboardView() {
                   return (
                     <li key={level} className="grid grid-cols-[7.5rem_1fr_3rem] items-center gap-3 text-sm">
                       <span>{level}</span>
-                      <span className="h-2.5 overflow-hidden rounded-full bg-muted">
-                        <span className="block h-full rounded-full bg-left" style={{ width: `${pct}%` }} />
-                      </span>
+                      <Meter value={stat.total ? pct : 0} max={100} tone="left" />
                       <span className="text-right font-mono text-xs">{stat.total ? `${pct}%` : "—"}</span>
                     </li>
                   );
                 })}
               </ul>
-              <Link href="/practice" className="mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-left-ink">
-                Build a practice set
-              </Link>
             </section>
-            <section className="rounded-2xl border bg-card p-6">
+            <section className="rounded-3xl border border-slate-200 bg-card p-6 shadow-sm dark:border-slate-700">
               <div className="flex items-baseline justify-between gap-3">
-                <h2 className="text-base font-semibold">Progress by subject</h2>
+                <h2 className="text-base font-bold">Progress by subject</h2>
                 <Link href="/learn" className="text-sm font-semibold text-left-ink">All subjects</Link>
               </div>
-              <ul className="mt-3 divide-y">
-                {data.subjects.map((subject) => {
-                  const pct = subject.practiceItems ? Math.round((subject.done / subject.practiceItems) * 100) : 0;
-                  return (
-                    <li key={subject.code}>
-                      <Link href={`/learn?subject=${encodeURIComponent(subject.code)}`} className="grid grid-cols-[3.2rem_1fr_4.5rem] items-center gap-3 py-2.5 text-ink no-underline">
-                        <span className="font-mono text-xs text-left-ink">{subject.code}</span>
-                        <span>
-                          <span className="block truncate text-sm">{subject.title}</span>
-                          <span className="mt-1 block h-1.5 overflow-hidden rounded-full bg-muted">
-                            <span className="block h-full bg-right" style={{ width: `${pct}%` }} />
-                          </span>
-                        </span>
-                        <span className="text-right font-mono text-xs text-mute">{subject.done}/{subject.practiceItems}</span>
-                      </Link>
-                    </li>
-                  );
-                })}
+              <ul className="mt-3 max-h-80 space-y-3 overflow-auto pr-1">
+                {data.subjects.map((subject) => (
+                  <li key={subject.code}>
+                    <Link href={`/learn?subject=${encodeURIComponent(subject.code)}`} className="block text-ink no-underline">
+                      <span className="flex items-baseline justify-between gap-3 text-sm">
+                        <span className="truncate"><span className="font-mono text-xs text-left-ink">{subject.code}</span> {subject.title}</span>
+                        <span className="font-mono text-xs text-mute">{subject.done}/{subject.practiceItems}</span>
+                      </span>
+                      <span className="mt-1 block"><Meter value={subject.done} max={subject.practiceItems} /></span>
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </section>
           </div>

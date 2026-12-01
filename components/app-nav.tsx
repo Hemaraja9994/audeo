@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { BrandStrip } from "@/components/brand-strip";
 import { useAuth } from "@/components/auth-provider";
 import { cn } from "@/lib/utils";
 
@@ -16,42 +17,46 @@ function active(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+export function studyBarVisible(pathname: string, loggedIn: boolean): boolean {
+  if (!loggedIn) return false;
+  return TABS.some((tab) => active(pathname, tab.href)) || pathname === "/weekly" || pathname === "/account";
+}
+
+const tabClass = (on: boolean) =>
+  cn(
+    "rounded-full px-3 py-2 text-sm font-semibold transition-colors",
+    on ? "bg-white text-slate-900 shadow-sm" : "text-header-mute hover:bg-white/10 hover:text-white"
+  );
+
 export function AppNav() {
   const pathname = usePathname();
   const { user } = useAuth();
-  const show = Boolean(user) && TABS.some((tab) => active(pathname, tab.href)) || pathname === "/weekly" || pathname === "/account";
-  if (!user || !show) return null;
+  if (!studyBarVisible(pathname, Boolean(user))) return null;
 
   return (
     <>
-      <nav aria-label="Study" className="sticky top-16 z-30 hidden border-b bg-background/95 backdrop-blur md:block">
+      <nav aria-label="Study" className="sticky top-16 z-30 hidden bg-header text-header-ink shadow-[0_10px_28px_-14px_rgba(15,23,42,0.65)] md:block">
         <div className="container flex gap-1 py-2">
           {TABS.map((tab) => {
             const on = active(pathname, tab.href);
             return (
-              <Link
-                key={tab.href}
-                href={tab.href}
-                aria-current={on ? "page" : undefined}
-                className={cn(
-                  "rounded-full px-3 py-2 text-sm font-semibold",
-                  on ? "bg-ink text-background" : "text-mute hover:bg-left-tint hover:text-ink"
-                )}
-              >
+              <Link key={tab.href} href={tab.href} aria-current={on ? "page" : undefined} className={tabClass(on)}>
                 {tab.label}
               </Link>
             );
           })}
-          <Link href="/weekly" className={cn("rounded-full px-3 py-2 text-sm font-semibold", pathname === "/weekly" ? "bg-left text-white" : "text-mute hover:bg-left-tint hover:text-ink")}>
+          <Link href="/weekly" aria-current={pathname === "/weekly" ? "page" : undefined} className={tabClass(pathname === "/weekly")}>
             Weekly
           </Link>
         </div>
+        <BrandStrip />
       </nav>
       <nav
         aria-label="Study"
-        className="fixed inset-x-0 bottom-0 z-30 border-t bg-background/95 backdrop-blur md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 bg-header text-header-ink shadow-[0_-10px_28px_-14px_rgba(15,23,42,0.7)] md:hidden"
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
+        <BrandStrip />
         <ul className="grid grid-cols-4">
           {TABS.map((tab) => {
             const on = active(pathname, tab.href);
@@ -62,7 +67,7 @@ export function AppNav() {
                   aria-current={on ? "page" : undefined}
                   className={cn(
                     "flex min-h-14 flex-col items-center justify-center gap-1 text-xs font-semibold",
-                    on ? "text-right-ink" : "text-mute"
+                    on ? "text-white" : "text-header-mute"
                   )}
                 >
                   <span aria-hidden="true" className={cn("h-1 w-8 rounded-full", on ? "bg-right" : "bg-transparent")} />

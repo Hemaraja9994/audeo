@@ -9,7 +9,7 @@
 */
 @layer base {
   :root {
-    --background: 255 255 255; /* white */
+    --background: 248 250 252; /* slate-50, so cards float like the Praxis portals */
     --surface: 248 250 252;    /* slate-50 */
     --card: 255 255 255;
     --ink: 15 23 42;           /* slate-900 */
@@ -26,6 +26,11 @@
     --left-dark: 29 78 216;    /* blue-700 */
     --left-tint: 239 246 255;  /* blue-50  — wash */
     --left-ink: 37 99 235;     /* blue text on surface */
+
+    /* Header band stays darker than the page so it never blends in. */
+    --header: 15 23 42;        /* slate-900 navy */
+    --header-ink: 248 250 252;
+    --header-mute: 203 213 225; /* slate-300 */
   }
 
   .dark {
@@ -47,6 +52,11 @@
     --left-dark: 29 78 216;
     --left-tint: 23 37 64;
     --left-ink: 96 165 250;    /* blue-400 */
+
+    /* Indigo, lifted off the slate page background. */
+    --header: 30 27 75;        /* indigo-950 */
+    --header-ink: 248 250 252;
+    --header-mute: 203 213 225;
   }
 
   * { @apply border-border; }
@@ -68,6 +78,11 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+.audeo-dots {
+  background-image: radial-gradient(rgb(255 255 255 / 0.22) 1px, transparent 1px);
+  background-size: 18px 18px;
 }
 
 /* Hero audiogram: lines draw in once, then sit still */

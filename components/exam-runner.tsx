@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { QuestionCard } from "@/components/question-card";
+import { ScoreRing } from "@/components/usage-graphics";
 import { ApiError, api } from "@/lib/client";
 import type { PaperView } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -97,14 +98,13 @@ export function ExamRunner({
     const pct = paper.total ? Math.round((score / paper.total) * 100) : 0;
     return (
       <div className="container py-8 pb-28">
-        <div className="grid gap-6 rounded-2xl bg-ink p-6 text-background sm:grid-cols-4 sm:p-8">
-          <div className="sm:col-span-1">
-            <p className="font-mono text-xs tracking-widest text-blue-200">RESULT</p>
-            <p className="mt-2 font-serif text-5xl sm:text-6xl">{score} / {paper.total}</p>
+        <div className="grid items-center gap-6 rounded-3xl bg-gradient-to-br from-[#1e1b4b] to-[#9f1239] p-6 text-white sm:grid-cols-[auto_1fr] sm:p-8">
+          <ScoreRing percent={pct} label="Score" onDark />
+          <div className="grid gap-4 sm:grid-cols-3">
+            <div><p className="text-xs font-bold uppercase tracking-wider text-red-200">Result</p><p className="mt-1 text-4xl font-extrabold">{score} / {paper.total}</p></div>
+            <div><p className="text-xs font-bold uppercase tracking-wider text-red-200">Time</p><p className="mt-1 text-4xl font-extrabold">{paper.timeUsedSec !== null ? clock(paper.timeUsedSec) : "—"}</p></div>
+            <div><p className="text-xs font-bold uppercase tracking-wider text-red-200">Unanswered</p><p className="mt-1 text-4xl font-extrabold">{paper.review.filter((item) => item.selected === null).length}</p></div>
           </div>
-          <div><p className="font-serif text-4xl">{pct}%</p><p className="text-sm text-slate-300">score</p></div>
-          <div><p className="font-serif text-4xl">{paper.timeUsedSec !== null ? clock(paper.timeUsedSec) : "—"}</p><p className="text-sm text-slate-300">time used</p></div>
-          <div><p className="font-serif text-4xl">{paper.review.filter((item) => item.selected === null).length}</p><p className="text-sm text-slate-300">unanswered</p></div>
         </div>
         <h2 className="mt-8 text-lg font-semibold">Review</h2>
         <ul className="mt-3 space-y-3">

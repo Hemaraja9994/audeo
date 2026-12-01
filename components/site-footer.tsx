@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BOOK_TITLE, TEAM } from "@/lib/subjects";
+import { BOOK_TITLE, CONTRIBUTOR_GROUPS } from "@/lib/subjects";
 import { Wordmark } from "@/components/logo-mark";
 
 /** "A · B · C & D." */
@@ -41,9 +41,11 @@ export function SiteFooter() {
             Audeo is the companion to the book <cite className="not-italic font-medium text-ink">{BOOK_TITLE}</cite>.
           </p>
           <p>Items are study aids and do not replace clinical judgement or prescribed texts.</p>
-          <p>
-            <span className="font-medium text-ink">Contributors:</span> {contributorsLine(TEAM)}
-          </p>
+          {CONTRIBUTOR_GROUPS.map((group) => (
+            <p key={group.title}>
+              <span className="font-medium text-ink">{group.title}:</span> {contributorsLine([...group.names])}
+            </p>
+          ))}
           <p>© 2026 Audeo · Praxis Series. All rights reserved.</p>
         </div>
       </div>

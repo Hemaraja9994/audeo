@@ -1,5 +1,4 @@
 import { Hero } from "@/components/sections/hero";
-import { Stats } from "@/components/sections/stats";
 import { TryItem } from "@/components/try-item";
 import { Features } from "@/components/sections/features";
 import { Subjects } from "@/components/sections/subjects";
@@ -11,10 +10,9 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <Stats />
-      <TryItem />
       <Features />
       <Subjects />
+      <TryItem />
       <Quality />
       <Team />
       <InstallBand />
