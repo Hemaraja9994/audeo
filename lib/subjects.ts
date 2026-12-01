@@ -101,6 +101,7 @@ export const TEAM = [
   "Ms. Jeevitha",
   "Ms. Rashmi G V",
   "Mr. Abhilash",
+  "Ms. Ashwini Pejathaya",
 ];
 
 /** Public address of the site. */
