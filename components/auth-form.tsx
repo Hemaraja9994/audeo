@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { useAuth } from "@/components/auth-provider";
 import { LogoMark } from "@/components/logo-mark";
 import { Button } from "@/components/ui/button";
@@ -12,6 +12,25 @@ import { Label } from "@/components/ui/label";
 import { ApiError, api } from "@/lib/client";
 import { safeNext } from "@/lib/validate";
 import type { PublicUser } from "@/lib/types";
+
+function AuthShell({ children }: { children: ReactNode }) {
+  return (
+    <div className="grid min-h-[calc(100vh-4.25rem)] lg:grid-cols-2">
+      <div className="relative hidden overflow-hidden bg-gradient-to-br from-[#1e1b4b] via-[#312e81] to-[#9f1239] lg:flex lg:flex-col lg:justify-between">
+        <div className="audeo-dots absolute inset-0" aria-hidden="true" />
+        <div className="relative flex flex-1 flex-col justify-end p-10 text-white">
+          <p className="text-4xl font-extrabold leading-tight">Practise with purpose.</p>
+          <p className="text-4xl font-extrabold text-red-300">Walk in prepared.</p>
+          <p className="mt-4 max-w-md text-white/85">Syllabus-mapped audiology MCQs, mock papers and weekly tests for BASLP students.</p>
+          <svg viewBox="0 0 360 56" className="mt-10 w-full text-white/60" aria-hidden="true">
+            <polyline fill="none" stroke="currentColor" strokeWidth="2" points="0,28 20,28 28,10 38,46 48,18 58,28 360,28" />
+          </svg>
+        </div>
+      </div>
+      <div className="flex items-center justify-center px-4 py-10">{children}</div>
+    </div>
+  );
+}
 
 export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   const signup = mode === "signup";
@@ -64,8 +83,8 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 
   if (recoveryCode) {
     return (
-      <div className="container flex justify-center py-14 sm:py-20">
-        <Card className="w-full max-w-md">
+      <AuthShell>
+        <Card className="w-full max-w-md border-0 shadow-none">
           <CardHeader className="items-center text-center">
             <LogoMark className="h-10 w-10" />
             <h1 className="pt-2 font-serif text-3xl font-semibold tracking-tight">Save your recovery code</h1>
@@ -96,13 +115,13 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
             </Button>
           </CardFooter>
         </Card>
-      </div>
+      </AuthShell>
     );
   }
 
   return (
-    <div className="container flex justify-center py-14 sm:py-20">
-      <Card className="w-full max-w-md">
+    <AuthShell>
+      <Card className="w-full max-w-md border-0 shadow-none">
         <CardHeader className="items-center text-center">
           <LogoMark className="h-10 w-10" />
           <h1 className="pt-2 font-serif text-3xl font-semibold tracking-tight">
@@ -166,6 +185,6 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           </CardFooter>
         </form>
       </Card>
-    </div>
+    </AuthShell>
   );
 }

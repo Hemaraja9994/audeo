@@ -9,7 +9,7 @@
 */
 @layer base {
   :root {
-    --background: 255 255 255; /* white */
+    --background: 248 250 252; /* slate-50, so cards float like the Praxis portals */
     --surface: 248 250 252;    /* slate-50 */
     --card: 255 255 255;
     --ink: 15 23 42;           /* slate-900 */
@@ -78,6 +78,11 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+.audeo-dots {
+  background-image: radial-gradient(rgb(255 255 255 / 0.22) 1px, transparent 1px);
+  background-size: 18px 18px;
 }
 
 /* Hero audiogram: lines draw in once, then sit still */
