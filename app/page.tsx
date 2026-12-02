@@ -10,9 +10,9 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <TryItem />
       <Features />
       <Subjects />
-      <TryItem />
       <Quality />
       <Team />
       <InstallBand />

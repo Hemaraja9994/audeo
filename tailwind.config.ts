@@ -34,8 +34,10 @@ const config: Config = {
         muted: { DEFAULT: v("surface"), foreground: v("mute") },
       },
       fontFamily: {
-        sans: ['"Inter Variable"', "Inter", "system-ui", "sans-serif"],
-        serif: ['"Lora Variable"', "Lora", "Georgia", "serif"],
+        sans: ['"Bricolage Grotesque Variable"', '"Inter Variable"', "system-ui", "sans-serif"],
+        mono: ['"JetBrains Mono"', "ui-monospace", "monospace"],
+        // Arcade direction: headings that used the serif now use the same display face.
+        serif: ['"Bricolage Grotesque Variable"', '"Lora Variable"', "Georgia", "serif"],
       },
       borderRadius: { xl: "0.875rem", "2xl": "1.25rem" },
     },

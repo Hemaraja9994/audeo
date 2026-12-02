@@ -53,9 +53,9 @@ export function seededShuffle<T>(items: readonly T[], seed: string): T[] {
   return arr;
 }
 
-export function latestAttempts(rows: readonly AttemptLite[]): Map<string, AttemptLite> {
+export function latestAttempts<T extends AttemptLite>(rows: readonly T[]): Map<string, T> {
   const ordered = [...rows].sort((a, b) => a.at.localeCompare(b.at));
-  const map = new Map<string, AttemptLite>();
+  const map = new Map<string, T>();
   for (const row of ordered) map.set(row.questionId, row);
   return map;
 }

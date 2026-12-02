@@ -6,6 +6,7 @@ import { ApiError, api } from "@/lib/client";
 import { Meter, ScoreRing, SubjectAttemptChart } from "@/components/usage-graphics";
 import type { Bloom, ProgressResponse } from "@/lib/types";
 import { useAuth } from "@/components/auth-provider";
+import { GamePanel } from "@/components/game-hud";
 
 const BLOOM_ORDER: Bloom[] = ["Remember", "Understand", "Apply", "Analyse"];
 
@@ -39,7 +40,12 @@ export function DashboardView() {
   return (
     <div className="container py-8 pb-24 md:pb-12">
       <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-text">{today}</p>
-      <h1 className="mt-1 text-4xl font-extrabold tracking-tight text-ink">Welcome back, {first}</h1>
+      <div className="mt-1 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-4xl font-extrabold tracking-tight text-ink">Welcome back, {first}</h1>
+        <Link href="/report" className="arcade-press-sm rounded-xl bg-gold px-4 py-2.5 text-sm font-extrabold text-gold-ink [--sh:#B88A00]">
+          Download PDF report
+        </Link>
+      </div>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-mute">
         {data
           ? data.bankSize === data.bookSize
@@ -51,6 +57,7 @@ export function DashboardView() {
       {!data && !error && <p className="mt-6 text-sm text-mute" role="status">Loading your progress…</p>}
       {data && (
         <div className="mt-8 space-y-5">
+          <GamePanel />
           <div className="grid gap-4 lg:grid-cols-3">
             <div className="rounded-2xl bg-header p-6 text-header-ink lg:col-span-2">
               <p className="font-mono text-[11px] tracking-widest text-gold">CONTINUE</p>
@@ -136,7 +143,7 @@ export function DashboardView() {
                     <li key={level} className="grid grid-cols-[7.5rem_1fr_3rem] items-center gap-3 text-sm">
                       <span>{level}</span>
                       <Meter value={stat.total ? pct : 0} max={100} tone="left" />
-                      <span className="text-right font-mono text-xs">{stat.total ? `${pct}%` : "—"}</span>
+                      <span className="text-end font-mono text-xs">{stat.total ? `${pct}%` : "—"}</span>
                     </li>
                   );
                 })}

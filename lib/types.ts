@@ -139,3 +139,62 @@ export type ProgressResponse = {
   lastMock: null | { score: number; total: number; at: string };
   flagged: string[];
 };
+
+/* ── Performance report (GET /api/report) ── */
+
+export type ReportScope =
+  | { kind: "overall" }
+  | { kind: "range"; from: string; to: string }
+  | { kind: "test"; paperId: string };
+
+export type ReportAttempt = {
+  questionId: string;
+  correct: boolean;
+  selected: number;
+  at: string;
+  paperId: string | null;
+};
+
+export type ReportTest = {
+  id: string;
+  kind: "mock" | "weekly";
+  label: string;
+  startedAt: string;
+  submittedAt: string;
+  score: number;
+  total: number;
+  timeUsedSec: number | null;
+  timeLimitSec: number | null;
+};
+
+export type ReportStat = { attempts: number; correct: number };
+
+export type ReportResponse = {
+  student: { name: string; email: string; joined: string };
+  scope: ReportScope;
+  /** First and last activity day inside the scope (YYYY-MM-DD, India time), or null when empty. */
+  firstDay: string | null;
+  lastDay: string | null;
+  generatedAt: string;
+  totals: ReportStat & { items: number; activeDays: number; streak: number };
+  bySubject: (ReportStat & { code: string; title: string; semester: string })[];
+  byBloom: (ReportStat & { bloom: Bloom })[];
+  byDifficulty: (ReportStat & { difficulty: Difficulty })[];
+  tests: ReportTest[];
+  weakChapters: (ReportStat & { code: string; subject: string; chapter: number; title: string })[];
+  stillWrong: {
+    id: string;
+    code: string;
+    chapter: number;
+    chapterTitle: string;
+    stem: string;
+    options: readonly [string, string, string, string];
+    selected: number;
+    answer: number;
+    why: string;
+    ref: string;
+  }[];
+  stillWrongTotal: number;
+  /** Every submitted mock and weekly test, newest first, for the "one test" picker. */
+  allTests: ReportTest[];
+};

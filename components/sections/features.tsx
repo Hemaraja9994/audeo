@@ -1,42 +1,39 @@
 import Link from "next/link";
-import { BookOpen, CalendarCheck, SlidersHorizontal, Timer, type LucideIcon } from "lucide-react";
 import { FEATURES } from "@/lib/subjects";
-import { cn } from "@/lib/utils";
 
-const ICONS: Record<(typeof FEATURES)[number]["icon"], LucideIcon> = {
-  syllabus: BookOpen,
-  custom: SlidersHorizontal,
-  mock: Timer,
-  weekly: CalendarCheck,
-};
+/** Arcade mode cards: yellow, light, red, blue — each with a chunky drop shadow. */
+const LOOK = [
+  { tag: "01 · LEARN", cls: "bg-[#FFC629] text-[#1E1424]", sh: "#B88A00" },
+  { tag: "02 · PRACTICE", cls: "bg-[#F1ECF4] text-[#1E1424]", sh: "#8F8399" },
+  { tag: "03 · MOCK", cls: "bg-[#C62828] text-white", sh: "#7A1616" },
+  { tag: "04 · WEEKLY", cls: "bg-[#1E5AA8] text-white", sh: "#0F3570" },
+];
 
 export function Features() {
   return (
-    <section id="features" aria-labelledby="features-title" className="bg-background py-16 sm:py-20">
-      <div className="container">
-        <h2 id="features-title" className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Four ways to prepare</h2>
-        <p className="mt-2 max-w-2xl text-base text-mute">Study at your own pace, chapter by chapter, or sit timed papers the way the examination runs.</p>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {FEATURES.map((feature, index) => {
-            const Icon = ICONS[feature.icon];
-            const red = index % 2 === 0;
-            return (
-              <li key={feature.title}>
-                <Link
-                  href={feature.href}
-                  className="flex h-full flex-col rounded-3xl border bg-card p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-lg"
-                >
-                  <span className={cn("inline-flex h-11 w-11 items-center justify-center rounded-2xl", red ? "bg-gold text-gold-ink" : "bg-brand-tint text-ink")}>
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <span className="mt-4 text-lg font-bold text-ink">{feature.title}</span>
-                  <span className="mt-2 flex-1 text-sm leading-relaxed text-mute">{feature.body}</span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+    <section id="features" aria-labelledby="features-title" className="mx-auto max-w-[1240px] px-4 pb-24 pt-16 sm:px-[clamp(16px,4vw,48px)]">
+      <span id="modes" className="block" aria-hidden="true" />
+      <h2 id="features-title" className="mb-7 text-[clamp(32px,4.5vw,52px)] font-extrabold tracking-[-.03em]">
+        Four ways to prepare
+      </h2>
+      <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-4">
+        {FEATURES.map((feature, i) => {
+          const look = LOOK[i % LOOK.length]!;
+          return (
+            <li key={feature.title} className="flex">
+              <Link
+                href={feature.href}
+                className={`flex w-full flex-col gap-3 rounded-3xl p-6 transition-transform duration-150 hover:-translate-y-1 ${look.cls}`}
+                style={{ boxShadow: `0 8px 0 ${look.sh}` }}
+              >
+                <span className="font-mono text-xs font-bold opacity-80">{look.tag}</span>
+                <span className="text-[26px] font-extrabold leading-[1.05] tracking-[-.02em]">{feature.title}</span>
+                <span className="text-[15px] leading-[1.45]">{feature.body}</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }

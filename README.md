@@ -31,6 +31,7 @@ totals (2,000 MCQs, 71 chapters) are calculated automatically.
 | `/login`   | Log-in form (stub — nothing is sent yet)                |
 | `/signup`  | Sign-up form (stub — nothing is sent yet)               |
 | `/install` | How to install the PWA on Android, iPhone/iPad and desktop |
+| `/report`  | Printable performance report (overall, date range or one test); “Download PDF” uses the browser’s Save as PDF |
 
 `public/_headers` sets Cloudflare caching and security headers.
 
@@ -50,6 +51,14 @@ Defined as CSS variables in `app/globals.css` and mapped in `tailwind.config.ts`
 | `mute`       | `#64748b` | `#94a3b8` | Captions                         |
 
 Button fills stay at the 600 shade in dark mode so white text keeps ≥ 4.5:1 contrast.
+
+## Arcade look and game layer
+
+The site uses the “Arcade” direction from Claude Design: dark aubergine night (`#140D18`) by default, Bricolage Grotesque and JetBrains Mono (bundled locally), chunky press-in buttons and pop-in animations (`app/globals.css`, classes starting `arcade-`).
+
+`lib/game.ts` adds XP and levels, a daily streak, a combo multiplier (×1–×5), badges, Web Audio sound effects and confetti. These rewards live in the browser’s localStorage only; they never change scores saved on the server. A shared leaderboard is not built yet because it needs a new table and a privacy decision (names shown to other students).
+
+`GET /api/report` (`worker/report.ts`, built by `lib/report.ts`) returns the signed-in student’s own report data: accuracy by subject, Bloom level and difficulty, test history, weakest chapters and items still answered wrong.
 
 ## PWA
 

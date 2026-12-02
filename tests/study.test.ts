@@ -176,3 +176,47 @@ describe("account validation", () => {
     assert.equal(normalizeRecoveryCode("abcd-efgh"), "ABCDEFGH");
   });
 });
+
+describe("performance report", async () => {
+  const { buildReport, parseScope } = await import("../lib/report");
+  const q = QUESTIONS.slice(0, 3);
+  const at = (d: string) => `${d}T06:00:00.000Z`;
+  const attempts = [
+    { questionId: q[0]!.id, correct: false, selected: (q[0]!.answer + 1) % 4, at: at("2026-11-01"), paperId: "p1" },
+    { questionId: q[0]!.id, correct: true, selected: q[0]!.answer, at: at("2026-11-20"), paperId: null },
+    { questionId: q[1]!.id, correct: false, selected: (q[1]!.answer + 1) % 4, at: at("2026-11-20"), paperId: null },
+    { questionId: q[2]!.id, correct: true, selected: q[2]!.answer, at: at("2026-11-01"), paperId: "p1" },
+  ];
+  const tests = [{ id: "p1", kind: "mock" as const, label: "Mock exam 1", startedAt: at("2026-11-01"), submittedAt: at("2026-11-01"), score: 1, total: 2, timeUsedSec: 90, timeLimitSec: 120 }];
+  const base = { bank: QUESTIONS, student: { name: "Test", email: "t@example.com", joined: at("2026-10-01") }, attempts, tests, now: new Date(at("2026-11-21")) };
+
+  it("parses scopes", () => {
+    assert.deepEqual(parseScope(new URLSearchParams("")), { kind: "overall" });
+    assert.deepEqual(parseScope(new URLSearchParams("test=p1")), { kind: "test", paperId: "p1" });
+    assert.deepEqual(parseScope(new URLSearchParams("from=2026-11-30&to=2026-11-01")), { kind: "range", from: "2026-11-01", to: "2026-11-30" });
+    assert.deepEqual(parseScope(new URLSearchParams("from=bad&to=2026-11-01")), { kind: "overall" });
+  });
+
+  it("covers all 14 subjects and counts every answer overall", () => {
+    const r = buildReport({ ...base, scope: { kind: "overall" } });
+    assert.equal(r.bySubject.length, 14);
+    assert.equal(r.totals.attempts, 4);
+    assert.equal(r.totals.correct, 2);
+    assert.equal(r.totals.items, 3);
+    assert.deepEqual(r.stillWrong.map((w) => w.id), [q[1]!.id]);
+    assert.equal(r.tests.length, 1);
+  });
+
+  it("limits to one test", () => {
+    const r = buildReport({ ...base, scope: { kind: "test", paperId: "p1" } });
+    assert.equal(r.totals.attempts, 2);
+    assert.deepEqual(r.stillWrong.map((w) => w.id), [q[0]!.id]);
+  });
+
+  it("limits to a date range", () => {
+    const r = buildReport({ ...base, scope: { kind: "range", from: "2026-11-15", to: "2026-11-30" } });
+    assert.equal(r.totals.attempts, 2);
+    assert.equal(r.tests.length, 0);
+    assert.equal(r.firstDay, "2026-11-20");
+  });
+});

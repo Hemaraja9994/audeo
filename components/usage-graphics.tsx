@@ -74,7 +74,7 @@ export function SubjectAttemptChart({
             <span className="absolute inset-y-0 left-0 rounded-full bg-ink/20" style={{ width: `${(row.done / peak) * 100}%` }} />
             <span className="absolute inset-y-0 left-0 rounded-full bg-ink" style={{ width: `${(row.correct / peak) * 100}%` }} />
           </span>
-          <span className="text-right font-mono text-mute">{row.done}</span>
+          <span className="text-end font-mono text-mute">{row.done}</span>
         </div>
       ))}
     </div>

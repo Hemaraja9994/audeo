@@ -7,6 +7,7 @@ import { ScoreRing } from "@/components/usage-graphics";
 import { ApiError, api } from "@/lib/client";
 import type { PaperView } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { confetti, playSound, recordPaper } from "@/lib/game";
 
 function clock(seconds: number): string {
   const safe = Math.max(0, seconds);
@@ -42,6 +43,18 @@ export function ExamRunner({
   const skipped = paper.questions.length - answered;
 
   const timed = paper.timeLimitSec !== null && !paper.submitted;
+  // Celebrate a high score once, when a paper is submitted in this session.
+  const celebrated = useRef(paper.submitted);
+  useEffect(() => {
+    if (!paper.submitted || celebrated.current) return;
+    celebrated.current = true;
+    const pctScore = paper.total ? ((paper.score ?? 0) / paper.total) * 100 : 0;
+    const result = recordPaper(paper.score ?? 0, paper.total);
+    if (pctScore >= 80 || result.levelUp || result.newBadges.length) {
+      confetti(140);
+      playSound("level");
+    }
+  }, [paper.submitted, paper.score, paper.total]);
   useEffect(() => {
     if (!timed) return;
     const timer = window.setInterval(() => {
@@ -134,6 +147,9 @@ export function ExamRunner({
           )}
           <button type="button" className="min-h-11 rounded-xl border px-4 font-semibold" onClick={() => router.push("/dashboard")}>
             Back to dashboard
+          </button>
+          <button type="button" className="arcade-press-sm min-h-11 rounded-xl bg-gold px-4 font-extrabold text-gold-ink [--sh:#B88A00]" onClick={() => router.push(`/report?test=${encodeURIComponent(paper.id)}`)}>
+            Download PDF report
           </button>
         </div>
       </div>
