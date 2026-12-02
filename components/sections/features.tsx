@@ -1,34 +1,29 @@
 import Link from "next/link";
+import { BookOpen, ClipboardList, GraduationCap, Timer, type LucideIcon } from "lucide-react";
 import { FEATURES } from "@/lib/subjects";
 
-/** Arcade mode cards: yellow, light, red, blue — each with a chunky drop shadow. */
-const LOOK = [
-  { tag: "01 · LEARN", cls: "bg-[#FFC629] text-[#1E1424]", sh: "#B88A00" },
-  { tag: "02 · PRACTICE", cls: "bg-[#F1ECF4] text-[#1E1424]", sh: "#8F8399" },
-  { tag: "03 · MOCK", cls: "bg-[#C62828] text-white", sh: "#7A1616" },
-  { tag: "04 · WEEKLY", cls: "bg-[#1E5AA8] text-white", sh: "#0F3570" },
-];
+const ICONS: Record<(typeof FEATURES)[number]["icon"], LucideIcon> = {
+  syllabus: BookOpen,
+  custom: ClipboardList,
+  mock: Timer,
+  weekly: GraduationCap,
+};
 
 export function Features() {
   return (
-    <section id="features" aria-labelledby="features-title" className="mx-auto max-w-[1240px] px-4 pb-24 pt-16 sm:px-[clamp(16px,4vw,48px)]">
+    <section id="features" aria-labelledby="features-title" className="container py-14">
       <span id="modes" className="block" aria-hidden="true" />
-      <h2 id="features-title" className="mb-7 text-[clamp(32px,4.5vw,52px)] font-extrabold tracking-[-.03em]">
-        Four ways to prepare
-      </h2>
-      <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-4">
-        {FEATURES.map((feature, i) => {
-          const look = LOOK[i % LOOK.length]!;
+      <h2 id="features-title" className="text-2xl font-bold tracking-tight sm:text-3xl">Four ways to prepare</h2>
+      <p className="mt-2 max-w-2xl text-mute">Study at your own pace, chapter by chapter, or sit timed papers the way the real examination runs.</p>
+      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {FEATURES.map((f) => {
+          const Icon = ICONS[f.icon];
           return (
-            <li key={feature.title} className="flex">
-              <Link
-                href={feature.href}
-                className={`flex w-full flex-col gap-3 rounded-3xl p-6 transition-transform duration-150 hover:-translate-y-1 ${look.cls}`}
-                style={{ boxShadow: `0 8px 0 ${look.sh}` }}
-              >
-                <span className="font-mono text-xs font-bold opacity-80">{look.tag}</span>
-                <span className="text-[26px] font-extrabold leading-[1.05] tracking-[-.02em]">{feature.title}</span>
-                <span className="text-[15px] leading-[1.45]">{feature.body}</span>
+            <li key={f.title} className="flex">
+              <Link href={f.href} className="flex w-full flex-col rounded-2xl border bg-card p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-gold hover:shadow-md">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-tint text-ink"><Icon className="h-5 w-5" aria-hidden="true" /></span>
+                <span className="mt-4 font-display text-lg font-semibold">{f.title}</span>
+                <span className="mt-1.5 text-sm text-mute">{f.body}</span>
               </Link>
             </li>
           );

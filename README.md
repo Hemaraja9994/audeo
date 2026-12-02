@@ -52,9 +52,28 @@ Defined as CSS variables in `app/globals.css` and mapped in `tailwind.config.ts`
 
 Button fills stay at the 600 shade in dark mode so white text keeps ≥ 4.5:1 contrast.
 
+## Exams, scorecards and the coordinator panel (from Praxis SLP)
+
+| Route | What it is |
+|---|---|
+| `/mock` | Full mock exam (default 100 items / 120 min, items in proportion to the bank, optional negative marking) or a 15-item quick paper |
+| `/tests` | Tests scheduled by coordinators: time window, one attempt, optional access code; results hidden until released |
+| `/scorecard?id=` | Printable scorecard PDF for a mock or test, with subject-wise analysis and a QR code |
+| `/verify?id=` | Public check that a scorecard is genuine (name and marks only) |
+| `/history` | Every paper the student has taken |
+| `/mistakes` | Items still answered wrong, with answers and explanations; “Practise these now” |
+| `/admin` | Coordinator panel: overview, scheduled tests (ranked CSV, item analysis), question bank (edit, hide, Excel upload/download), reported items, users and roles, settings |
+| `/join` | Faculty enter the coordinator code to become coordinators |
+
+**Becoming admin:** in Cloudflare → Workers → `audeo` → Settings → Variables and secrets, add a plain-text variable `ADMIN_EMAILS` with your email (comma-separate several). Sign up or log in with that email and the **Coordinator panel** link appears. In Admin → Settings, set a coordinator code and share `/join` with faculty.
+
+**Database:** the new tables (`settings`, `user_roles`, `scheduled_tests`, `question_overrides`, `question_reports`, `question_draws`) are created by the Worker on first use, so no terminal step is needed. `migrations/0002_coordinator.sql` holds the same statements for reference.
+
+**Question-bank protection:** daily question limit per student (default 400, Admin → Settings), copying, right-click and printing blocked on live papers, and the student's email watermarked across the questions. Coordinator edits are stored in D1 and override `data/questions.json` without a redeploy.
+
 ## Arcade look and game layer
 
-The site uses the “Arcade” direction from Claude Design: dark aubergine night (`#140D18`) by default, Bricolage Grotesque and JetBrains Mono (bundled locally), chunky press-in buttons and pop-in animations (`app/globals.css`, classes starting `arcade-`).
+The site uses a light, Praxis SLP-style layout in Audeo colours (aubergine hero band with dots and a curved edge, white cards), Inter for text and Bricolage Grotesque for headings (bundled locally). Dark mode is still available from the header toggle. Game elements keep the chunky press-in buttons and pop-in animations (`app/globals.css`, classes starting `arcade-`).
 
 `lib/game.ts` adds XP and levels, a daily streak, a combo multiplier (×1–×5), badges, Web Audio sound effects and confetti. These rewards live in the browser’s localStorage only; they never change scores saved on the server. A shared leaderboard is not built yet because it needs a new table and a privacy decision (names shown to other students).
 

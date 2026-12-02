@@ -13,13 +13,22 @@ const TABS = [
   { href: "/mock", label: "Mock" },
 ] as const;
 
+/** Desktop-only extra links (the phone bar keeps the four main tabs). */
+const EXTRA = [
+  { href: "/weekly", label: "Weekly" },
+  { href: "/tests", label: "Tests" },
+  { href: "/mistakes", label: "Mistakes" },
+  { href: "/history", label: "History" },
+  { href: "/report", label: "Report" },
+] as const;
+
 function active(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 export function studyBarVisible(pathname: string, loggedIn: boolean): boolean {
   if (!loggedIn) return false;
-  return TABS.some((tab) => active(pathname, tab.href)) || pathname === "/weekly" || pathname === "/account";
+  return TABS.some((tab) => active(pathname, tab.href)) || EXTRA.some((x) => active(pathname, x.href)) || pathname === "/account" || pathname === "/admin";
 }
 
 const tabClass = (on: boolean) =>
@@ -36,7 +45,7 @@ export function AppNav() {
   return (
     <>
       <nav aria-label="Study" className="sticky top-16 z-30 hidden print:!hidden bg-header text-header-ink shadow-[0_10px_28px_-14px_rgba(15,23,42,0.65)] md:block">
-        <div className="container flex gap-1 py-2">
+        <div className="container flex gap-1 overflow-x-auto whitespace-nowrap py-2">
           {TABS.map((tab) => {
             const on = active(pathname, tab.href);
             return (
@@ -45,9 +54,16 @@ export function AppNav() {
               </Link>
             );
           })}
-          <Link href="/weekly" aria-current={pathname === "/weekly" ? "page" : undefined} className={tabClass(pathname === "/weekly")}>
-            Weekly
-          </Link>
+{EXTRA.map((x) => (
+            <Link key={x.href} href={x.href} aria-current={active(pathname, x.href) ? "page" : undefined} className={tabClass(active(pathname, x.href))}>
+              {x.label}
+            </Link>
+          ))}
+          {user?.role && user.role !== "student" && (
+            <Link href="/admin" aria-current={pathname === "/admin" ? "page" : undefined} className={cn(tabClass(pathname === "/admin"), "ms-auto")}>
+              Coordinator panel
+            </Link>
+          )}
         </div>
         <BrandStrip />
       </nav>

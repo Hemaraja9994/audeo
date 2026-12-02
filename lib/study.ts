@@ -112,6 +112,36 @@ export function balancedPaper(bank: readonly Question[], seed: string, size: num
   return picked;
 }
 
+/**
+ * Full-length paper: items from every subject in proportion to its share of the bank
+ * (largest-remainder rounding), shuffled within each subject, then interleaved.
+ */
+export function proportionalPaper(bank: readonly Question[], seed: string, size: number): Question[] {
+  const n = Math.min(size, bank.length);
+  if (n <= 0) return [];
+  const bySubject = new Map<string, Question[]>();
+  for (const q of bank) bySubject.set(q.code, [...(bySubject.get(q.code) ?? []), q]);
+  const shares = [...bySubject.entries()].map(([code, list]) => {
+    const exact = (list.length / bank.length) * n;
+    return { code, list: seededShuffle(list, `${seed}:${code}`), take: Math.floor(exact), rest: exact - Math.floor(exact) };
+  });
+  let left = n - shares.reduce((a, s) => a + s.take, 0);
+  for (const s of [...shares].sort((a, b) => b.rest - a.rest || a.code.localeCompare(b.code))) {
+    if (left <= 0) break;
+    if (s.take < s.list.length) {
+      s.take += 1;
+      left -= 1;
+    }
+  }
+  const picked = shares.flatMap((s) => s.list.slice(0, s.take));
+  return seededShuffle(picked, `${seed}:mix`);
+}
+
+/** Marks with negative marking: +1 per right answer, minus `negative` per wrong one. Blanks score 0. */
+export function marksFor(correct: number, wrong: number, negative: number): number {
+  return Math.round((correct - wrong * negative) * 100) / 100;
+}
+
 export function kolkataParts(date: Date): { year: number; month: number; day: number } {
   const text = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Kolkata",

@@ -1,4 +1,4 @@
-import { QUESTIONS } from "./bank";
+import { bank } from "./bank";
 import { buildReport, parseScope } from "../lib/report";
 import type { ReportAttempt, ReportTest } from "../lib/types";
 import { requireUser } from "./auth";
@@ -76,7 +76,7 @@ export async function report(request: Request, env: Env): Promise<Response> {
 
   return json(
     buildReport({
-      bank: QUESTIONS,
+      bank: bank(),
       student: { name: user.name, email: user.email, joined: user.created_at },
       scope,
       attempts,

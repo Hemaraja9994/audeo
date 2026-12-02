@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { MarkedHeading } from "@/components/marked-heading";
 import { ScoreRing } from "@/components/usage-graphics";
 import { Explanation, QuestionCard } from "@/components/question-card";
+import { ProtectedPaper } from "@/components/protected-paper";
+import { ReportItemButton } from "@/components/report-item-button";
 import { ApiError, api } from "@/lib/client";
 import { SUBJECTS } from "@/lib/subjects";
 import type { Bloom, Difficulty, PaperView, PracticeFilters, SessionSize } from "@/lib/types";
@@ -31,6 +33,36 @@ export function PracticeView() {
   const [done, setDone] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  const [minutes, setMinutes] = useState(0);
+  const [left, setLeft] = useState<number | null>(null);
+
+  // /practice?mistakes=1 opens straight on "revise my mistakes".
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("mistakes") === "1") {
+      setFilters((current) => ({ ...current, mistakesOnly: true, unseenOnly: false }));
+    }
+  }, []);
+
+  // Timed practice: count down; when time is up the session is finished and scored.
+  useEffect(() => {
+    if (!paper || done || paper.remainingSec === null) {
+      setLeft(null);
+      return;
+    }
+    setLeft(paper.remainingSec);
+    const t = window.setInterval(() => setLeft((v) => (v === null ? null : Math.max(0, v - 1))), 1000);
+    return () => window.clearInterval(t);
+  }, [paper?.id, done]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (left !== 0 || !paper || done) return;
+    void api<{ paper: PaperView }>("/api/practice/finish", { method: "POST", body: JSON.stringify({ paperId: paper.id }) })
+      .then((data) => {
+        setPaper(data.paper);
+        setDone(true);
+      })
+      .catch(() => undefined);
+  }, [left, paper, done]);
 
   useEffect(() => {
     if (paper) return;
@@ -63,7 +95,7 @@ export function PracticeView() {
     try {
       const data = await api<{ paper: PaperView }>("/api/practice/start", {
         method: "POST",
-        body: JSON.stringify({ ...filters, kind: "practice" }),
+        body: JSON.stringify({ ...filters, kind: "practice", minutes }),
       });
       setPaper(data.paper);
       setIndex(0);
@@ -82,11 +114,12 @@ export function PracticeView() {
     if (!question) return;
     setPending(true);
     try {
-      const data = await api<{ paper: PaperView }>("/api/practice/answer", {
+      const data = await api<{ paper: PaperView; expired?: boolean }>("/api/practice/answer", {
         method: "POST",
         body: JSON.stringify({ paperId: paper.id, questionId: question.id, selected: picked }),
       });
       setPaper(data.paper);
+      if (data.expired) setDone(true);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "The answer could not be saved.");
     } finally {
@@ -102,7 +135,7 @@ export function PracticeView() {
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-text">Session complete</p>
             <p className="mt-1 text-5xl font-extrabold tracking-tight">{paper.score ?? paper.correctSoFar} / {paper.total}</p>
-            <p className="mt-2 text-sm text-mute">Incorrect items are on your past-mistakes list. Build another set and tick “Past mistakes” to drill them.</p>
+            <p className="mt-2 text-sm text-mute">Incorrect items are on your <a href="/mistakes" className="font-semibold text-left-ink underline">mistakes list</a>. Revise them there, or tick “Past mistakes” to drill them again.</p>
           </div>
         </div>
         <div className="mt-6 flex flex-wrap gap-3">
@@ -126,7 +159,14 @@ export function PracticeView() {
       <div className="container max-w-3xl py-8 pb-28">
         <div className="flex items-center justify-between gap-3 text-sm">
           <button type="button" className="font-semibold text-left-ink" onClick={() => setPaper(null)}>← End session</button>
-          <span className="font-mono text-mute">{index + 1} / {paper.questions.length} · {paper.correctSoFar} correct</span>
+          <span className="font-mono text-mute">
+            {index + 1} / {paper.questions.length} · {paper.correctSoFar} correct
+            {left !== null && (
+              <span className={cn("ml-2 rounded-lg px-2 py-0.5", left < 60 ? "bg-gold text-gold-ink" : "bg-muted text-ink")} aria-live="polite">
+                {String(Math.floor(left / 60)).padStart(2, "0")}:{String(left % 60).padStart(2, "0")}
+              </span>
+            )}
+          </span>
         </div>
         <div className="mt-3 flex gap-1">
           {paper.questions.map((item, itemIndex) => {
@@ -137,16 +177,21 @@ export function PracticeView() {
         </div>
         {question && (
           <div className="mt-4">
-            <QuestionCard
-              question={question}
-              selected={revealed ? (review?.selected ?? null) : picked}
-              revealed={revealed}
-              correctIndex={review?.answer}
-              onSelect={setPicked}
-              disabled={pending}
-            />
+            <ProtectedPaper>
+              <QuestionCard
+                question={question}
+                selected={revealed ? (review?.selected ?? null) : picked}
+                revealed={revealed}
+                correctIndex={review?.answer}
+                onSelect={setPicked}
+                disabled={pending}
+              />
+            </ProtectedPaper>
             {revealed && review?.why && review.correct !== undefined && (
-              <Explanation correct={review.correct} why={review.why} source={review.ref ?? ""} />
+              <>
+                <Explanation correct={review.correct} why={review.why} source={review.ref ?? ""} />
+                <ReportItemButton questionId={question.id} />
+              </>
             )}
           </div>
         )}
@@ -211,6 +256,11 @@ export function PracticeView() {
           <Chip on={filters.caseBasedOnly} onClick={() => setFilters((current) => ({ ...current, caseBasedOnly: !current.caseBasedOnly }))}>Case-based only</Chip>
           <Chip on={filters.unseenOnly} onClick={() => setFilters((current) => ({ ...current, unseenOnly: !current.unseenOnly, mistakesOnly: false }))}>Unseen items</Chip>
           <Chip on={filters.mistakesOnly} onClick={() => setFilters((current) => ({ ...current, mistakesOnly: !current.mistakesOnly, unseenOnly: false }))}>Past mistakes</Chip>
+        </FilterRow>
+        <FilterRow label="Timer">
+          {[0, 10, 20, 30, 60].map((m) => (
+            <Chip key={m} on={minutes === m} onClick={() => setMinutes(m)}>{m === 0 ? "Untimed" : `${m} min`}</Chip>
+          ))}
         </FilterRow>
         <FilterRow label="Session size">
           {SESSION_SIZES.map((size) => (
