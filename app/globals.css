@@ -3,72 +3,115 @@
 @tailwind utilities;
 
 /*
-  Audeo design tokens — the audiogram palette.
-  Right ear = red (O), Left ear = blue (X).
+  Audeo design tokens — white page, aubergine and yellow brand.
+  Clinical colour rule (never reused for decoration):
+    right ear = red O, left ear = blue X, ok = correct (green), bad = wrong (red tint).
+  Brand = aubergine (light) / yellow (dark); gold = the yellow accent.
   Values are space-separated RGB so Tailwind can apply opacity.
 */
 @layer base {
   :root {
-    --background: 248 250 252; /* slate-50, so cards float like the Praxis portals */
-    --surface: 248 250 252;    /* slate-50 */
+    --background: 255 255 255;  /* white page */
+    --surface: 247 245 249;     /* #F7F5F9 chips, wells */
     --card: 255 255 255;
-    --ink: 15 23 42;           /* slate-900 */
-    --mute: 100 116 139;       /* slate-500 */
-    --border: 226 232 240;     /* slate-200 */
-    --grid: 226 232 240;
+    --ink: 30 20 36;            /* #1E1424 aubergine ink */
+    --mute: 94 85 102;          /* #5E5566 */
+    --border: 228 223 232;      /* #E4DFE8 */
+    --grid: 228 223 232;
 
-    --right: 220 38 38;        /* red-600  — CTA fill */
-    --right-dark: 185 28 28;   /* red-700  — hover */
-    --right-tint: 254 242 242; /* red-50   — wash */
-    --right-ink: 220 38 38;    /* red text on surface */
+    /* Ears: only for audiograms, the logo and ear legends */
+    --right: 198 40 40;         /* #C62828 red O */
+    --right-dark: 164 30 30;
+    --right-tint: 251 232 229;
+    --right-ink: 164 30 30;     /* #A41E1E */
+    --left: 30 90 168;          /* #1E5AA8 blue X */
+    --left-dark: 29 79 145;
+    --left-tint: 235 242 251;
+    --left-ink: 29 79 145;      /* #1D4F91, also links */
 
-    --left: 37 99 235;         /* blue-600 */
-    --left-dark: 29 78 216;    /* blue-700 */
-    --left-tint: 239 246 255;  /* blue-50  — wash */
-    --left-ink: 37 99 235;     /* blue text on surface */
+    /* Brand */
+    --brand: 30 20 36;          /* #1E1424 main button */
+    --brand-dark: 58 40 70;     /* hover */
+    --brand-ink: 255 198 41;    /* #FFC629 text on the main button */
+    --brand-tint: 243 238 246;  /* #F3EEF6 */
+    --gold: 255 198 41;         /* #FFC629 */
+    --gold-dark: 240 178 18;
+    --gold-ink: 30 20 36;       /* text on gold */
+    --gold-text: 122 83 0;      /* #7A5300 small gold-family text on white */
 
-    /* Header band stays darker than the page so it never blends in. */
-    --header: 15 23 42;        /* slate-900 navy */
-    --header-ink: 248 250 252;
-    --header-mute: 203 213 225; /* slate-300 */
+    /* Answers */
+    --ok: 46 125 70;            /* #2E7D46 border */
+    --ok-solid: 29 100 51;      /* white text on it */
+    --ok-tint: 228 241 230;
+    --ok-ink: 29 100 51;        /* #1D6433 */
+    --bad: 192 57 43;           /* #C0392B border */
+    --bad-solid: 192 57 43;
+    --bad-tint: 251 232 229;
+    --bad-ink: 155 42 31;       /* #9B2A1F */
+
+    --focus: 107 63 160;        /* #6B3FA0 violet, never an answer colour */
+
+    --header: 30 20 36;         /* aubergine band */
+    --header-ink: 255 255 255;
+    --header-mute: 216 207 224;
   }
 
   .dark {
-    --background: 15 23 42;    /* slate-900 */
-    --surface: 30 41 59;       /* slate-800 */
-    --card: 22 32 52;
-    --ink: 241 245 249;        /* slate-100 */
-    --mute: 148 163 184;       /* slate-400 */
-    --border: 51 65 85;        /* slate-700 */
-    --grid: 44 58 82;
+    /* OLED-safe: no pure black, no pure white text */
+    --background: 22 16 26;     /* #16101A */
+    --surface: 42 33 48;        /* #2A2130 */
+    --card: 34 26 40;           /* #221A28 */
+    --ink: 241 236 244;         /* #F1ECF4 */
+    --mute: 184 174 193;        /* #B8AEC1 */
+    --border: 58 48 66;         /* #3A3042 */
+    --grid: 58 48 66;
 
-    /* Fills stay at 600 so white text keeps 4.5:1; text accents shift to 400 */
-    --right: 220 38 38;
-    --right-dark: 185 28 28;
-    --right-tint: 36 27 44;
-    --right-ink: 248 113 113;  /* red-400 */
+    --right: 179 38 30;         /* #B3261E keeps white text at 6.5:1 */
+    --right-dark: 150 30 24;
+    --right-tint: 55 29 28;
+    --right-ink: 239 139 131;   /* #EF8B83 */
+    --left: 110 156 230;
+    --left-dark: 90 136 210;
+    --left-tint: 30 36 60;
+    --left-ink: 147 180 238;    /* #93B4EE */
 
-    --left: 37 99 235;
-    --left-dark: 29 78 216;
-    --left-tint: 23 37 64;
-    --left-ink: 96 165 250;    /* blue-400 */
+    --brand: 255 198 41;        /* yellow button */
+    --brand-dark: 240 178 18;
+    --brand-ink: 22 16 26;      /* dark text on yellow */
+    --brand-tint: 46 36 52;
+    --gold: 255 198 41;
+    --gold-dark: 240 178 18;
+    --gold-ink: 22 16 26;
+    --gold-text: 255 198 41;
 
-    /* Indigo, lifted off the slate page background. */
-    --header: 30 27 75;        /* indigo-950 */
-    --header-ink: 248 250 252;
-    --header-mute: 203 213 225;
+    --ok: 76 154 98;
+    --ok-solid: 46 122 71;
+    --ok-tint: 26 49 35;
+    --ok-ink: 139 202 155;      /* #8BCA9B */
+    --bad: 207 95 86;
+    --bad-solid: 179 38 30;
+    --bad-tint: 55 29 28;
+    --bad-ink: 236 155 145;     /* #EC9B91 */
+
+    --focus: 201 160 240;       /* #C9A0F0 */
+
+    --header: 15 10 18;         /* #0F0A12 */
+    --header-ink: 243 238 245;
+    --header-mute: 189 178 198;
   }
 
   * { @apply border-border; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
+    min-height: 100vh;
+    min-height: 100dvh;
     @apply bg-background text-ink font-sans antialiased;
     font-feature-settings: "cv11", "ss01";
   }
   section[id] { scroll-margin-top: 5rem; }
 
-  /* Default focus ring = blue (secondary). Primary controls override to red. */
-  :focus-visible { outline: 2px solid rgb(var(--left-ink)); outline-offset: 3px; border-radius: 6px; }
+  /* One focus ring everywhere: violet, so it never looks like an answer state. */
+  :focus-visible { outline: 3px solid rgb(var(--focus)); outline-offset: 2px; border-radius: 6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

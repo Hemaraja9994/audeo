@@ -40,7 +40,7 @@ Defined as CSS variables in `app/globals.css` and mapped in `tailwind.config.ts`
 
 | Token        | Light     | Dark      | Use                              |
 |--------------|-----------|-----------|----------------------------------|
-| `right`      | `#dc2626` | `#dc2626` | Primary CTA fill (right ear, red) |
+| `brand`      | `#1E1424` | `#FFC629` | Main button fill (aubergine / yellow) |
 | `right-ink`  | `#dc2626` | `#f87171` | Red text/icons                   |
 | `right-tint` | `#fef2f2` | dark wash | Section wash                     |
 | `left`       | `#2563eb` | `#2563eb` | Blue fill (left ear)             |

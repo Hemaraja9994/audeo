@@ -4,7 +4,7 @@ import { REFERENCE } from "@/lib/reference";
 export function ReferenceView() {
   return (
     <div className="container py-10 pb-16">
-      <p className="text-sm font-semibold uppercase tracking-[0.14em] text-left-ink">Clinic cards</p>
+      <p className="text-sm font-semibold uppercase tracking-[0.14em] text-gold-text">Clinic cards</p>
       <h1 className="mt-2 max-w-2xl font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
         The tables audiology exams keep asking for
       </h1>

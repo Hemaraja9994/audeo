@@ -15,11 +15,11 @@ export function Subjects() {
             if (!list.length) return null;
             return (
               <div key={semester}>
-                <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-right-ink">Semester {semester}</h3>
+                <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-gold-text">Semester {semester}</h3>
                 <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {list.map((subject) => (
                     <li key={subject.code}>
-                      <Link href={`/learn?subject=${encodeURIComponent(subject.code)}`} className="block rounded-2xl border border-slate-200 bg-card p-4 transition duration-200 hover:-translate-y-0.5 hover:border-left hover:shadow-md dark:border-slate-700">
+                      <Link href={`/learn?subject=${encodeURIComponent(subject.code)}`} className="block rounded-2xl border bg-card p-4 transition duration-200 hover:-translate-y-0.5 hover:border-ink hover:shadow-md">
                         <p className="text-[11px] font-bold uppercase tracking-wider text-mute">Part {subject.part} · {subject.code}</p>
                         <p className="mt-1.5 font-bold leading-snug text-ink">{subject.title}</p>
                         <p className="mt-2 text-sm text-mute">{subject.mcqs} MCQs · {subject.chapters} chapters</p>

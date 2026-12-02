@@ -6,13 +6,13 @@ function toneClass(tone: Tone): { pill: string; dot: string } {
   switch (tone) {
     case "right":
       return {
-        pill: "bg-right-tint text-right-dark ring-right/40 dark:text-right-ink",
-        dot: "bg-right",
+        pill: "bg-brand-tint text-ink ring-ink/15",
+        dot: "bg-gold",
       };
     case "left":
       return {
-        pill: "bg-left-tint text-left-dark ring-left/40 dark:text-left-ink",
-        dot: "bg-left",
+        pill: "bg-gold/25 text-ink ring-gold-dark/40",
+        dot: "bg-ink",
       };
     default: {
       const unexpected: never = tone;
@@ -22,7 +22,7 @@ function toneClass(tone: Tone): { pill: string; dot: string } {
 }
 
 /**
- * Shared section and page title. A coloured pill, a serif title, and a red-then-blue bar.
+ * Shared section and page title. A tinted pill, a serif title, and a yellow-then-aubergine bar.
  */
 export function MarkedHeading({
   as: Tag = "h2",
@@ -63,8 +63,8 @@ export function MarkedHeading({
         {title}
       </Tag>
       <div className="mt-3 flex h-1 w-24 overflow-hidden rounded-full" aria-hidden="true">
-        <span className="w-2/3 bg-right" />
-        <span className="w-1/3 bg-left" />
+        <span className="w-2/3 bg-gold" />
+        <span className="w-1/3 bg-ink" />
       </div>
       {lede && <p className="mt-4 text-base leading-relaxed text-mute">{lede}</p>}
     </div>

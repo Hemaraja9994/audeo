@@ -50,7 +50,7 @@ function useActiveSection(enabled: boolean) {
   return active;
 }
 
-const headerControl = "text-white hover:bg-white/10 hover:text-white focus-visible:ring-white focus-visible:ring-offset-header";
+const headerControl = "text-header-ink hover:bg-white/10 focus-visible:ring-gold focus-visible:ring-offset-header";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -66,7 +66,7 @@ export function SiteHeader() {
   const isActive = (n: NavItem) => (n.path ? pathname === n.path : n.section === activeSection);
 
   const pill = (active: boolean) =>
-    active ? "bg-white text-slate-900 shadow-sm" : "text-header-mute hover:bg-white/10 hover:text-white";
+    active ? "bg-gold text-gold-ink shadow-sm" : "text-header-mute hover:bg-white/10 hover:text-header-ink";
 
   return (
     <header
@@ -77,7 +77,7 @@ export function SiteHeader() {
     >
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-right focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-gold focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-gold-ink"
       >
         Skip to content
       </a>
@@ -107,7 +107,7 @@ export function SiteHeader() {
               </Link>
               <Link
                 href="/signup"
-                className="ml-1 inline-flex h-9 items-center rounded-full bg-right px-4 text-sm font-semibold text-white shadow-sm hover:bg-right-dark"
+                className="ml-1 inline-flex h-10 items-center rounded-full bg-gold px-4 text-sm font-semibold text-gold-ink shadow-sm hover:bg-gold-dark"
               >
                 Sign up
               </Link>
@@ -118,7 +118,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-1 md:hidden">
           {!loggedIn && (
-            <Link href="/signup" className="inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-full bg-right px-3 text-sm font-semibold text-white">
+            <Link href="/signup" className="inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-full bg-gold px-3 text-sm font-semibold text-gold-ink">
               Sign up
             </Link>
           )}
@@ -167,7 +167,7 @@ export function SiteHeader() {
                 <Link href="/login" onClick={() => setOpen(false)} className={cn("flex items-center justify-center rounded-full px-4 py-3 text-base font-semibold transition-colors", pill(pathname === "/login"))}>
                   Log in
                 </Link>
-                <Link href="/signup" onClick={() => setOpen(false)} className="flex items-center justify-center rounded-full bg-right px-4 py-3 text-base font-semibold text-white">
+                <Link href="/signup" onClick={() => setOpen(false)} className="flex items-center justify-center rounded-full bg-gold px-4 py-3 text-base font-semibold text-gold-ink">
                   Sign up
                 </Link>
               </li>

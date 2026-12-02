@@ -9,7 +9,7 @@ export function Quality() {
         <ul className="mt-6 max-w-3xl space-y-3">
           {QUALITY.map((item) => (
             <li key={item} className="flex gap-3 text-sm leading-relaxed text-ink">
-              <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-left-ink" aria-hidden="true" />
+              <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-ok-ink" aria-hidden="true" />
               <span>{item}</span>
             </li>
           ))}

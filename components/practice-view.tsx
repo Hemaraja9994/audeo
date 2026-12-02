@@ -97,10 +97,10 @@ export function PracticeView() {
   if (done && paper) {
     return (
       <div className="container max-w-3xl py-10 pb-28">
-        <div className="flex flex-col items-center gap-4 rounded-3xl border border-slate-200 bg-card p-6 text-center shadow-sm dark:border-slate-700 sm:flex-row sm:text-left">
+        <div className="flex flex-col items-center gap-4 rounded-3xl border bg-card p-6 text-center shadow-sm sm:flex-row sm:text-left">
           <ScoreRing percent={paper.total ? Math.round(((paper.score ?? paper.correctSoFar) / paper.total) * 100) : null} label="Score" />
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-right-ink">Session complete</p>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-text">Session complete</p>
             <p className="mt-1 text-5xl font-extrabold tracking-tight">{paper.score ?? paper.correctSoFar} / {paper.total}</p>
             <p className="mt-2 text-sm text-mute">Incorrect items are on your past-mistakes list. Build another set and tick “Past mistakes” to drill them.</p>
           </div>
@@ -131,7 +131,7 @@ export function PracticeView() {
         <div className="mt-3 flex gap-1">
           {paper.questions.map((item, itemIndex) => {
             const itemReview = paper.review.find((entry) => entry.questionId === item.id);
-            const color = itemReview?.correct === true ? "bg-emerald-600" : itemReview?.correct === false ? "bg-right" : itemIndex === index ? "bg-ink" : "bg-muted";
+            const color = itemReview?.correct === true ? "bg-ok-solid" : itemReview?.correct === false ? "bg-bad-solid" : itemIndex === index ? "bg-ink" : "bg-muted";
             return <span key={item.id} className={cn("h-1.5 flex-1 rounded-full", color)} />;
           })}
         </div>
@@ -153,7 +153,7 @@ export function PracticeView() {
         {error && <p role="alert" className="mt-3 text-sm">{error}</p>}
         <div className="mt-4 flex justify-end">
           {!revealed ? (
-            <button type="button" disabled={picked === null || pending} className="min-h-11 rounded-xl bg-right px-5 font-semibold text-white disabled:opacity-50" onClick={() => void check()}>
+            <button type="button" disabled={picked === null || pending} className="min-h-12 rounded-xl bg-brand px-5 font-semibold text-brand-ink disabled:opacity-50" onClick={() => void check()}>
               Check answer
             </button>
           ) : (
@@ -219,12 +219,12 @@ export function PracticeView() {
         </FilterRow>
       </div>
       {error && <p role="alert" className="mt-4 text-sm">{error}</p>}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-ink px-5 py-4 text-background">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-header px-5 py-4 text-header-ink">
         <p>
           <span className="font-serif text-3xl">{matchCount ?? "…"}</span>
-          <span className="mt-1 block text-sm text-slate-300">matching items · session of {sessionCount}</span>
+          <span className="mt-1 block text-sm text-header-mute">matching items · session of {sessionCount}</span>
         </p>
-        <button type="button" disabled={pending || matchCount === 0} className="min-h-11 rounded-xl bg-right px-5 font-semibold text-white disabled:opacity-50" onClick={() => void start()}>
+        <button type="button" disabled={pending || matchCount === 0} className="min-h-12 rounded-xl bg-gold px-5 font-semibold text-gold-ink disabled:opacity-50" onClick={() => void start()}>
           Start practice
         </button>
       </div>

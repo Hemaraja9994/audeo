@@ -23,7 +23,7 @@ export function SiteFooter() {
     );
   }
   return (
-    <footer className="border-t-2 border-right-tint bg-background">
+    <footer className="border-t-4 border-gold bg-background">
       <div className="container grid gap-8 py-12 text-sm text-mute md:grid-cols-[1fr_2fr]">
         <div className="space-y-3">
           <Wordmark />

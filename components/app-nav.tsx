@@ -25,7 +25,7 @@ export function studyBarVisible(pathname: string, loggedIn: boolean): boolean {
 const tabClass = (on: boolean) =>
   cn(
     "rounded-full px-3 py-2 text-sm font-semibold transition-colors",
-    on ? "bg-white text-slate-900 shadow-sm" : "text-header-mute hover:bg-white/10 hover:text-white"
+    on ? "bg-gold text-gold-ink shadow-sm" : "text-header-mute hover:bg-white/10 hover:text-header-ink"
   );
 
 export function AppNav() {
@@ -67,10 +67,10 @@ export function AppNav() {
                   aria-current={on ? "page" : undefined}
                   className={cn(
                     "flex min-h-14 flex-col items-center justify-center gap-1 text-xs font-semibold",
-                    on ? "text-white" : "text-header-mute"
+                    on ? "text-header-ink" : "text-header-mute"
                   )}
                 >
-                  <span aria-hidden="true" className={cn("h-1 w-8 rounded-full", on ? "bg-right" : "bg-transparent")} />
+                  <span aria-hidden="true" className={cn("h-1 w-8 rounded-full", on ? "bg-gold" : "bg-transparent")} />
                   {tab.label}
                 </Link>
               </li>

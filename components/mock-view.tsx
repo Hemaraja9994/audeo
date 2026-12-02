@@ -58,7 +58,7 @@ export function MockView() {
         <li>Answers and explanations are shown only after you submit.</li>
       </ul>
       {error && <p role="alert" className="mt-4 text-sm">{error}</p>}
-      <button type="button" disabled={pending} className="mt-6 min-h-12 rounded-xl bg-right px-5 font-semibold text-white disabled:opacity-50" onClick={() => void start(false)}>
+      <button type="button" disabled={pending} className="mt-6 min-h-12 rounded-xl bg-brand px-5 font-semibold text-brand-ink disabled:opacity-50" onClick={() => void start(false)}>
         Start the paper
       </button>
     </div>
