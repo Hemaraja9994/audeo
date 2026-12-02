@@ -5,6 +5,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { MarkedHeading } from "@/components/marked-heading";
 import { Explanation, QuestionCard } from "@/components/question-card";
+import { ProtectedPaper } from "@/components/protected-paper";
+import { ReportItemButton } from "@/components/report-item-button";
 import { ApiError, api } from "@/lib/client";
 import { CHAPTER_SESSION_SIZE } from "@/lib/study";
 import { SEMESTERS, subjectByCode } from "@/lib/subjects";
@@ -90,16 +92,21 @@ export function LearnView() {
         </p>
         {question && (
           <div className="mt-4">
-            <QuestionCard
-              question={question}
-              selected={revealed ? (review?.selected ?? null) : picked}
-              revealed={revealed}
-              correctIndex={review?.answer}
-              onSelect={setPicked}
-              disabled={pending}
-            />
+            <ProtectedPaper>
+              <QuestionCard
+                question={question}
+                selected={revealed ? (review?.selected ?? null) : picked}
+                revealed={revealed}
+                correctIndex={review?.answer}
+                onSelect={setPicked}
+                disabled={pending}
+              />
+            </ProtectedPaper>
             {revealed && review?.why && review.correct !== undefined && (
-              <Explanation correct={review.correct} why={review.why} source={review.ref ?? ""} />
+              <>
+                <Explanation correct={review.correct} why={review.why} source={review.ref ?? ""} />
+                <ReportItemButton questionId={question.id} />
+              </>
             )}
           </div>
         )}

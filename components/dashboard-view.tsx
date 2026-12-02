@@ -7,11 +7,13 @@ import { Meter, ScoreRing, SubjectAttemptChart } from "@/components/usage-graphi
 import type { Bloom, ProgressResponse } from "@/lib/types";
 import { useAuth } from "@/components/auth-provider";
 import { GamePanel } from "@/components/game-hud";
+import { usePortal } from "@/lib/portal";
 
 const BLOOM_ORDER: Bloom[] = ["Remember", "Understand", "Apply", "Analyse"];
 
 export function DashboardView() {
   const { user } = useAuth();
+  const portal = usePortal();
   const [data, setData] = useState<ProgressResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -57,6 +59,28 @@ export function DashboardView() {
       {!data && !error && <p className="mt-6 text-sm text-mute" role="status">Loading your progress…</p>}
       {data && (
         <div className="mt-8 space-y-5">
+          {portal?.announcement && (
+            <div role="status" className="rounded-2xl border-2 border-gold bg-brand-tint px-5 py-4">
+              <p className="text-xs font-bold uppercase tracking-[.14em] text-gold-text">Announcement</p>
+              <p className="mt-1 whitespace-pre-line">{portal.announcement}</p>
+            </div>
+          )}
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+            {[
+              ["/mock", "Mock exam", `${portal?.mockCount ?? 100} items · ${portal?.mockMinutes ?? 120} min`],
+              ["/tests", "Scheduled tests", "Set by your faculty"],
+              ["/mistakes", "Revise mistakes", `${data.mistakes} to revise`],
+              ["/history", "History & scorecards", "Every paper you sat"],
+            ].map(([href, t, sub]) => (
+              <Link key={href} href={href!} className="rounded-2xl border bg-card p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+                <p className="font-extrabold">{t}</p>
+                <p className="mt-0.5 text-sm text-mute">{sub}</p>
+              </Link>
+            ))}
+          </div>
+          {portal && portal.dailyCap > 0 && (
+            <p className="text-xs text-mute">Daily question limit: {portal.usedToday} of {portal.dailyCap} used today.</p>
+          )}
           <GamePanel />
           <div className="grid gap-4 lg:grid-cols-3">
             <div className="rounded-2xl bg-header p-6 text-header-ink lg:col-span-2">

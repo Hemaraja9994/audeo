@@ -109,6 +109,8 @@
     font-feature-settings: "cv11", "ss01";
   }
   section[id] { scroll-margin-top: 5rem; }
+  /* Praxis-style: Inter for reading, the display face for headings. */
+  h1, h2, h3 { font-family: "Bricolage Grotesque Variable", "Inter Variable", system-ui, sans-serif; }
 
   /* One focus ring everywhere: violet, so it never looks like an answer state. */
   :focus-visible { outline: 3px solid rgb(var(--focus)); outline-offset: 2px; border-radius: 6px; }
@@ -122,6 +124,15 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Praxis-style hero band: aubergine with soft light and a dot grid */
+.praxis-hero {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255,255,255,.08) 0, rgba(255,255,255,0) 28%),
+    radial-gradient(circle at 85% 75%, rgba(255,198,41,.10) 0, rgba(255,198,41,0) 32%),
+    linear-gradient(135deg, #1E1424 0%, #3A2846 55%, #4A2F5C 100%);
+}
+.praxis-dots { background-image: radial-gradient(rgba(255,255,255,.14) 1px, transparent 1px); background-size: 22px 22px; }
 
 .audeo-dots {
   background-image: radial-gradient(rgb(255 255 255 / 0.22) 1px, transparent 1px);
@@ -178,8 +189,13 @@ html:not(.dark) .arcade-glow { background: radial-gradient(1200px 600px at 80% -
   html, body, main { background: #fff !important; color: #1E1424 !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .arcade-confetti { display: none !important; }
-  body * { visibility: hidden; }
-  .report-sheet, .report-sheet * { visibility: visible; }
+  body:has(.report-sheet) * { visibility: hidden; }
+  body:has(.report-sheet) .report-sheet, body:has(.report-sheet) .report-sheet * { visibility: visible; }
   .report-sheet { position: absolute; left: 0; top: 0; width: 100%; margin: 0 !important; padding: 12mm 12mm !important; box-sizing: border-box; }
   .report-sheet th { text-align: start; }
+}
+
+/* Live papers cannot be printed (protects the question bank). */
+@media print {
+  .protected-paper { display: none !important; }
 }

@@ -3,6 +3,8 @@ export interface Env {
   ASSETS: Fetcher;
   RESEND_API_KEY?: string;
   RESET_FROM?: string;
+  /** Comma-separated emails that are always admins (set in Cloudflare → Worker → Settings → Variables). */
+  ADMIN_EMAILS?: string;
 }
 
 export type UserRow = {

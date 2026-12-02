@@ -220,3 +220,24 @@ describe("performance report", async () => {
     assert.equal(r.firstDay, "2026-11-20");
   });
 });
+
+describe("full mock paper", async () => {
+  const { proportionalPaper, marksFor } = await import("../lib/study");
+  it("draws the requested size from every subject in proportion", () => {
+    const paper = proportionalPaper(QUESTIONS, "seed-1", 100);
+    assert.equal(paper.length, 100);
+    assert.equal(new Set(paper.map((q) => q.id)).size, 100);
+    const codes = new Set(paper.map((q) => q.code));
+    assert.equal(codes.size, 14);
+    const b14 = paper.filter((q) => q.code === "B1.4").length; // 98 of 2000 items → about 5
+    assert.ok(b14 >= 4 && b14 <= 6, `B1.4 got ${b14}`);
+  });
+  it("is repeatable for the same seed", () => {
+    assert.deepEqual(proportionalPaper(QUESTIONS, "x", 30).map((q) => q.id), proportionalPaper(QUESTIONS, "x", 30).map((q) => q.id));
+  });
+  it("applies negative marking", () => {
+    assert.equal(marksFor(60, 20, 0.25), 55);
+    assert.equal(marksFor(10, 3, 0), 10);
+    assert.equal(marksFor(1, 3, 0.33), 0.01);
+  });
+});

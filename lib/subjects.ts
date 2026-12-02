@@ -71,14 +71,14 @@ export const FEATURES = [
   {
     icon: "mock",
     title: "Mock Praxis exams",
-    body: "Timed papers with a question palette, flags, and explanations only after you submit.",
+    body: "Full-length timed papers drawn across all subjects in proportion, with a question palette, negative marking, a subject-wise analysis and a scorecard PDF.",
     href: "/mock",
   },
   {
     icon: "weekly",
     title: "Weekly tests",
-    body: "A fresh set each Monday, open all week, with your score saved to your account.",
-    href: "/weekly",
+    body: "Faculty schedule a common test for the batch. It opens at a set time; results and the answer key are released by faculty.",
+    href: "/tests",
   },
 ] as const;
 

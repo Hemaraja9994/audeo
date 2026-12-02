@@ -85,9 +85,10 @@ export async function signup(request: Request, env: Env, body: Record<string, un
   const cookie = await startSession(env, request, id);
   const user = await findUser(env, email);
   if (!user) throw new HttpError(500, "The account was created, but we could not sign you in. Try logging in.");
+  const { roleOf } = await import("./roles");
   return json(
     {
-      user: publicUser(user),
+      user: { ...publicUser(user), role: await roleOf(env, user) },
       recoveryCode,
       message: "Account created. Save the recovery code. It is shown only this once.",
     },
@@ -112,7 +113,8 @@ export async function login(request: Request, env: Env, body: Record<string, unk
   );
   if (!user || !ok) throw new HttpError(401, "Email or password is incorrect.");
   const cookie = await startSession(env, request, user.id);
-  return json({ user: publicUser(user) }, 200, { "set-cookie": cookie });
+  const { roleOf } = await import("./roles");
+  return json({ user: { ...publicUser(user), role: await roleOf(env, user) } }, 200, { "set-cookie": cookie });
 }
 
 export async function logout(request: Request, env: Env): Promise<Response> {
@@ -126,7 +128,9 @@ export async function logout(request: Request, env: Env): Promise<Response> {
 
 export async function me(request: Request, env: Env): Promise<Response> {
   const user = await currentUser(request, env);
-  return json({ user: user ? publicUser(user) : null });
+  if (!user) return json({ user: null });
+  const { roleOf } = await import("./roles");
+  return json({ user: { ...publicUser(user), role: await roleOf(env, user) } });
 }
 
 export async function recover(request: Request, env: Env, body: Record<string, unknown>): Promise<Response> {

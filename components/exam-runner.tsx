@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { QuestionCard } from "@/components/question-card";
+import { ProtectedPaper } from "@/components/protected-paper";
+import { ReportItemButton } from "@/components/report-item-button";
 import { ScoreRing } from "@/components/usage-graphics";
 import { ApiError, api } from "@/lib/client";
 import type { PaperView } from "@/lib/types";
@@ -18,13 +20,16 @@ export function ExamRunner({
   paper,
   onPaper,
   submitPath,
+  savePath = "/api/mock/save",
   onRetake,
 }: {
   paper: PaperView;
   onPaper: (paper: PaperView) => void;
   submitPath: string;
+  savePath?: string;
   onRetake?: () => void;
 }) {
+  const [review, setReview] = useState<Set<string>>(() => new Set());
   const router = useRouter();
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number>>(() => {
@@ -46,7 +51,7 @@ export function ExamRunner({
   // Celebrate a high score once, when a paper is submitted in this session.
   const celebrated = useRef(paper.submitted);
   useEffect(() => {
-    if (!paper.submitted || celebrated.current) return;
+    if (!paper.submitted || celebrated.current || paper.released === false) return;
     celebrated.current = true;
     const pctScore = paper.total ? ((paper.score ?? 0) / paper.total) * 100 : 0;
     const result = recordPaper(paper.score ?? 0, paper.total);
@@ -54,7 +59,7 @@ export function ExamRunner({
       confetti(140);
       playSound("level");
     }
-  }, [paper.submitted, paper.score, paper.total]);
+  }, [paper.submitted, paper.score, paper.total, paper.released]);
   useEffect(() => {
     if (!timed) return;
     const timer = window.setInterval(() => {
@@ -70,7 +75,7 @@ export function ExamRunner({
 
   async function save(next: Record<string, number>) {
     try {
-      const data = await api<{ paper: PaperView; expired?: boolean }>("/api/mock/save", {
+      const data = await api<{ paper: PaperView; expired?: boolean }>(savePath, {
         method: "POST",
         body: JSON.stringify({ paperId: paper.id, answers: next }),
       });
@@ -106,6 +111,20 @@ export function ExamRunner({
   }
   submitRef.current = submit;
 
+  if (paper.submitted && paper.released === false) {
+    return (
+      <div className="container max-w-2xl py-12 pb-28">
+        <p className="font-mono text-xs font-bold tracking-[.12em] text-gold-text">SUBMITTED</p>
+        <h1 className="mt-2 text-3xl font-extrabold tracking-tight">{paper.label ?? "Test"} is submitted</h1>
+        <p className="mt-3 text-mute">
+          Your answers are saved. Your coordinator will release the scores and the answer key after the test window closes.
+          You will find the result in <a href="/history" className="font-semibold text-left-ink underline">History</a>.
+        </p>
+        <button type="button" className="mt-6 min-h-11 rounded-xl border px-4 font-semibold" onClick={() => router.push("/dashboard")}>Back to dashboard</button>
+      </div>
+    );
+  }
+
   if (paper.submitted) {
     const score = paper.score ?? 0;
     const pct = paper.total ? Math.round((score / paper.total) * 100) : 0;
@@ -114,7 +133,11 @@ export function ExamRunner({
         <div className="grid items-center gap-6 rounded-3xl bg-header p-6 text-header-ink sm:grid-cols-[auto_1fr] sm:p-8">
           <ScoreRing percent={pct} label="Score" onDark />
           <div className="grid gap-4 sm:grid-cols-3">
-            <div><p className="text-xs font-bold uppercase tracking-wider text-gold">Result</p><p className="mt-1 text-4xl font-extrabold">{score} / {paper.total}</p></div>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-gold">Result</p>
+              <p className="mt-1 text-4xl font-extrabold">{score} / {paper.total}</p>
+              {!!paper.negative && <p className="mt-1 text-sm text-header-mute">Marks after −{paper.negative} per wrong: <b className="text-header-ink">{paper.marks ?? score}</b></p>}
+            </div>
             <div><p className="text-xs font-bold uppercase tracking-wider text-gold">Time</p><p className="mt-1 text-4xl font-extrabold">{paper.timeUsedSec !== null ? clock(paper.timeUsedSec) : "—"}</p></div>
             <div><p className="text-xs font-bold uppercase tracking-wider text-gold">Unanswered</p><p className="mt-1 text-4xl font-extrabold">{paper.review.filter((item) => item.selected === null).length}</p></div>
           </div>
@@ -135,6 +158,7 @@ export function ExamRunner({
                   <p className="mt-1 text-sm text-ok-ink">Correct: {item.options[review.answer]}</p>
                 )}
                 {review?.why && <p className="mt-2 text-sm leading-relaxed text-mute">{review.why}</p>}
+                <ReportItemButton questionId={item.id} />
               </li>
             );
           })}
@@ -148,8 +172,11 @@ export function ExamRunner({
           <button type="button" className="min-h-11 rounded-xl border px-4 font-semibold" onClick={() => router.push("/dashboard")}>
             Back to dashboard
           </button>
-          <button type="button" className="arcade-press-sm min-h-11 rounded-xl bg-gold px-4 font-extrabold text-gold-ink [--sh:#B88A00]" onClick={() => router.push(`/report?test=${encodeURIComponent(paper.id)}`)}>
-            Download PDF report
+          <button type="button" className="arcade-press-sm min-h-11 rounded-xl bg-gold px-4 font-extrabold text-gold-ink [--sh:#B88A00]" onClick={() => router.push(`/scorecard?id=${encodeURIComponent(paper.id)}`)}>
+            Scorecard (PDF)
+          </button>
+          <button type="button" className="min-h-11 rounded-xl border px-4 font-semibold" onClick={() => router.push(`/report?test=${encodeURIComponent(paper.id)}`)}>
+            Detailed report
           </button>
         </div>
       </div>
@@ -170,7 +197,23 @@ export function ExamRunner({
           </div>
           {question && (
             <div className="mt-4">
-              <QuestionCard question={question} selected={answers[question.id] ?? null} revealed={false} onSelect={choose} />
+              <ProtectedPaper>
+                <QuestionCard question={question} selected={answers[question.id] ?? null} revealed={false} onSelect={choose} />
+              </ProtectedPaper>
+              <label className="mt-3 inline-flex items-center gap-2 text-sm font-semibold">
+                <input
+                  type="checkbox"
+                  checked={review.has(question.id)}
+                  onChange={(e) => {
+                    const next = new Set(review);
+                    if (e.target.checked) next.add(question.id);
+                    else next.delete(question.id);
+                    setReview(next);
+                  }}
+                  className="h-4 w-4 accent-[rgb(var(--gold))]"
+                />
+                Mark for review
+              </label>
             </div>
           )}
           <div className="mt-4 flex flex-wrap justify-between gap-2">
@@ -180,9 +223,10 @@ export function ExamRunner({
         </div>
         <aside className="rounded-2xl border bg-card p-4">
           <p className="text-sm font-semibold">Question palette</p>
-          <div className="mt-3 grid grid-cols-5 gap-2">
+          <div className="mt-3 grid max-h-[50vh] grid-cols-5 gap-2 overflow-y-auto p-1">
             {paper.questions.map((item, itemIndex) => {
               const has = typeof answers[item.id] === "number";
+              const flagged = review.has(item.id);
               return (
                 <button
                   key={item.id}
@@ -190,7 +234,7 @@ export function ExamRunner({
                   onClick={() => setIndex(itemIndex)}
                   className={cn(
                     "h-11 rounded-lg border font-mono text-sm",
-                    has ? "border-brand bg-brand text-brand-ink" : "border-mute/60",
+                    flagged ? "border-gold bg-gold text-gold-ink" : has ? "border-brand bg-brand text-brand-ink" : "border-mute/60",
                     itemIndex === index && "ring-2 ring-ink ring-offset-2 ring-offset-background"
                   )}
                 >
@@ -199,7 +243,13 @@ export function ExamRunner({
               );
             })}
           </div>
-          <p className="mt-3 text-xs text-mute">Answered {answered} · Unanswered {skipped}</p>
+          <p className="mt-3 text-xs text-mute">Answered {answered} · Unanswered {skipped} · Marked {review.size}</p>
+          <p className="mt-1 flex flex-wrap gap-3 text-[11px] text-mute">
+            <span><span className="mr-1 inline-block h-2.5 w-2.5 rounded-sm bg-brand align-middle" />Answered</span>
+            <span><span className="mr-1 inline-block h-2.5 w-2.5 rounded-sm bg-gold align-middle" />For review</span>
+            <span><span className="mr-1 inline-block h-2.5 w-2.5 rounded-sm border border-mute align-middle" />Not answered</span>
+          </p>
+          {!!paper.negative && <p className="mt-1 text-[11px] font-semibold text-bad-ink">Negative marking: −{paper.negative} per wrong answer</p>}
           {confirming ? (
             <div className="mt-4 space-y-2">
               <p className="text-sm">Submit now? Unanswered items are marked wrong.</p>

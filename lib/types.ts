@@ -45,6 +45,13 @@ export type ReviewItem = {
 export type PaperView = {
   id: string;
   kind: string;
+  /** Human name: "Mock exam", a scheduled test's title, "Weekly test 2026-W49" … */
+  label?: string;
+  /** Marks after negative marking, once submitted. */
+  marks?: number | null;
+  negative?: number;
+  /** Scheduled tests: false until a coordinator releases results; score and key stay hidden. */
+  released?: boolean;
   submitted: boolean;
   timeLimitSec: number | null;
   remainingSec: number | null;
@@ -85,6 +92,7 @@ export type PublicUser = {
   id: string;
   name: string;
   email: string;
+  role?: "student" | "coordinator" | "admin";
 };
 
 export type BloomStat = { correct: number; total: number };
@@ -197,4 +205,58 @@ export type ReportResponse = {
   stillWrongTotal: number;
   /** Every submitted mock and weekly test, newest first, for the "one test" picker. */
   allTests: ReportTest[];
+};
+
+export type HistoryItem = {
+  id: string;
+  kind: string;
+  label: string;
+  startedAt: string;
+  submittedAt: string | null;
+  score: number | null;
+  total: number;
+  marks: number | null;
+  timeUsedSec: number | null;
+  released: boolean;
+};
+
+export type MistakeItem = {
+  id: string;
+  code: string;
+  subject: string;
+  chapter: number;
+  chapterTitle: string;
+  stem: string;
+  options: readonly [string, string, string, string];
+  selected: number;
+  answer: number;
+  why: string;
+  ref: string;
+  at: string;
+};
+
+export type StudentTest = {
+  id: string;
+  title: string;
+  opensAt: string;
+  closesAt: string;
+  minutes: number;
+  size: number;
+  negative: number;
+  needsCode: boolean;
+  state: "upcoming" | "open" | "closed";
+  paperId: string | null;
+  submitted: boolean;
+  released: boolean;
+};
+
+export type VerifyResponse = {
+  valid: boolean;
+  name?: string;
+  label?: string;
+  submittedAt?: string;
+  score?: number;
+  total?: number;
+  marks?: number | null;
+  timeUsedSec?: number | null;
 };
