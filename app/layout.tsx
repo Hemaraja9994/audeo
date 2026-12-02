@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/lora";
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource/jetbrains-mono/500.css";
+import "@fontsource/jetbrains-mono/700.css";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AuthProvider } from "@/components/auth-provider";
@@ -31,7 +34,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#1E1424" },
-    { media: "(prefers-color-scheme: dark)", color: "#0F0A12" },
+    { media: "(prefers-color-scheme: dark)", color: "#140D18" },
   ],
   width: "device-width",
   initialScale: 1,

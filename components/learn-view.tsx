@@ -159,7 +159,7 @@ export function LearnView() {
                       <button
                         type="button"
                         onClick={() => router.push(`/learn?subject=${encodeURIComponent(item.code)}`)}
-                        className="flex h-full w-full flex-col rounded-2xl border bg-card p-4 text-left hover:border-ink"
+                        className="flex h-full w-full flex-col rounded-2xl border bg-card p-4 text-start hover:border-ink"
                       >
                         <span className="font-mono text-xs text-mute">Part · {item.code}</span>
                         <span className="mt-2 font-semibold">{item.title}</span>

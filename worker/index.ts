@@ -16,6 +16,7 @@ import {
   submitExam,
   weeklyStatus,
 } from "./study";
+import { report } from "./report";
 
 async function route(request: Request, env: Env, url: URL): Promise<Response> {
   const { pathname } = url;
@@ -36,6 +37,7 @@ async function route(request: Request, env: Env, url: URL): Promise<Response> {
   if (method === "POST" && pathname === "/api/auth/recovery") return rotateRecovery(request, env, body);
 
   if (method === "GET" && pathname === "/api/progress") return progress(request, env);
+  if (method === "GET" && pathname === "/api/report") return report(request, env);
   if (method === "POST" && pathname === "/api/practice/preview") return previewPractice(request, env, body);
   if (method === "POST" && pathname === "/api/practice/start") return startPractice(request, env, body);
   if (method === "POST" && pathname === "/api/practice/answer") return answerPractice(request, env, body);

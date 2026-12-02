@@ -35,7 +35,7 @@ export function AppNav() {
 
   return (
     <>
-      <nav aria-label="Study" className="sticky top-16 z-30 hidden bg-header text-header-ink shadow-[0_10px_28px_-14px_rgba(15,23,42,0.65)] md:block">
+      <nav aria-label="Study" className="sticky top-16 z-30 hidden print:!hidden bg-header text-header-ink shadow-[0_10px_28px_-14px_rgba(15,23,42,0.65)] md:block">
         <div className="container flex gap-1 py-2">
           {TABS.map((tab) => {
             const on = active(pathname, tab.href);
@@ -53,7 +53,7 @@ export function AppNav() {
       </nav>
       <nav
         aria-label="Study"
-        className="fixed inset-x-0 bottom-0 z-30 bg-header text-header-ink shadow-[0_-10px_28px_-14px_rgba(15,23,42,0.7)] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 print:hidden bg-header text-header-ink shadow-[0_-10px_28px_-14px_rgba(15,23,42,0.7)] md:hidden"
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
         <BrandStrip />

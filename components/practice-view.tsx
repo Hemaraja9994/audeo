@@ -97,7 +97,7 @@ export function PracticeView() {
   if (done && paper) {
     return (
       <div className="container max-w-3xl py-10 pb-28">
-        <div className="flex flex-col items-center gap-4 rounded-3xl border bg-card p-6 text-center shadow-sm sm:flex-row sm:text-left">
+        <div className="flex flex-col items-center gap-4 rounded-3xl border bg-card p-6 text-center shadow-sm sm:flex-row sm:text-start">
           <ScoreRing percent={paper.total ? Math.round(((paper.score ?? paper.correctSoFar) / paper.total) * 100) : null} label="Score" />
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-text">Session complete</p>

@@ -9,6 +9,7 @@ import { studyBarVisible } from "@/components/app-nav";
 import { BrandStrip } from "@/components/brand-strip";
 import { Wordmark } from "@/components/logo-mark";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { GameHud } from "@/components/game-hud";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -71,7 +72,7 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 bg-header text-header-ink",
+        "sticky top-0 z-40 bg-header text-header-ink print:hidden",
         !studyBar && "shadow-[0_10px_28px_-14px_rgba(15,23,42,0.65)]"
       )}
     >
@@ -107,12 +108,13 @@ export function SiteHeader() {
               </Link>
               <Link
                 href="/signup"
-                className="ml-1 inline-flex h-10 items-center rounded-full bg-gold px-4 text-sm font-semibold text-gold-ink shadow-sm hover:bg-gold-dark"
+                className="arcade-press-sm ml-1 inline-flex h-10 items-center rounded-xl bg-gold px-4 text-sm font-extrabold text-gold-ink [--sh:#B88A00]"
               >
                 Sign up
               </Link>
             </>
           )}
+          <GameHud className="ml-1" />
           <ThemeToggle className={headerControl} />
         </nav>
 

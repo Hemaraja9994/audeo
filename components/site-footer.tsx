@@ -17,13 +17,13 @@ export function SiteFooter() {
   const pathname = usePathname();
   if (APP.some((path) => pathname === path || pathname.startsWith(`${path}/`))) {
     return (
-      <footer className="border-t py-4 text-center text-xs text-mute md:py-6">
+      <footer className="border-t py-4 print:hidden text-center text-xs text-mute md:py-6">
         <p className="pb-16 md:pb-0">Audeo · your scores are saved to your account</p>
       </footer>
     );
   }
   return (
-    <footer className="border-t-4 border-gold bg-background">
+    <footer className="border-t-4 border-gold bg-background print:hidden">
       <div className="container grid gap-8 py-12 text-sm text-mute md:grid-cols-[1fr_2fr]">
         <div className="space-y-3">
           <Wordmark />
