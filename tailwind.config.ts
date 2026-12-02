@@ -21,9 +21,16 @@ const config: Config = {
         right: { DEFAULT: v("right"), dark: v("right-dark"), tint: v("right-tint"), ink: v("right-ink") },
         left: { DEFAULT: v("left"), dark: v("left-dark"), tint: v("left-tint"), ink: v("left-ink") },
         header: { DEFAULT: v("header"), ink: v("header-ink"), mute: v("header-mute") },
-        ring: v("left-ink"),
-        primary: { DEFAULT: v("right"), foreground: "rgb(255 255 255 / <alpha-value>)" },
-        secondary: { DEFAULT: v("left-tint"), foreground: v("left-ink") },
+        // Brand: aubergine + yellow. Never used for ear marks or answer states.
+        brand: { DEFAULT: v("brand"), dark: v("brand-dark"), ink: v("brand-ink"), tint: v("brand-tint") },
+        gold: { DEFAULT: v("gold"), dark: v("gold-dark"), ink: v("gold-ink"), text: v("gold-text") },
+        // Answer states: green = correct, red tint = wrong
+        ok: { DEFAULT: v("ok"), solid: v("ok-solid"), tint: v("ok-tint"), ink: v("ok-ink") },
+        bad: { DEFAULT: v("bad"), solid: v("bad-solid"), tint: v("bad-tint"), ink: v("bad-ink") },
+        focus: v("focus"),
+        ring: v("focus"),
+        primary: { DEFAULT: v("brand"), foreground: v("brand-ink") },
+        secondary: { DEFAULT: v("brand-tint"), foreground: v("brand") },
         muted: { DEFAULT: v("surface"), foreground: v("mute") },
       },
       fontFamily: {

@@ -24,9 +24,9 @@ export function Features() {
               <li key={feature.title}>
                 <Link
                   href={feature.href}
-                  className="flex h-full flex-col rounded-3xl border border-slate-200/80 bg-card p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-lg dark:border-slate-700"
+                  className="flex h-full flex-col rounded-3xl border bg-card p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-lg"
                 >
-                  <span className={cn("inline-flex h-11 w-11 items-center justify-center rounded-2xl", red ? "bg-right-tint text-right-ink" : "bg-left-tint text-left-ink")}>
+                  <span className={cn("inline-flex h-11 w-11 items-center justify-center rounded-2xl", red ? "bg-gold text-gold-ink" : "bg-brand-tint text-ink")}>
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <span className="mt-4 text-lg font-bold text-ink">{feature.title}</span>

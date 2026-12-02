@@ -53,7 +53,7 @@ export function HeroAudiogram() {
           </g>
 
           {/* Normal-hearing band (≤ 25 dB HL) */}
-          <rect x={x(0)} y={y(-10)} width={DX * 5} height={y(25) - y(-10)} className="fill-left-tint" opacity="0.55" />
+          <rect x={x(0)} y={y(-10)} width={DX * 5} height={y(25) - y(-10)} className="fill-muted" opacity="0.9" />
 
           {/* Axis labels */}
           <g className="fill-mute" fontSize="9.5" fontWeight="500">

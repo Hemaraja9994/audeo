@@ -14,10 +14,10 @@ export function LogoMark({ className, title, onDark = false }: { className?: str
       aria-label={title}
       fill="none"
     >
-      <rect x="1" y="1" width="30" height="30" rx="8" className={onDark ? "fill-white stroke-slate-200" : "fill-background stroke-border"} strokeWidth="1.5" />
-      <path d="M16 4v24M4 16h24" className={onDark ? "stroke-slate-200" : "stroke-border"} strokeWidth="1" />
-      <circle cx="10" cy="10" r="3.6" className="stroke-right-ink" strokeWidth="2.2" />
-      <path d="M18.6 18.6l6.8 6.8M25.4 18.6l-6.8 6.8" className="stroke-left-ink" strokeWidth="2.2" strokeLinecap="round" />
+      <rect x="1" y="1" width="30" height="30" rx="8" className={onDark ? "fill-[#FFFFFF] stroke-[#E4DFE8]" : "fill-background stroke-border"} strokeWidth="1.5" />
+      <path d="M16 4v24M4 16h24" className={onDark ? "stroke-[#E4DFE8]" : "stroke-border"} strokeWidth="1" />
+      <circle cx="10" cy="10" r="3.6" className={onDark ? "stroke-[#C62828]" : "stroke-right-ink"} strokeWidth="2.2" />
+      <path d="M18.6 18.6l6.8 6.8M25.4 18.6l-6.8 6.8" className={onDark ? "stroke-[#1E5AA8]" : "stroke-left-ink"} strokeWidth="2.2" strokeLinecap="round" />
     </svg>
   );
 }

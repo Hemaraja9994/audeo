@@ -48,7 +48,7 @@ export default function InstallPage() {
   return (
     <div className="container py-14 sm:py-20">
       <div className="max-w-2xl">
-        <p className="text-sm font-semibold uppercase tracking-[0.14em] text-left-ink">Install app</p>
+        <p className="text-sm font-semibold uppercase tracking-[0.14em] text-gold-text">Install app</p>
         <h1 className="mt-2 font-serif text-4xl font-semibold tracking-tight sm:text-5xl">Put Audeo on your home screen</h1>
         <p className="mt-4 text-base leading-relaxed text-mute">
           Audeo is a web app. Installing it gives you a home-screen icon and a full-screen window, with nothing to
@@ -65,7 +65,7 @@ export default function InstallPage() {
           return (
             <li key={p.title} className="rounded-2xl border bg-card p-6 shadow-sm">
               <div className="flex items-center gap-3">
-                <span className={cn("inline-flex h-11 w-11 items-center justify-center rounded-xl", red ? "bg-right-tint text-right-ink" : "bg-left-tint text-left-ink")}>
+                <span className={cn("inline-flex h-11 w-11 items-center justify-center rounded-xl", red ? "bg-gold text-gold-ink" : "bg-brand-tint text-ink")}>
                   <p.icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>

@@ -98,12 +98,12 @@ export function ExamRunner({
     const pct = paper.total ? Math.round((score / paper.total) * 100) : 0;
     return (
       <div className="container py-8 pb-28">
-        <div className="grid items-center gap-6 rounded-3xl bg-gradient-to-br from-[#1e1b4b] to-[#9f1239] p-6 text-white sm:grid-cols-[auto_1fr] sm:p-8">
+        <div className="grid items-center gap-6 rounded-3xl bg-header p-6 text-header-ink sm:grid-cols-[auto_1fr] sm:p-8">
           <ScoreRing percent={pct} label="Score" onDark />
           <div className="grid gap-4 sm:grid-cols-3">
-            <div><p className="text-xs font-bold uppercase tracking-wider text-red-200">Result</p><p className="mt-1 text-4xl font-extrabold">{score} / {paper.total}</p></div>
-            <div><p className="text-xs font-bold uppercase tracking-wider text-red-200">Time</p><p className="mt-1 text-4xl font-extrabold">{paper.timeUsedSec !== null ? clock(paper.timeUsedSec) : "—"}</p></div>
-            <div><p className="text-xs font-bold uppercase tracking-wider text-red-200">Unanswered</p><p className="mt-1 text-4xl font-extrabold">{paper.review.filter((item) => item.selected === null).length}</p></div>
+            <div><p className="text-xs font-bold uppercase tracking-wider text-gold">Result</p><p className="mt-1 text-4xl font-extrabold">{score} / {paper.total}</p></div>
+            <div><p className="text-xs font-bold uppercase tracking-wider text-gold">Time</p><p className="mt-1 text-4xl font-extrabold">{paper.timeUsedSec !== null ? clock(paper.timeUsedSec) : "—"}</p></div>
+            <div><p className="text-xs font-bold uppercase tracking-wider text-gold">Unanswered</p><p className="mt-1 text-4xl font-extrabold">{paper.review.filter((item) => item.selected === null).length}</p></div>
           </div>
         </div>
         <h2 className="mt-8 text-lg font-semibold">Review</h2>
@@ -115,11 +115,11 @@ export function ExamRunner({
             return (
               <li key={item.id} className="rounded-2xl border bg-card p-4">
                 <p className="text-sm font-semibold">{itemIndex + 1}. {item.stem}</p>
-                <p className={cn("mt-2 text-sm", blank ? "text-mute" : ok ? "text-emerald-700 dark:text-emerald-300" : "text-right-ink")}>
+                <p className={cn("mt-2 text-sm", blank ? "text-mute" : ok ? "text-ok-ink" : "text-bad-ink")}>
                   {blank ? "Not answered" : `Your answer: ${item.options[review?.selected ?? 0]}`}
                 </p>
                 {typeof review?.answer === "number" && (
-                  <p className="mt-1 text-sm text-emerald-700 dark:text-emerald-300">Correct: {item.options[review.answer]}</p>
+                  <p className="mt-1 text-sm text-ok-ink">Correct: {item.options[review.answer]}</p>
                 )}
                 {review?.why && <p className="mt-2 text-sm leading-relaxed text-mute">{review.why}</p>}
               </li>
@@ -147,7 +147,7 @@ export function ExamRunner({
           <div className="flex items-center justify-between gap-3">
             <p className="font-mono text-sm text-mute">Item {index + 1} of {paper.questions.length}</p>
             {left !== null && (
-              <p className={cn("rounded-lg px-3 py-1 font-mono text-lg", left < 60 ? "bg-right-tint text-right-ink" : "bg-muted")} aria-live="polite">
+              <p className={cn("rounded-lg px-3 py-1 font-mono text-lg", left < 60 ? "bg-gold text-gold-ink" : "bg-muted")} aria-live="polite">
                 {clock(left)}
               </p>
             )}
@@ -174,7 +174,7 @@ export function ExamRunner({
                   onClick={() => setIndex(itemIndex)}
                   className={cn(
                     "h-11 rounded-lg border font-mono text-sm",
-                    has ? "border-left bg-left text-white" : "border-border",
+                    has ? "border-brand bg-brand text-brand-ink" : "border-mute/60",
                     itemIndex === index && "ring-2 ring-ink ring-offset-2 ring-offset-background"
                   )}
                 >
@@ -187,11 +187,11 @@ export function ExamRunner({
           {confirming ? (
             <div className="mt-4 space-y-2">
               <p className="text-sm">Submit now? Unanswered items are marked wrong.</p>
-              <button type="button" disabled={pending} className="min-h-11 w-full rounded-xl bg-right font-semibold text-white" onClick={() => void submit(false)}>Submit paper</button>
+              <button type="button" disabled={pending} className="min-h-12 w-full rounded-xl bg-brand font-semibold text-brand-ink" onClick={() => void submit(false)}>Submit paper</button>
               <button type="button" className="min-h-11 w-full rounded-xl border" onClick={() => setConfirming(false)}>Keep working</button>
             </div>
           ) : (
-            <button type="button" className="mt-4 min-h-11 w-full rounded-xl bg-right font-semibold text-white" onClick={() => setConfirming(true)}>
+            <button type="button" className="mt-4 min-h-12 w-full rounded-xl bg-brand font-semibold text-brand-ink" onClick={() => setConfirming(true)}>
               Submit paper
             </button>
           )}

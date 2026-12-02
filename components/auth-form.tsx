@@ -16,13 +16,12 @@ import type { PublicUser } from "@/lib/types";
 function AuthShell({ children }: { children: ReactNode }) {
   return (
     <div className="grid min-h-[calc(100vh-4.25rem)] lg:grid-cols-2">
-      <div className="relative hidden overflow-hidden bg-gradient-to-br from-[#1e1b4b] via-[#312e81] to-[#9f1239] lg:flex lg:flex-col lg:justify-between">
-        <div className="audeo-dots absolute inset-0" aria-hidden="true" />
-        <div className="relative flex flex-1 flex-col justify-end p-10 text-white">
+      <div className="relative hidden overflow-hidden bg-header lg:flex lg:flex-col lg:justify-between">
+        <div className="relative flex flex-1 flex-col justify-end p-10 text-header-ink">
           <p className="text-4xl font-extrabold leading-tight">Practise with purpose.</p>
-          <p className="text-4xl font-extrabold text-red-300">Walk in prepared.</p>
-          <p className="mt-4 max-w-md text-white/85">Syllabus-mapped audiology MCQs, mock papers and weekly tests for BASLP students.</p>
-          <svg viewBox="0 0 360 56" className="mt-10 w-full text-white/60" aria-hidden="true">
+          <p className="text-4xl font-extrabold text-gold">Walk in prepared.</p>
+          <p className="mt-4 max-w-md text-header-mute">Syllabus-mapped audiology MCQs, mock papers and weekly tests for BASLP students.</p>
+          <svg viewBox="0 0 360 56" className="mt-10 w-full text-gold" aria-hidden="true">
             <polyline fill="none" stroke="currentColor" strokeWidth="2" points="0,28 20,28 28,10 38,46 48,18 58,28 360,28" />
           </svg>
         </div>
@@ -93,7 +92,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <p className="rounded-xl bg-left-tint px-4 py-4 text-center font-mono text-lg font-semibold tracking-widest text-ink">
+            <p className="rounded-xl bg-gold/25 px-4 py-4 text-center font-mono text-lg font-semibold tracking-widest text-ink">
               {recoveryCode}
             </p>
             <Button type="button" variant="outline" className="w-full" onClick={() => void copyCode()}>
@@ -102,7 +101,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
             <label className="flex items-start gap-3 text-sm leading-relaxed text-ink">
               <input
                 type="checkbox"
-                className="mt-1 h-4 w-4 accent-red-600"
+                className="mt-1 h-4 w-4 accent-brand"
                 checked={saved}
                 onChange={(event) => setSaved(event.target.checked)}
               />
@@ -167,7 +166,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
               <p id="password-hint" className="text-xs text-mute">At least 8 characters.</p>
             </div>
             {error && (
-              <p role="alert" className="rounded-xl bg-right-tint px-3.5 py-3 text-sm text-ink">
+              <p role="alert" className="rounded-xl bg-bad-tint px-3.5 py-3 text-sm text-bad-ink">
                 {error}
               </p>
             )}

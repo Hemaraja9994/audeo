@@ -8,7 +8,7 @@ export function Stats() {
         {STATS.map((s, i) => (
           <div key={s.label} className="flex flex-col items-center px-3 py-6 text-center">
             <dt className="order-2 mt-1 text-sm text-mute">{s.label}</dt>
-            <dd className={cn("order-1 text-3xl font-bold tracking-tight sm:text-4xl", i % 2 ? "text-left-ink" : "text-right-ink")}>
+            <dd className={cn("order-1 text-3xl font-bold tracking-tight sm:text-4xl", "text-ink")}>
               {s.value}
             </dd>
           </div>

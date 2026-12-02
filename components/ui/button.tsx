@@ -4,20 +4,21 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 // shadcn/ui Button, re-tokened for the audiogram palette.
-// Primary (red) controls get a red focus ring; secondary (blue) get blue.
+// Main button = aubergine with yellow text (yellow with dark text in dark mode).
+// Red and blue are kept for the audiogram ears only.
 const buttonVariants = cva(
   "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-right text-white shadow-sm hover:bg-right-dark focus-visible:ring-right",
-        outline: "border-2 border-right bg-background text-right-ink hover:bg-right-tint focus-visible:ring-right",
-        secondary: "bg-left text-white shadow-sm hover:bg-left-dark focus-visible:ring-left-ink",
-        ghost: "text-ink hover:bg-muted focus-visible:ring-left-ink",
-        link: "text-left-ink underline-offset-4 hover:underline focus-visible:ring-left-ink",
+        default: "bg-brand text-brand-ink shadow-sm hover:bg-brand-dark focus-visible:ring-focus",
+        outline: "border-2 border-ink bg-background text-ink hover:bg-brand-tint focus-visible:ring-focus",
+        secondary: "bg-gold text-gold-ink shadow-sm hover:bg-gold-dark focus-visible:ring-focus",
+        ghost: "text-ink hover:bg-muted focus-visible:ring-focus",
+        link: "text-left-ink underline underline-offset-4 focus-visible:ring-focus",
       },
       size: {
-        default: "h-11 px-5",
+        default: "h-12 px-5",
         sm: "h-9 px-3",
         lg: "h-12 px-6 text-base",
         icon: "h-10 w-10",

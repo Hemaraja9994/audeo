@@ -53,13 +53,13 @@ export function WeeklyView() {
 
   return (
     <div className="container max-w-2xl py-8 pb-28">
-      <p className="font-mono text-xs tracking-widest text-right-ink">WEEKLY TEST · {state?.week}</p>
+      <p className="font-mono text-xs tracking-widest text-gold-text">WEEKLY TEST · {state?.week}</p>
       <h1 className="mt-2 font-serif text-4xl font-semibold tracking-tight">This week’s {state?.size ?? 10} items</h1>
       <p className="mt-3 text-sm leading-relaxed text-mute">
         A fresh set is chosen every Monday and stays the same until the next Monday. There is no clock. Explanations appear after you submit, and the score is saved to your account.
       </p>
       {error && <p role="alert" className="mt-4 text-sm">{error}</p>}
-      <button type="button" disabled={pending} className="mt-6 min-h-12 rounded-xl bg-right px-5 font-semibold text-white disabled:opacity-50" onClick={() => void start()}>
+      <button type="button" disabled={pending} className="mt-6 min-h-12 rounded-xl bg-brand px-5 font-semibold text-brand-ink disabled:opacity-50" onClick={() => void start()}>
         {state?.started ? "Continue" : "Start this week"}
       </button>
     </div>

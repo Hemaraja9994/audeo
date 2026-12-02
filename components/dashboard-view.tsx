@@ -38,7 +38,7 @@ export function DashboardView() {
 
   return (
     <div className="container py-8 pb-24 md:pb-12">
-      <p className="text-xs font-bold uppercase tracking-[0.16em] text-right-ink">{today}</p>
+      <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-text">{today}</p>
       <h1 className="mt-1 text-4xl font-extrabold tracking-tight text-ink">Welcome back, {first}</h1>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-mute">
         {data
@@ -47,51 +47,51 @@ export function DashboardView() {
             : `${data.bankSize.toLocaleString("en-IN")} MCQs are loaded. The book lists ${data.bookSize.toLocaleString("en-IN")}. Every score is saved to your account.`
           : "Every score is saved to your account."}
       </p>
-      {error && <p role="alert" className="mt-4 rounded-xl bg-right-tint px-4 py-3 text-sm">{error}</p>}
+      {error && <p role="alert" className="mt-4 rounded-xl bg-bad-tint px-4 py-3 text-sm text-bad-ink">{error}</p>}
       {!data && !error && <p className="mt-6 text-sm text-mute" role="status">Loading your progress…</p>}
       {data && (
         <div className="mt-8 space-y-5">
           <div className="grid gap-4 lg:grid-cols-3">
-            <div className="rounded-2xl bg-ink p-6 text-background lg:col-span-2">
-              <p className="font-mono text-[11px] tracking-widest text-blue-200">CONTINUE</p>
+            <div className="rounded-2xl bg-header p-6 text-header-ink lg:col-span-2">
+              <p className="font-mono text-[11px] tracking-widest text-gold">CONTINUE</p>
               {data.continue ? (
                 <>
                   <h2 className="mt-3 font-serif text-3xl leading-tight">{data.continue.title}</h2>
-                  <p className="mt-2 text-sm text-slate-300">
+                  <p className="mt-2 text-sm text-header-mute">
                     Chapter {data.continue.chapter} · {data.continue.chapterTitle}
                   </p>
-                  <p className="mt-4 text-sm text-slate-300">
+                  <p className="mt-4 text-sm text-header-mute">
                     {data.continue.done} of {data.continue.items} done
                     {data.continue.accuracy !== null ? ` · ${data.continue.accuracy}% correct on your latest answers` : ""}
                   </p>
-                  <Link href={`/learn?subject=${encodeURIComponent(data.continue.code)}`} className="mt-5 inline-flex min-h-11 items-center rounded-xl bg-right px-4 font-semibold text-white">
+                  <Link href={`/learn?subject=${encodeURIComponent(data.continue.code)}`} className="mt-5 inline-flex min-h-12 items-center rounded-xl bg-gold px-4 font-semibold text-gold-ink">
                     Resume subject
                   </Link>
                 </>
               ) : (
-                <p className="mt-3 text-slate-300">Start with any subject. Your place will be remembered.</p>
+                <p className="mt-3 text-header-mute">Start with any subject. Your place will be remembered.</p>
               )}
             </div>
             <div className="rounded-2xl border bg-card p-6">
-              <p className="font-mono text-[11px] tracking-widest text-right-ink">WEEKLY TEST · {data.weekly.week}</p>
+              <p className="font-mono text-[11px] tracking-widest text-gold-text">WEEKLY TEST · {data.weekly.week}</p>
               <h2 className="mt-3 font-serif text-2xl leading-tight">{data.weekly.size} items · new each Monday</h2>
               <p className="mt-2 flex-1 text-sm text-mute">
                 {data.weekly.submitted && data.weekly.score !== null
                   ? `This week you scored ${data.weekly.score} / ${data.weekly.total}.`
                   : "Open all week. Explanations appear after you submit."}
               </p>
-              <Link href="/weekly" className="mt-4 inline-flex min-h-11 items-center rounded-xl border-2 border-ink px-4 text-sm font-semibold">
+              <Link href="/weekly" className="mt-4 inline-flex min-h-12 items-center rounded-xl border-2 border-ink px-4 text-sm font-semibold">
                 {data.weekly.submitted ? "Review this week" : "Start this week’s set"}
               </Link>
             </div>
           </div>
 
           <div className="grid gap-4 lg:grid-cols-[16rem_1fr]">
-            <section className="flex flex-col items-center justify-center rounded-3xl border border-slate-200 bg-card p-6 shadow-sm dark:border-slate-700">
+            <section className="flex flex-col items-center justify-center rounded-3xl border bg-card p-6 shadow-sm">
               <ScoreRing percent={data.accuracy} label="Accuracy" />
               <p className="mt-3 text-center text-sm text-mute">{data.attempted} attempts · {data.mistakes} still incorrect</p>
             </section>
-            <section className="rounded-3xl border border-slate-200 bg-card p-6 shadow-sm dark:border-slate-700">
+            <section className="rounded-3xl border bg-card p-6 shadow-sm">
               <div className="flex items-baseline justify-between gap-3">
                 <h2 className="text-base font-bold">Attempts by subject</h2>
                 <p className="text-xs text-mute">Bar = attempted · solid = correct</p>
@@ -111,22 +111,22 @@ export function DashboardView() {
           </div>
 
           <dl className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-3xl border border-slate-200 bg-card p-5 shadow-sm dark:border-slate-700">
+            <div className="rounded-3xl border bg-card p-5 shadow-sm">
               <dt className="text-sm text-mute">Practised</dt>
               <dd className="mt-1 text-4xl font-extrabold tracking-tight">{data.attempted}<span className="text-base font-semibold text-mute"> / {data.bankSize}</span></dd>
             </div>
-            <div className="rounded-3xl border border-slate-200 bg-card p-5 shadow-sm dark:border-slate-700">
+            <div className="rounded-3xl border bg-card p-5 shadow-sm">
               <dt className="text-sm text-mute">Streak</dt>
               <dd className="mt-1 text-4xl font-extrabold tracking-tight">{data.streak}<span className="text-base font-semibold text-mute"> days</span></dd>
             </div>
-            <div className="rounded-3xl border border-slate-200 bg-card p-5 shadow-sm dark:border-slate-700">
+            <div className="rounded-3xl border bg-card p-5 shadow-sm">
               <dt className="text-sm text-mute">Still to review</dt>
               <dd className="mt-1 text-4xl font-extrabold tracking-tight">{data.mistakes}</dd>
             </div>
           </dl>
 
           <div className="grid gap-4 lg:grid-cols-2">
-            <section className="rounded-3xl border border-slate-200 bg-card p-6 shadow-sm dark:border-slate-700">
+            <section className="rounded-3xl border bg-card p-6 shadow-sm">
               <h2 className="text-base font-bold">Accuracy by Bloom level</h2>
               <ul className="mt-4 space-y-3">
                 {BLOOM_ORDER.map((level) => {
@@ -142,7 +142,7 @@ export function DashboardView() {
                 })}
               </ul>
             </section>
-            <section className="rounded-3xl border border-slate-200 bg-card p-6 shadow-sm dark:border-slate-700">
+            <section className="rounded-3xl border bg-card p-6 shadow-sm">
               <div className="flex items-baseline justify-between gap-3">
                 <h2 className="text-base font-bold">Progress by subject</h2>
                 <Link href="/learn" className="text-sm font-semibold text-left-ink">All subjects</Link>
@@ -152,7 +152,7 @@ export function DashboardView() {
                   <li key={subject.code}>
                     <Link href={`/learn?subject=${encodeURIComponent(subject.code)}`} className="block text-ink no-underline">
                       <span className="flex items-baseline justify-between gap-3 text-sm">
-                        <span className="truncate"><span className="font-mono text-xs text-left-ink">{subject.code}</span> {subject.title}</span>
+                        <span className="truncate"><span className="font-mono text-xs text-mute">{subject.code}</span> {subject.title}</span>
                         <span className="font-mono text-xs text-mute">{subject.done}/{subject.practiceItems}</span>
                       </span>
                       <span className="mt-1 block"><Meter value={subject.done} max={subject.practiceItems} /></span>
@@ -164,17 +164,17 @@ export function DashboardView() {
           </div>
 
           <div className="grid gap-3 sm:grid-cols-3">
-            <Link href="/reference" className="rounded-2xl border bg-card p-5 hover:border-left">
+            <Link href="/reference" className="rounded-2xl border bg-card p-5 hover:border-ink">
               <h2 className="font-semibold">Clinic cards</h2>
               <p className="mt-1 text-sm text-mute">Degrees, tympanograms, symbols, masking and the Indian names examiners ask for.</p>
             </Link>
-            <Link href="/mock" className="rounded-2xl border bg-card p-5 hover:border-left">
+            <Link href="/mock" className="rounded-2xl border bg-card p-5 hover:border-ink">
               <h2 className="font-semibold">Sample mock paper</h2>
               <p className="mt-1 text-sm text-mute">
                 {data.lastMock ? `Last paper ${data.lastMock.score} / ${data.lastMock.total}.` : "Timed, with a question palette. Explanations after you submit."}
               </p>
             </Link>
-            <Link href="/account" className="rounded-2xl border bg-card p-5 hover:border-left">
+            <Link href="/account" className="rounded-2xl border bg-card p-5 hover:border-ink">
               <h2 className="font-semibold">Account</h2>
               <p className="mt-1 text-sm text-mute">Change your password, make a new recovery code, or log out.</p>
             </Link>

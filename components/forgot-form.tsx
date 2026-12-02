@@ -78,7 +78,7 @@ export function ForgotForm() {
           <Label htmlFor="password">New password</Label>
           <Input id="password" name="password" type="password" autoComplete="new-password" minLength={8} required />
         </div>
-        {error && <p role="alert" className="rounded-xl bg-right-tint px-3 py-3 text-sm">{error}</p>}
+        {error && <p role="alert" className="rounded-xl bg-bad-tint px-3 py-3 text-sm text-bad-ink">{error}</p>}
         <Button type="submit" className="w-full" disabled={pending}>Set new password</Button>
       </form>
 

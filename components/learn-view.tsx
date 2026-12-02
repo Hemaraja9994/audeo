@@ -106,7 +106,7 @@ export function LearnView() {
         <div className="mt-4 flex flex-wrap justify-between gap-3">
           <span />
           {!revealed ? (
-            <button type="button" className="min-h-11 rounded-xl bg-right px-5 font-semibold text-white disabled:opacity-50" disabled={picked === null || pending} onClick={() => void check()}>
+            <button type="button" className="min-h-12 rounded-xl bg-brand px-5 font-semibold text-brand-ink disabled:opacity-50" disabled={picked === null || pending} onClick={() => void check()}>
               Check answer
             </button>
           ) : (
@@ -127,7 +127,7 @@ export function LearnView() {
             </button>
           )}
         </div>
-        {error && <p role="alert" className="mt-4 text-sm text-right-ink">{error}</p>}
+        {error && <p role="alert" className="mt-4 text-sm text-bad-ink">{error}</p>}
       </div>
     );
   }
@@ -149,8 +149,8 @@ export function LearnView() {
             if (!list.length) return null;
             return (
               <section key={semester}>
-                <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.14em] text-right-ink">
-                  <span aria-hidden="true" className="h-4 w-1 rounded-full bg-right" />
+                <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.14em] text-gold-text">
+                  <span aria-hidden="true" className="h-4 w-1 rounded-full bg-gold" />
                   Semester {semester}
                 </h2>
                 <ul className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -161,10 +161,10 @@ export function LearnView() {
                         onClick={() => router.push(`/learn?subject=${encodeURIComponent(item.code)}`)}
                         className="flex h-full w-full flex-col rounded-2xl border bg-card p-4 text-left hover:border-ink"
                       >
-                        <span className="font-mono text-xs text-left-ink">Part · {item.code}</span>
+                        <span className="font-mono text-xs text-mute">Part · {item.code}</span>
                         <span className="mt-2 font-semibold">{item.title}</span>
                         <span className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted">
-                          <span className="block h-full bg-left" style={{ width: `${item.practiceItems ? (item.done / item.practiceItems) * 100 : 0}%` }} />
+                          <span className="block h-full bg-ink" style={{ width: `${item.practiceItems ? (item.done / item.practiceItems) * 100 : 0}%` }} />
                         </span>
                         <span className="mt-2 text-sm text-mute">
                           {item.done} of {item.practiceItems} practice items
@@ -212,7 +212,7 @@ export function LearnView() {
                 type="button"
                 disabled={!chapter.items || pending}
                 onClick={() => void startChapter(subject.code, chapter.chapter)}
-                className={cn("min-h-11 rounded-xl px-4 text-sm font-semibold text-background", full ? "bg-ink" : "bg-right text-white")}
+                className={cn("min-h-12 rounded-xl px-4 text-sm font-semibold text-background", full ? "bg-ink" : "bg-brand text-brand-ink")}
               >
                 {full ? "Revise" : chapter.done ? "Continue" : "Start"}
               </button>

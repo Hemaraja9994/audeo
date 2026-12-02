@@ -67,13 +67,13 @@ export function AccountView() {
     <div className="container max-w-lg py-8 pb-28">
       <h1 className="font-serif text-4xl font-semibold tracking-tight">Your account</h1>
       <p className="mt-2 text-sm text-mute">{user?.name}<br />{user?.email}</p>
-      {message && <p role="status" className="mt-4 rounded-xl bg-left-tint px-4 py-3 text-sm">{message}</p>}
+      {message && <p role="status" className="mt-4 rounded-xl bg-ok-tint px-4 py-3 text-sm text-ok-ink">{message}</p>}
       {recoveryCode && (
         <p className="mt-3 rounded-xl bg-card px-4 py-4 text-center font-mono text-lg font-semibold tracking-widest ring-1 ring-border">
           {recoveryCode}
         </p>
       )}
-      {error && <p role="alert" className="mt-4 rounded-xl bg-right-tint px-4 py-3 text-sm">{error}</p>}
+      {error && <p role="alert" className="mt-4 rounded-xl bg-bad-tint px-4 py-3 text-sm text-bad-ink">{error}</p>}
 
       <form onSubmit={changePassword} className="mt-8 space-y-3">
         <h2 className="text-lg font-semibold">Change password</h2>

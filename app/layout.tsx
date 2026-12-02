@@ -29,7 +29,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#dc2626",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#1E1424" },
+    { media: "(prefers-color-scheme: dark)", color: "#0F0A12" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
@@ -37,7 +40,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-IN" suppressHydrationWarning>
-      <body className="flex min-h-screen flex-col">
+      <body className="flex min-h-screen min-h-dvh flex-col">
         <ThemeProvider>
           <AuthProvider>
             <SiteHeader />

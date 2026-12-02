@@ -25,8 +25,8 @@ export function InstallButton() {
 
   if (installed) {
     return (
-      <p role="status" className="inline-flex items-center gap-2 rounded-xl bg-left-tint px-4 py-3 text-sm font-medium text-ink">
-        <CircleCheck className="h-5 w-5 text-left-ink" aria-hidden="true" /> Audeo is installed on this device.
+      <p role="status" className="inline-flex items-center gap-2 rounded-xl bg-ok-tint px-4 py-3 text-sm font-medium text-ink">
+        <CircleCheck className="h-5 w-5 text-ok-ink" aria-hidden="true" /> Audeo is installed on this device.
       </p>
     );
   }
