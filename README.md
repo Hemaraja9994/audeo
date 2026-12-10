@@ -1,7 +1,7 @@
 # Audeo — Praxis Series · BASLP Audiology
 
 Landing site for **Audeo**, the audiology MCQ question bank and companion to the book
-*Praxis in Audiology: An MCQ Question Bank for BASLP Entrance and Job-Entry Examinations*.
+*Praxis in Audiology: An MCQ Question Bank for Entrance and Recruitment Examinations*.
 Sister site to [Praxis SLP](https://praxis-slp.vercel.app/).
 
 Built with Next.js 14 (App Router), TypeScript, Tailwind CSS, shadcn/ui and lucide-react.

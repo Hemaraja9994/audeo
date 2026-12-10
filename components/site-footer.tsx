@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BOOK_TITLE, CONTRIBUTOR_GROUPS } from "@/lib/subjects";
+import { BOOKS } from "@/lib/books";
 import { Wordmark } from "@/components/logo-mark";
 
 /** "A · B · C & D." */
@@ -33,6 +34,9 @@ export function SiteFooter() {
             <Link href="/#team" className="hover:text-left-ink">Team</Link>
             <Link href="/install" className="hover:text-left-ink">Install app</Link>
             <Link href="/reference" className="hover:text-left-ink">Clinic cards</Link>
+            <Link href="/#book" className="hover:text-left-ink">Get the book</Link>
+            <a href={BOOKS.aud.kindle} target="_blank" rel="noopener noreferrer" className="hover:text-left-ink">Kindle eBook</a>
+            <a href={BOOKS.aud.paperback} target="_blank" rel="noopener noreferrer" className="hover:text-left-ink">Paperback</a>
             <a href="https://praxis-slp.vercel.app/" className="hover:text-left-ink">Praxis SLP</a>
           </nav>
         </div>

@@ -20,6 +20,7 @@ function navItems(loggedIn: boolean): NavItem[] {
     { label: "Features", href: "/#features", section: "features" },
     { label: "Subjects", href: "/#subjects", section: "subjects" },
     { label: "Install app", href: "/install", path: "/install" },
+    { label: "Get the book", href: "/#book", section: "book" },
   ];
   if (loggedIn) items.push({ label: "Dashboard", href: "/dashboard", path: "/dashboard" });
   return items;

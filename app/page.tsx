@@ -5,11 +5,13 @@ import { Subjects } from "@/components/sections/subjects";
 import { Quality } from "@/components/sections/quality";
 import { Team } from "@/components/sections/team";
 import { InstallBand } from "@/components/install-band";
+import { BookSection } from "@/components/sections/book";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
+      <BookSection />
       <Features />
       <Subjects />
       <TryItem />

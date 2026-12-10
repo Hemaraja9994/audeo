@@ -232,4 +232,4 @@ export function chapterTitle(code: string, chapter: number): string {
 }
 
 export const BOOK_TITLE =
-  "Praxis in Audiology: An MCQ Question Bank for BASLP Entrance and Job-Entry Examinations";
+  "Praxis in Audiology: An MCQ Question Bank for Entrance and Recruitment Examinations";
