@@ -6,6 +6,14 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Install app",
   description: "Add Audeo to your phone, tablet or computer home screen.",
+  alternates: { canonical: "/install" },
+  openGraph: {
+    type: "website",
+    siteName: "Audeo",
+    url: "/install",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Praxis in Audiology — the online examination and self-paced learning portal for BASLP entrance and job-entry examinations." }],
+  },
+  twitter: { card: "summary_large_image", images: ["/og.png"] },
 };
 
 const PLATFORMS: { icon: LucideIcon; title: string; browser: string; steps: string[] }[] = [

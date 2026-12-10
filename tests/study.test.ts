@@ -5,6 +5,7 @@ import { describe, it } from "node:test";
 import { SAMPLE_QUESTIONS } from "../lib/samples";
 import { CHAPTER_SESSION_SIZE, balancedPaper, latestAttempts, matchingQuestions, streakFromDays, weekKey, weeklyQuestionIds } from "../lib/study";
 import { CHAPTERS, SUBJECTS, TOTAL_MCQS } from "../lib/subjects";
+import { clinicalTopicsFor } from "../lib/topics";
 import { normalizeRecoveryCode, safeNext, validateEmail, validateName, validatePassword } from "../lib/validate";
 import { QUESTIONS } from "../worker/bank";
 
@@ -119,6 +120,25 @@ describe("question bank", () => {
 });
 
 describe("study rules", () => {
+  it("tags vestibular and tinnitus items from chapter and stem", () => {
+    const counts = { vestibular: 0, tinnitus: 0 };
+    let overlap = 0;
+    for (const question of QUESTIONS) {
+      const tags = clinicalTopicsFor(question);
+      if (tags.length === 2) overlap += 1;
+      for (const tag of tags) counts[tag] += 1;
+    }
+    assert.equal(counts.vestibular, 75);
+    assert.equal(counts.tinnitus, 44);
+    assert.equal(overlap, 5);
+    const cochlear = QUESTIONS.find((question) => question.stem.includes("scala vestibuli"));
+    assert.ok(cochlear);
+    assert.equal(clinicalTopicsFor(cochlear).includes("vestibular"), false);
+    const quietPerforation = QUESTIONS.find((question) => question.stem.includes("no vestibular symptoms"));
+    assert.ok(quietPerforation);
+    assert.equal(clinicalTopicsFor(quietPerforation).includes("vestibular"), false);
+  });
+
   it("filters unseen and past mistakes from the latest attempt only", () => {
     const attempts = latestAttempts([
       { questionId: "AUD-B01-001", correct: false, at: "2026-01-01T00:00:00.000Z" },

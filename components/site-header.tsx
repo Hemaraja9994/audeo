@@ -18,6 +18,7 @@ type NavItem = { label: string; href: string; section?: string; path?: string };
 function navItems(loggedIn: boolean): NavItem[] {
   const items: NavItem[] = [
     { label: "Features", href: "/#features", section: "features" },
+    { label: "Topics", href: "/#topics", section: "topics" },
     { label: "Subjects", href: "/#subjects", section: "subjects" },
     { label: "Install app", href: "/install", path: "/install" },
     { label: "Get the book", href: "/#book", section: "book" },
