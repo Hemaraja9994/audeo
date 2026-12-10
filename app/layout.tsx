@@ -26,8 +26,22 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Audeo · Praxis Series · BASLP Audiology",
-    description: "2,000 syllabus-mapped MCQs for BASLP audiology entrance and job-entry exams.",
+    description: "2,000 MCQs for BASLP entrance and audiology/SLP job-entry exams, mapped to the RCI B.ASLP curriculum (2024-25).",
     type: "website",
+    siteName: "Audeo",
+    url: SITE_URL,
+    images: [{
+      url: "/og.png",
+      width: 1200,
+      height: 630,
+      alt: "Praxis in Audiology — the online examination and self-paced learning portal for BASLP entrance and job-entry examinations.",
+    }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Audeo · Praxis Series · BASLP Audiology",
+    description: "2,000 MCQs for BASLP entrance and audiology/SLP job-entry exams, mapped to the RCI B.ASLP curriculum (2024-25).",
+    images: ["/og.png"],
   },
 };
 

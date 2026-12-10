@@ -165,6 +165,10 @@ function parseSize(value: unknown): SessionSize {
   return 10;
 }
 
+function parseTopics(value: unknown): string[] {
+  return stringList(value).filter((topic) => topic === "vestibular" || topic === "tinnitus");
+}
+
 function parseFilters(body: Record<string, unknown>): PracticeFilters {
   const subjects = stringList(body.subjects).filter((code) => SUBJECT_CODES.has(code));
   const chapter = typeof body.chapter === "number" ? body.chapter : Number(body.chapter);
@@ -173,6 +177,7 @@ function parseFilters(body: Record<string, unknown>): PracticeFilters {
     subjects: narrowed,
     difficulties: stringList(body.difficulties).filter(isDifficulty),
     blooms: stringList(body.blooms).filter(isBloom),
+    topics: parseTopics(body.topics),
     caseBasedOnly: body.caseBasedOnly === true,
     unseenOnly: body.unseenOnly === true,
     mistakesOnly: body.mistakesOnly === true,

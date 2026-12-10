@@ -9,6 +9,7 @@ import { ProtectedPaper } from "@/components/protected-paper";
 import { ReportItemButton } from "@/components/report-item-button";
 import { ApiError, api } from "@/lib/client";
 import { SUBJECTS } from "@/lib/subjects";
+import { CLINICAL_TOPICS, isTopicId } from "@/lib/topics";
 import type { Bloom, Difficulty, PaperView, PracticeFilters, SessionSize } from "@/lib/types";
 import { BLOOMS, DIFFICULTIES, SESSION_SIZES } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -17,6 +18,7 @@ const EMPTY: PracticeFilters = {
   subjects: [],
   difficulties: [],
   blooms: [],
+  topics: [],
   caseBasedOnly: false,
   unseenOnly: false,
   mistakesOnly: false,
@@ -38,9 +40,14 @@ export function PracticeView() {
 
   // /practice?mistakes=1 opens straight on "revise my mistakes".
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("mistakes") === "1") {
-      setFilters((current) => ({ ...current, mistakesOnly: true, unseenOnly: false }));
-    }
+    const params = new URLSearchParams(window.location.search);
+    const topic = params.get("topic");
+    setFilters((current) => ({
+      ...current,
+      mistakesOnly: params.get("mistakes") === "1" ? true : current.mistakesOnly,
+      unseenOnly: params.get("mistakes") === "1" ? false : current.unseenOnly,
+      topics: topic && isTopicId(topic) ? [topic] : current.topics,
+    }));
   }, []);
 
   // Timed practice: count down; when time is up the session is finished and scored.
@@ -234,6 +241,35 @@ export function PracticeView() {
     <div className="container max-w-3xl py-8 pb-28">
       <MarkedHeading as="h1" eyebrow="Practice" title="What do you want to drill?" />
       <div className="mt-6 space-y-5 rounded-2xl border bg-card p-5">
+        <FilterRow label="Clinical topic">
+          <div role="group" aria-label="Clinical topic" className="flex w-full flex-col gap-2 sm:flex-row">
+            {CLINICAL_TOPICS.map((topic) => {
+              const selected = (filters.topics ?? []).includes(topic.id);
+              return (
+                <button
+                  key={topic.id}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => setFilters((current) => {
+                    const list = current.topics ?? [];
+                    const topics = list.includes(topic.id) ? list.filter((id) => id !== topic.id) : [...list, topic.id];
+                    return { ...current, topics };
+                  })}
+                  className={cn(
+                    "min-h-11 w-full rounded-2xl border px-4 py-2.5 text-left sm:flex-1",
+                    selected ? "border-ink bg-ink text-background" : "border-border bg-background text-ink"
+                  )}
+                >
+                  <span className="block text-sm font-semibold">{topic.label}</span>
+                  <span className={cn("mt-0.5 block text-xs", selected ? "text-background/80" : "text-mute")}>
+                    {topic.total.toLocaleString("en-IN")} questions
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="mt-2 w-full text-xs text-mute">Leave unselected to include every topic. Combines with subject.</p>
+        </FilterRow>
         <FilterRow label="Subject">
           <Chip on={filters.subjects.length === 0} onClick={() => setFilters((current) => ({ ...current, subjects: [] }))}>All subjects</Chip>
           {SUBJECTS.map((subject) => (

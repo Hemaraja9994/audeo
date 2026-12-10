@@ -76,6 +76,8 @@ export type PracticeFilters = {
   subjects: string[];
   difficulties: Difficulty[];
   blooms: Bloom[];
+  /** Clinical topics. Empty means every item. Combined with the other filters. */
+  topics?: string[];
   caseBasedOnly: boolean;
   unseenOnly: boolean;
   mistakesOnly: boolean;

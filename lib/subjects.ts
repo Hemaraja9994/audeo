@@ -65,7 +65,7 @@ export const FEATURES = [
   {
     icon: "custom",
     title: "Build your own practice",
-    body: "Filter by subject, difficulty, Bloom level, case-based only, unseen items or past mistakes.",
+    body: "Filter by clinical topic, subject, difficulty, Bloom level, case-based only, unseen items or past mistakes.",
     href: "/practice",
   },
   {

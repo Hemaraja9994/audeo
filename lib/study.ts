@@ -1,4 +1,5 @@
 import { CHAPTERS, SUBJECTS, TOTAL_MCQS, chapterTitle, subjectByCode } from "./subjects";
+import { clinicalTopicsFor, type TopicId } from "./topics";
 import type {
   AttemptLite,
   Bloom,
@@ -69,6 +70,10 @@ export function matchingQuestions(
     if (filters.subjects.length > 0 && !filters.subjects.includes(q.code)) return false;
     if (filters.difficulties.length > 0 && !filters.difficulties.includes(q.difficulty)) return false;
     if (filters.blooms.length > 0 && !filters.blooms.includes(q.bloom)) return false;
+    if (filters.topics && filters.topics.length > 0) {
+      const tags = clinicalTopicsFor(q);
+      if (!filters.topics.some((topic) => tags.includes(topic as TopicId))) return false;
+    }
     if (filters.caseBasedOnly && !q.caseBased) return false;
     const prev = attempted.get(q.id);
     if (filters.unseenOnly && prev) return false;

@@ -10,6 +10,7 @@ import { ReportItemButton } from "@/components/report-item-button";
 import { ApiError, api } from "@/lib/client";
 import { CHAPTER_SESSION_SIZE } from "@/lib/study";
 import { SEMESTERS, subjectByCode } from "@/lib/subjects";
+import { CLINICAL_TOPICS } from "@/lib/topics";
 import type { PaperView, ProgressResponse, PublicQuestion } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -150,6 +151,19 @@ export function LearnView() {
           tone="left"
         />
         {error && <p role="alert" className="mt-4 text-sm">{error}</p>}
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
+          {CLINICAL_TOPICS.map((topic) => (
+            <Link
+              key={topic.id}
+              href={`/practice?topic=${topic.id}`}
+              className="flex min-h-11 flex-col rounded-2xl border bg-card p-4 text-start hover:border-ink"
+            >
+              <span className="text-[11px] font-bold uppercase tracking-[.16em] text-gold-text">Clinical topic</span>
+              <span className="mt-1 font-semibold">{topic.label}</span>
+              <span className="mt-1 text-sm text-mute">{topic.total.toLocaleString("en-IN")} MCQs · Practise this topic</span>
+            </Link>
+          ))}
+        </div>
         <div className="mt-8 space-y-8">
           {SEMESTERS.map((semester) => {
             const list = progress?.subjects.filter((item) => item.semester === semester) ?? [];
