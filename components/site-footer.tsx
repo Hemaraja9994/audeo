@@ -30,6 +30,7 @@ export function SiteFooter() {
           <Wordmark />
           <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2 pt-2">
             <Link href="/#features" className="hover:text-left-ink">Features</Link>
+            <a href="/reference-books/" className="hover:text-left-ink">Reference books</a>
             <Link href="/#subjects" className="hover:text-left-ink">Subjects</Link>
             <Link href="/#team" className="hover:text-left-ink">Team</Link>
             <Link href="/install" className="hover:text-left-ink">Install app</Link>

@@ -11,13 +11,16 @@ import { Wordmark } from "@/components/logo-mark";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { GameHud } from "@/components/game-hud";
 import { Button } from "@/components/ui/button";
+import { REFERENCE_BOOKS_URL } from "@/lib/reference-books";
 import { cn } from "@/lib/utils";
 
-type NavItem = { label: string; href: string; section?: string; path?: string };
+type NavItem = { label: string; href: string; section?: string; path?: string; plain?: boolean };
 
 function navItems(loggedIn: boolean): NavItem[] {
   const items: NavItem[] = [
     { label: "Features", href: "/#features", section: "features" },
+    // Static files outside the Next router, so a plain link.
+    { label: "Reference books", href: REFERENCE_BOOKS_URL, plain: true },
     { label: "Topics", href: "/#topics", section: "topics" },
     { label: "Subjects", href: "/#subjects", section: "subjects" },
     { label: "Install app", href: "/install", path: "/install" },
@@ -92,10 +95,11 @@ export function SiteHeader() {
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
           {NAV.map((n) => {
             const active = isActive(n);
+            const Item = n.plain ? "a" : Link;
             return (
-              <Link key={n.href} href={n.href} className={cn("rounded-full px-3 py-1.5 text-sm font-semibold transition-colors", pill(active))} aria-current={active ? (n.path ? "page" : "location") : undefined}>
+              <Item key={n.href} href={n.href} className={cn("rounded-full px-3 py-1.5 text-sm font-semibold transition-colors", pill(active), n.plain && "hidden whitespace-nowrap xl:block")} aria-current={active ? (n.path ? "page" : "location") : undefined}>
                 {n.label}
-              </Link>
+              </Item>
             );
           })}
           {firstName && (
@@ -146,16 +150,17 @@ export function SiteHeader() {
           <ul className="container flex flex-col gap-1 py-3">
             {NAV.map((n) => {
               const active = isActive(n);
+              const Item = n.plain ? "a" : Link;
               return (
                 <li key={n.href}>
-                  <Link
+                  <Item
                     href={n.href}
                     onClick={() => setOpen(false)}
                     aria-current={active ? (n.path ? "page" : "location") : undefined}
                     className={cn("flex items-center rounded-full px-4 py-3 text-base font-semibold transition-colors", pill(active))}
                   >
                     {n.label}
-                  </Link>
+                  </Item>
                 </li>
               );
             })}

@@ -12,7 +12,7 @@ export function BookSection() {
       <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-text">Get the book</p>
       <h2 id="book-title" className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">Prefer a Kindle or printed copy?</h2>
       <p className="mt-2 max-w-2xl text-mute">
-        All 2,000 questions on Audeo are also in the book, with answers, explanations and references.
+        All 2,000 syllabus questions on Audeo are also in the book, with answers, explanations and references.
         Buy the Kindle eBook on Amazon.in, or the A4 paperback from Amazon.com.
       </p>
 
