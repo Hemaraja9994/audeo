@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen, Download, Layers, Library, LogIn, Sparkles, Target } from "lucide-react";
+import { REFERENCE_BOOKS_COUNT, REFERENCE_BOOKS_TOTAL, REFERENCE_BOOKS_URL } from "@/lib/reference-books";
 import { STATS } from "@/lib/subjects";
 
 const ICONS = [Library, BookOpen, Layers, Target];
@@ -10,6 +11,20 @@ export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="praxis-hero relative overflow-hidden text-white">
       <div className="praxis-dots pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="container relative pt-6">
+        <a href={REFERENCE_BOOKS_URL} className="flex flex-col gap-3 rounded-2xl border-2 border-[#FFC629] bg-[#FFF4D1] p-4 text-[#1E1424] shadow-lg transition hover:bg-white sm:flex-row sm:items-center sm:px-5">
+          <span className="w-fit shrink-0 rounded-full bg-[#7A5300] px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">New</span>
+          <span className="flex-1">
+            <span className="block font-display text-lg font-bold leading-snug">Prepare book-wise: six audiology subjects</span>
+            <span className="block text-sm text-[#5E5566]">
+              {REFERENCE_BOOKS_TOTAL.toLocaleString("en-IN")} MCQs from {REFERENCE_BOOKS_COUNT} reference books, with chapter practice, timed tests and answer keys.
+            </span>
+          </span>
+          <span className="inline-flex min-h-11 w-fit shrink-0 items-center gap-2 rounded-xl bg-[#1E1424] px-4 font-semibold text-[#FFC629]">
+            Choose your book <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </span>
+        </a>
+      </div>
       <div className="container relative grid items-center gap-10 pb-10 pt-12 sm:pt-16 lg:grid-cols-[1.2fr_1fr]">
         <div>
           <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs font-semibold backdrop-blur">

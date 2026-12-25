@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/hero";
 import { TryItem } from "@/components/try-item";
+import { ReferenceBooks } from "@/components/sections/reference-books";
 import { Features } from "@/components/sections/features";
 import { Topics } from "@/components/sections/topics";
 import { Subjects } from "@/components/sections/subjects";
@@ -30,6 +31,7 @@ export default function HomePage() {
     <>
       <Hero />
       <BookSection />
+      <ReferenceBooks />
       <Features />
       <Topics />
       <Subjects />

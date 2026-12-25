@@ -7,6 +7,7 @@ import "@fontsource/jetbrains-mono/700.css";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AuthProvider } from "@/components/auth-provider";
+import { BookWiseStrip } from "@/components/book-wise-strip";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { AppNav } from "@/components/app-nav";
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="flex min-h-screen min-h-dvh flex-col">
         <ThemeProvider>
           <AuthProvider>
+            <BookWiseStrip />
             <SiteHeader />
             <AppNav />
             <main id="main" className="flex-1">{children}</main>
