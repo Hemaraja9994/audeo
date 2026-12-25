@@ -2,6 +2,7 @@
 export const REFERENCE_BOOKS_URL = "/reference-books/";
 
 export const REFERENCE_BOOKS_TOTAL = 2008;
+export const REFERENCE_BOOKS_COUNT = 19;
 
 export const REFERENCE_SUBJECTS = [
   { id: "vestibular", title: "Vestibular assessment and rehabilitation", mcqs: 506, tests: 20, mocks: 5, books: "Herdman & Clendaniel, McCaslin, Honaker, Brandt et al., Murofushi & Kaga, Highstein et al." },

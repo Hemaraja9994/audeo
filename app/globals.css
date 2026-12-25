@@ -199,3 +199,11 @@ html:not(.dark) .arcade-glow { background: radial-gradient(1200px 600px at 80% -
 @media print {
   .protected-paper { display: none !important; }
 }
+
+/* Scrolling announcement at the top of the main page */
+@keyframes book-strip { from { transform: translateX(100vw); } to { transform: translateX(-100%); } }
+.book-strip-text { display: inline-block; white-space: nowrap; padding-left: 0.75rem; animation: book-strip 36s linear infinite; }
+.book-strip:hover .book-strip-text, .book-strip:focus-within .book-strip-text { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .book-strip-text { animation: none !important; white-space: normal; }
+}

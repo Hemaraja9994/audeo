@@ -11,7 +11,7 @@ export function ReferenceBooks() {
         <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-text">New for test takers</p>
         <h2 id="reference-books-title" className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">Reference Book Series</h2>
         <p className="mt-2 max-w-2xl text-mute">
-          {REFERENCE_BOOKS_TOTAL} difficult and very difficult MCQs, arranged by reference book. Choose a subject, select a book,
+          {REFERENCE_BOOKS_TOTAL.toLocaleString("en-IN")} difficult and very difficult MCQs, arranged by reference book. Choose a subject, select a book,
           practise by chapter, sit a timed test and check the answer key.
         </p>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
